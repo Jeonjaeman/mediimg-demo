@@ -1,4 +1,5 @@
-/* MEDIIMG demo 05 v3 — sequence hero → real result screen, history timeline, product screen cards, 3-step process */
+/* MEDIIMG demo 05 v3 — one-page main: sequence hero → history → NeuFlow block → FloCal block → numbers → evidence → contact.
+   The product blocks (.prod) are the former product pages merged in (12/01 고객 요청); their modules are ported from sub.js. */
 import { FrameSequence } from '../shared/frameseq.js';
 
 const { gsap, ScrollTrigger } = window;
@@ -12,6 +13,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const pad = (n, l = 2) => String(n).padStart(l, '0');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mqDesk = matchMedia('(min-width: 900px)');
+const root = document.documentElement;
 
 /* ---------------------------------------------------------------- smooth scroll */
 let lenis = null;
@@ -179,8 +181,7 @@ Promise.all([seq.load(), new Promise((r) => setTimeout(r, 650))]).then(finishLoa
 /* ---------------------------------------------------------------- header + in-page navigation */
 const hd = $('#hd'), burger = $('#burger'), mnav = $('#mnav');
 let menuOpen = false, lastY = window.scrollY;
-$$('[data-tone]').forEach((sec) => {
-  if (sec === hd) return;
+$$('section[data-tone]').forEach((sec) => {
   ScrollTrigger.create({
     trigger: sec, start: 'top 34px', end: 'bottom 34px',
     onToggle: (self) => { if (self.isActive) hd.dataset.tone = sec.dataset.tone; },
@@ -191,7 +192,9 @@ ScrollTrigger.create({
   onUpdate: (self) => {
     const y = self.scroll();
     if (Math.abs(y - lastY) < 8) return;
-    hd.classList.toggle('is-hidden', y > lastY && y > 140 && !menuOpen);
+    const hide = y > lastY && y > 140 && !menuOpen;
+    hd.classList.toggle('is-hidden', hide);
+    root.classList.toggle('hd-off', hide);   // the product sub menus move up to the very top while the header is away
     hd.classList.toggle('is-solid', y > 140 && !menuOpen);
     lastY = y;
   },
@@ -211,9 +214,16 @@ $$('.hd__lang button').forEach((b) => b.addEventListener('click', () => $$('.hd_
 const HD_OFFSET = 0;
 function scrollToHash(hash) {
   const target = hash === '#hero' ? null : $(hash);
-  const y = target ? target.getBoundingClientRect().top + window.scrollY - HD_OFFSET : 0;
+  let y = target ? target.getBoundingClientRect().top + window.scrollY - HD_OFFSET : 0;
+  /* inside a product block the sticky sub menu covers the top of the section; scrolling up also brings the header back */
+  const prod = target && target.closest('.prod');
+  if (prod && target !== prod && !target.matches('.sh')) {
+    const sn = $('.snav', prod).offsetHeight;
+    y -= sn + (y - sn < window.scrollY ? hd.offsetHeight : 0);
+  }
   if (menuOpen) setMenu(false);
   hd.classList.remove('is-hidden');
+  root.classList.remove('hd-off');
   scrollToY(Math.max(0, y));
 }
 document.addEventListener('click', (e) => {
@@ -227,7 +237,7 @@ document.addEventListener('click', (e) => {
 });
 
 /* current section → highlighted header item */
-const NAV_OF = { history: 'history', neuflow: 'neuflow', sig: 'neuflow', compare: 'neuflow', process: 'neuflow', who: 'neuflow', flt: 'neuflow', evidence: 'evidence', qa: 'evidence', contact: 'contact' };
+const NAV_OF = { history: 'history', neuflow: 'neuflow', flocal: 'flocal', flt: 'evidence', evidence: 'evidence', contact: 'contact' };
 const navLinks = $$('.hd__nav .hd__link');
 Object.keys(NAV_OF).forEach((id) => {
   const sec = $('#' + id);
@@ -254,6 +264,32 @@ if (!reduce) {
   ScrollTrigger.batch(reveals, {
     start: 'top 92%', once: true,
     onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.95, ease: 'power3.out', stagger: 0.08, overwrite: true }),
+  });
+
+  /* "from the right" entrances */
+  $$('[data-slide="right"]').forEach((el) => {
+    gsap.fromTo(el, { x: 90, autoAlpha: 0 }, {
+      x: 0, autoAlpha: 1, duration: 1.2, ease: 'expo.out',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+    });
+  });
+  /* product heroes : title lines rise and the rest fades up when the hero scrolls in */
+  $$('.sh').forEach((sh) => {
+    const lines = $$('.sh__title .ln > span', sh);
+    const rest = $$('.fh__logo, .fh__tags, .sh__tag, .sh__desc, .sh__cert, .sh__btn, .sh__scroll', sh);
+    const pick = (sel) => rest.filter((el) => el.matches(sel));
+    gsap.set(lines, { yPercent: 112 });
+    gsap.set(rest, { autoAlpha: 0, y: 18 });
+    ScrollTrigger.create({
+      trigger: sh, start: 'top 60%', once: true,
+      onEnter: () => {
+        gsap.to(pick('.fh__logo, .fh__tags, .sh__tag'), { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 });
+        gsap.to(lines, { yPercent: 0, duration: 1.25, ease: 'expo.out', stagger: 0.1, delay: 0.15 });
+        gsap.to(pick('.sh__desc, .sh__cert, .sh__btn, .sh__scroll'), { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, delay: 0.6 });
+      },
+    });
+    const bg = $('.sh__bg', sh);
+    if (bg) gsap.to(bg, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: sh, start: 'top top', end: 'bottom top', scrub: true } });
   });
 
   /* who : cards unmask + image drift */
@@ -415,10 +451,10 @@ else {
 }
 
 /* ---------------------------------------------------------------- process : pinned 3-step walkthrough */
-const proc = $('#process');
-const pstepEls = $$('.pstep');
-const pmEls = $$('.pm');
-const procNow = $('#procNow');
+const proc = $('.proc');
+const pstepEls = $$('.pstep', proc);
+const pmEls = $$('.pm', proc);
+const procNow = $('.proc__now span', proc);
 let curStep = 0;
 function setProcStep(i) {
   curStep = i;
@@ -664,7 +700,242 @@ $$('.slice').forEach((s) => {
 zoom.addEventListener('click', closeZoom);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeZoom(); });
 
+/* ---------------------------------------------------------------- product blocks (.prod) : sticky sub menu
+   Each product block carries its own sub menu, sticky inside the block only (12/01: 상세페이지를 메인에 합류).
+   Flat menus: every top item is a section link (a[data-sec]). Grouped menus (NeuFlow): top items are groups (a[data-grp]);
+   each group's section links sit in ul.snav__sub[data-grp] and only the current group's list is shown.
+   data-sec may list several section ids (space separated) that belong to one item. */
+const prodNavs = $$('.prod').map((prod) => {
+  const snav = $('.snav', prod), list = $('.snav__list', snav), bar = $('.snav__bar', list);
+  const links = $$('a[data-sec]', snav), subs = $$('.snav__sub', snav);
+  const topOf = (l) => { const ul = l.closest('.snav__sub'); return ul ? $(`a[data-grp="${ul.dataset.grp}"]`, list) : l; };
+  let cur = null;
+  const centerIn = (box, el, smooth) => {
+    if (box.scrollWidth > box.clientWidth + 2) box.scrollTo({ left: Math.max(0, el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  };
+  const placeBar = (smooth) => {
+    if (!cur) { bar.classList.remove('is-on'); return; }
+    const li = topOf(cur).parentElement;
+    bar.style.setProperty('--x', `${li.offsetLeft}px`);
+    bar.style.setProperty('--w', `${li.offsetWidth}px`);
+    bar.classList.add('is-on');
+    centerIn(list, li, smooth);
+    const sub = cur.closest('.snav__sub');
+    if (sub) centerIn(sub, cur.parentElement, smooth);
+  };
+  const setCurrent = (link) => {
+    cur = link;
+    const top = cur && topOf(cur);
+    links.forEach((l) => { if (l === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    $$('a[data-grp]', list).forEach((g) => { if (g === top) g.setAttribute('aria-current', 'true'); else g.removeAttribute('aria-current'); });
+    if (subs.length) {
+      const grp = (top && top.dataset.grp) || subs[0].dataset.grp;   // before the first group: show the first group's items
+      subs.forEach((u) => u.classList.toggle('is-on', u.dataset.grp === grp));
+    }
+    placeBar(true);
+  };
+  $$('section[data-tone]', prod).forEach((sec) => {
+    ScrollTrigger.create({ trigger: sec, start: 'top 100px', end: 'bottom 100px', onToggle: (self) => { if (self.isActive) snav.dataset.tone = sec.dataset.tone; } });
+  });
+  ScrollTrigger.create({ trigger: prod, start: 'top top', end: 'bottom bottom', onUpdate: (self) => snav.style.setProperty('--p', self.progress.toFixed(4)) });
+  links.forEach((l) => l.dataset.sec.split(' ').forEach((id) => {
+    const sec = document.getElementById(id);
+    if (sec) ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: (self) => { if (self.isActive) setCurrent(l); } });
+  }));
+  ScrollTrigger.create({ trigger: $('.sh', prod), start: 'top 50%', end: 'bottom 50%', onToggle: (self) => { if (self.isActive) setCurrent(null); } });
+  if (subs.length) setCurrent(null);
+  return () => placeBar(false);
+});
+const placeProdNavs = () => prodNavs.forEach((f) => f());
+window.addEventListener('resize', placeProdNavs);
+
+/* ---------------------------------------------------------------- product modules (same behaviour as the product pages) */
+if ($('#dg')) initDiagram();
+$$('[role="tablist"]').forEach(initTabs);
+$$('.qa').forEach(initQa);
+initFlocal();
+
+function initDiagram() {
+  /* --- flow arrows -> wall shear stress -> SIG, drawn as the diagram scrolls through --- */
+  const legend = $$('#dgLegend li');
+  const setStage = (st) => legend.forEach((li) => li.classList.toggle('is-on', +li.dataset.st <= st));
+  if (reduce) setStage(3);
+  else {
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '#dg', start: 'top 82%', end: 'top 26%', scrub: 0.6,
+        onUpdate: (self) => setStage(self.progress > 0.66 ? 3 : self.progress > 0.35 ? 2 : self.progress > 0.02 ? 1 : 0),
+      },
+    });
+    tl.fromTo('.dg-s1 .dg-line', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.16, stagger: 0.02 }, 0)
+      .fromTo('.dg-s1 .dg-head', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04, stagger: 0.02 }, 0.12)
+      .fromTo('.dg-env, .dg-s1 text', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, 0.28)
+      .fromTo('.dg-wss .dg-line', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.1, stagger: 0.015 }, 0.37)
+      .fromTo('.dg-wss .dg-head', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04, stagger: 0.015 }, 0.43)
+      .fromTo('.dg-s2 .dg-lead, .dg-s2 text', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, 0.5)
+      .fromTo('.dg-strip', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, 0.67)
+      .fromTo('.dg-s3 > :not(.dg-strip)', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.07, stagger: 0.03 }, 0.74)
+      .fromTo('.dg-sec-l, .dg-secring', { autoAlpha: 0.15 }, { autoAlpha: 1, duration: 0.2 }, 0.05)
+      .set({}, {}, 1);
+  }
+}
+
+/* ============================================================ tabs (사용자별 혜택) : arrow keys, the active panel fades in */
+function initTabs(list) {
+  const tabs = $$('[role="tab"]', list);
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const ink = $('.utabs__ink', list);
+  const placeInk = () => {
+    const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true');
+    if (!ink || !t) return;
+    ink.style.setProperty('--x', `${t.offsetLeft}px`);
+    ink.style.setProperty('--w', `${t.offsetWidth}px`);
+  };
+  const select = (i, focus) => {
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+    });
+    placeInk();
+    if (focus) tabs[i].focus();
+    if (!reduce) gsap.fromTo($$('.utab__fx', panels[i]), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, overwrite: true });
+    ScrollTrigger.refresh();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', (e) => {
+      const k = tabs.indexOf(t);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); select((k + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length, true); }
+      if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+      if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+    });
+  });
+  placeInk();
+  window.addEventListener('resize', placeInk);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInk);
+}
+
+/* ============================================================ FAQ : native <details>, opened / closed with a height tween */
+function initQa(box) {
+  $$('details', box).forEach((d) => {
+    const sum = $('summary', d), body = $('.qa__a', d);
+    sum.addEventListener('click', (e) => {
+      if (reduce || !body) return;
+      e.preventDefault();
+      if (d.open) {
+        gsap.to(body, { height: 0, autoAlpha: 0, duration: 0.4, ease: 'power2.inOut', onComplete: () => { d.open = false; gsap.set(body, { clearProps: 'height,opacity,visibility' }); ScrollTrigger.refresh(); } });
+      } else {
+        d.open = true;
+        gsap.fromTo(body, { height: 0, autoAlpha: 0 }, { height: 'auto', autoAlpha: 1, duration: 0.5, ease: 'power3.out', onComplete: () => { gsap.set(body, { clearProps: 'height,opacity,visibility' }); ScrollTrigger.refresh(); } });
+      }
+    });
+  });
+}
+
+/* ============================================================ FLOCAL */
+function initFlocal() {
+  /* --- hero : particles stream to the right along a vessel-shaped band (centre faster than the walls).
+         Reduced motion: one still frame. Paused while the hero is off screen or the tab is hidden. --- */
+  const cv = $('#fhFlow'), stage = $('.sh--flo');
+  if (cv && cv.getContext) {
+    const ctx = cv.getContext('2d');
+    const COLORS = ['#2f6dff', '#2f6dff', '#19c8f0', '#19c8f0', '#4fa3ff', '#7df5e0', '#ff8a3d'];
+    let W = 0, H = 0, dpr = 1, parts = [], run = false, raf = 0, last = 0, t0 = performance.now();
+    // the band: a gently curving vessel, narrower in the middle, wider toward the right edge
+    const midY = (x, t) => H * 0.6 + H * 0.07 * Math.sin((x / W) * Math.PI * 1.25 - 0.6 + t * 0.0002);
+    const half = (x) => Math.min(H, W * 0.9) * (0.15 - 0.06 * Math.exp(-((((x / W) - 0.5) / 0.2) ** 2)) + 0.05 * Math.max(0, (x / W) - 0.6));
+    const spawn = (p, anyX) => {
+      p.u = (Math.random() * 2 - 1) * 0.97;
+      p.x = anyX ? Math.random() * W * 1.1 - W * 0.05 : -Math.random() * W * 0.15;
+      p.v = (0.085 + Math.random() * 0.04) * Math.max(W, 900) / 1000 * (1 - 0.7 * p.u * p.u);   // px per ms; parabolic profile (centre fastest)
+      p.c = COLORS[(Math.random() * COLORS.length) | 0];
+      if (p.c === '#ff8a3d' && Math.abs(p.u) > 0.4) p.c = '#19c8f0';             // warm streaks stay near the centre line
+      p.w = 0.7 + Math.random() * 1.4;
+      p.a = 0.3 + Math.random() * 0.6;
+      p.l = (24 + Math.random() * 70) * (1 - 0.5 * p.u * p.u);
+      return p;
+    };
+    const band = (t) => {                                                       // soft glow inside the vessel walls
+      const g = ctx.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0, 'rgba(47,109,255,0)');
+      g.addColorStop(0.35, 'rgba(47,109,255,.07)');
+      g.addColorStop(1, 'rgba(25,200,240,.12)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 24) ctx.lineTo(x, midY(x, t) - half(x));
+      for (let x = W; x >= 0; x -= 24) ctx.lineTo(x, midY(x, t) + half(x));
+      ctx.closePath();
+      ctx.fill();
+    };
+    const size = () => {
+      const r = stage.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(clamp(W * Math.min(H, W) / 1700, 220, 900));
+      parts = Array.from({ length: n }, () => spawn({}, true));
+    };
+    const draw = (dt, t) => {
+      ctx.clearRect(0, 0, W, H);
+      band(t);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+      for (const p of parts) {
+        p.x += p.v * dt;
+        if (p.x - p.l > W) spawn(p, false);
+        const y = midY(p.x, t) + p.u * half(p.x);
+        const yb = midY(p.x - p.l, t) + p.u * half(p.x - p.l);
+        const fade = clamp((p.x / W - 0.02) / 0.3, 0, 1);                     // streams appear from the left, fully lit past ~30%
+        if (fade <= 0) continue;
+        ctx.globalAlpha = p.a * fade;
+        ctx.strokeStyle = p.c;
+        ctx.lineWidth = p.w;
+        ctx.beginPath(); ctx.moveTo(p.x - p.l, yb); ctx.lineTo(p.x, y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    };
+    const loop = (now) => {
+      if (!run) return;
+      const dt = Math.min(48, now - last); last = now;
+      draw(dt, now - t0);
+      raf = requestAnimationFrame(loop);
+    };
+    const start = () => { if (run || reduce) return; run = true; last = performance.now(); raf = requestAnimationFrame(loop); };
+    const stop = () => { run = false; cancelAnimationFrame(raf); };
+    size();
+    if (reduce) draw(0, 0);
+    else {
+      gsap.fromTo(cv, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.8, ease: 'power2.out', delay: 0.2 });
+      start();
+      let inView = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((ents) => { ents.forEach((e) => { inView = e.isIntersecting; if (inView && !document.hidden) start(); else stop(); }); }, { threshold: 0.02 }).observe(stage);
+      }
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (inView) start(); });
+    }
+    let rt = 0;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (reduce) draw(0, 0); }, 150); });
+  }
+
+  /* --- 사용 과정 : the line through the five steps draws in --- */
+  if (!reduce) {
+    const line = $('.fpr__line i');
+    if (line) gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.fpr__list', start: 'top 80%', end: 'bottom 60%', scrub: 0.6 } });
+  }
+
+  /* --- certification : the check draws itself --- */
+  if (!reduce && $('.fce__card')) {
+    gsap.fromTo('.fce__c', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', scrollTrigger: { trigger: '.fce__card', start: 'top 85%', once: true } });
+    gsap.fromTo('.fce__v', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out', delay: 0.55, scrollTrigger: { trigger: '.fce__card', start: 'top 85%', once: true } });
+  }
+}
+
 /* ---------------------------------------------------------------- settle */
-const settle = () => { fitWordmark(); measureHero(); renderHero(heroP); ScrollTrigger.refresh(); syncCarousel(); };
+const settle = () => { fitWordmark(); measureHero(); renderHero(heroP); ScrollTrigger.sort(); ScrollTrigger.refresh(); syncCarousel(); placeProdNavs(); };   // sort: triggers below the pinned evidence block are measured after its spacer
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
 window.addEventListener('load', settle);

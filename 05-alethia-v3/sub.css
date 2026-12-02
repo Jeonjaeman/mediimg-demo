@@ -660,3 +660,13 @@
   .fce__ck svg { width: 32px; height: 32px; }
 }
 @media (max-width: 599px) { .fce__dl { grid-template-columns: 1fr; } }
+
+/* ---------- one-page main (index.html) : product blocks merged in ---------- */
+.toevi { margin-top: 64px; padding-top: 28px; border-top: 1px solid rgba(10, 22, 34, .14); }
+.toevi a { display: inline-flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; letter-spacing: -.02em; color: inherit; }
+.toevi a .ico { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; border: 1px solid currentColor; align-items: center; justify-content: center; transition: transform .4s var(--ease); }
+.toevi a .ico svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.toevi a:hover .ico { transform: translateX(5px); }
+.toevi a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+[data-tone="dark"] .toevi { border-top-color: rgba(255, 255, 255, .16); }
+@media (max-width: 899px) { .toevi { margin-top: 48px; } .toevi a { font-size: 16px; } }
