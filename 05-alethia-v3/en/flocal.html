@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEDIIMG · FloCal | From Vessel Morphology to Flow Rate</title>
+<meta name="description" content="FloCal is TOF-MRA-based cerebrovascular flow rate analysis software. It adds quantitative SIG-based flow rate estimates to TOF-MRA images to support review of cerebrovascular structure and blood flow characteristics.">
+<meta name="theme-color" content="#030a1c">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../assets/brand/favicon.png">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.css">
+<link rel="alternate" hreflang="ko" href="../flocal.html">
+<link rel="alternate" hreflang="en" href="flocal.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../sub.css">
+</head>
+<body class="sub sub--flo" data-page="flocal">
+
+<header class="hd" id="hd" data-tone="dark">
+  <a class="hd__logo" href="index.html" aria-label="MEDIIMG Home"><img src="../../assets/client-1110/logo_mediimg.svg" alt="MEDIIMG" width="1431" height="358"></a>
+
+  <nav class="hd__nav" aria-label="Main Navigation">
+    <div class="hd__item"><a class="hd__link" href="index.html#history">Company</a></div>
+    <div class="hd__item has-sub">
+      <a class="hd__link" href="neuflow.html">NeuFlow <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+      <div class="hd__sub">
+        <a href="neuflow.html#intro"><i>01</i>Overview</a>
+        <a href="neuflow.html#features"><i>02</i>Key Features</a>
+        <a href="neuflow.html#fields"><i>03</i>Clinical Value</a>
+        <a href="neuflow.html#faq"><i>04</i>FAQ</a>
+      </div>
+    </div>
+    <div class="hd__item"><a class="hd__link is-active" href="flocal.html" aria-current="page">FloCal</a></div>
+    <div class="hd__item"><a class="hd__link" href="index.html#evidence">Evidence</a></div>
+    <div class="hd__item"><a class="hd__link" href="index.html#contact">Contact</a></div>
+  </nav>
+
+  <div class="hd__right">
+    <div class="hd__lang" role="group" aria-label="Language"><a href="../flocal.html" lang="ko" data-lang>KR</a><span>/</span><a class="is-on" href="flocal.html" lang="en" aria-current="true">EN</a></div>
+    <a class="hd__cta" href="#contact"><span>Product Inquiry</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+    <button type="button" class="hd__burger" id="burger" aria-label="Open Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <ul>
+    <li><a href="index.html#history"><span>01</span>Company</a></li>
+    <li><a href="neuflow.html"><span>02</span>NeuFlow</a></li>
+    <li><a href="flocal.html"><span>03</span>FloCal</a></li>
+    <li><a href="index.html#evidence"><span>04</span>Evidence</a></li>
+    <li><a href="#contact"><span>05</span>Contact</a></li>
+  </ul>
+  <p class="mnav__lang"><a href="../flocal.html" lang="ko" data-lang>KR</a> / <a class="is-on" href="flocal.html" lang="en" aria-current="true">EN</a></p>
+</div>
+
+<main>
+
+<section class="sh sh--flo" id="top" data-tone="dark">
+  <canvas class="fh__flow" id="fhFlow" aria-hidden="true"></canvas>
+  <div class="sh__scrim" aria-hidden="true"></div>
+  <div class="sh__in sh__in--c">
+    <h1 class="sh__tag fh__name"><img src="../../assets/client-1110/logo_flocal_white.png" alt="FloCal" width="1010" height="229"></h1>
+    <div class="fh__tags"><span class="tag tag--light">PRODUCT · 02</span><span class="tag">TOF-MRA-Based Cerebrovascular Flow Rate Analysis</span></div>
+    <p class="sh__title sh__title--3"><span class="ln"><span>A more detailed analysis of vessel morphology and flow rate</span></span></p>
+    <p class="sh__desc">Quantitative SIG-based flow rate estimates derived from TOF-MRA help users understand both cerebrovascular structure and blood flow characteristics.</p>
+    <a class="btn btn--solid sh__btn" href="#contact"><span>Product Inquiry</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+  </div>
+  <div class="sh__scroll"><i></i>Scroll to discover</div>
+</section>
+
+<nav class="snav" id="snav" data-tone="dark" aria-label="FloCal Section Navigation">
+  <div class="snav__in">
+    <span class="snav__lb">FLOCAL</span>
+    <ul class="snav__list" id="snavList">
+      <li><a href="#overview" data-sec="overview"><i>01</i>Overview</a></li>
+      <li><a href="#features" data-sec="features"><i>02</i>Key Features</a></li>
+      <li><a href="#process" data-sec="process"><i>03</i>Workflow</a></li>
+      <li><a href="#guide" data-sec="guide"><i>04</i>Clinical Use</a></li>
+      <li><a href="#cert" data-sec="cert"><i>05</i>Certification</a></li>
+      <li><a href="#faq" data-sec="faq"><i>06</i>FAQ</a></li>
+      <li class="snav__bar" aria-hidden="true"></li>
+    </ul>
+  </div>
+  <i class="snav__prog" id="snavProg" aria-hidden="true"></i>
+</nav>
+
+<div id="overview">
+<section class="fov sec sec--cream" data-tone="light">
+  <div class="wrap fov__grid">
+    <div class="fov__copy">
+      <span class="tag" data-reveal>What Does FloCal Measure?</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>What Does FloCal Measure?</span></span></h2>
+      <p class="fov__lead" data-reveal>FloCal analyzes original cerebrovascular TOF-MRA DICOM images. It provides SIG-based flow rate estimates and upper and lower bounds for vessel regions selected by clinicians, along with interregion ratios and vessel radius, length, and angle. Results are displayed in color on a 3D vessel image.</p>
+    </div>
+    <ol class="fov__io" data-slide="right">
+      <li><span>INPUT</span><b>Original cerebrovascular TOF-MRA DICOM images</b></li>
+      <li><span>OUTPUT</span><b>SIG-based flow rate estimates</b><ul><li>Upper and lower bounds</li><li>Interregion ratios</li><li>Vessel radius, length, and angle</li></ul></li>
+      <li><span>VIEW</span><b>Color display on a 3D vessel image</b></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fdf sec" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head sec__head--split">
+      <div>
+        <span class="tag" data-reveal>PC-MR vs. FloCal</span>
+        <h2 class="h2 js-lines"><span class="ln"><span>Comparison With Conventional Methods</span></span></h2>
+      </div>
+      <p data-reveal>PC-MR calculates flow rate from velocity-encoded images. FloCal derives flow rate estimates from SIG in existing TOF-MRA images. Users can review vessel morphology and quantitative flow-related data together in 3D color images.</p>
+    </header>
+
+    <div class="vs" role="table" aria-label="PC-MR and FloCal Comparison">
+      <div class="vs__row vs__row--head" role="row"><span role="columnheader"></span><span role="columnheader">PC-MR</span><span role="columnheader"><img src="../../assets/client-1110/logo_flocal_white.png" alt="FloCal" width="1010" height="229" loading="lazy"></span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>01</i>Examination and Imaging</span><span role="cell">Dedicated velocity-encoded images</span><span role="cell">Original TOF-MRA images</span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>02</i>Timing and Workflow</span><span role="cell">Flow analysis after a dedicated acquisition</span><span role="cell">Post-processing of acquired TOF images</span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>03</i>Results and Data</span><span role="cell">Flow rate derived from velocity and cross-sectional area</span><span role="cell">SIG-based flow rate estimate</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="ffe sec sec--cream" id="features" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>Key Features</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>FloCal Key Features</span></span></h2>
+    </header>
+    <div class="ffe__grid ffe__grid--text">
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.01</i><em>LOCAL · PACS</em></div>
+        <h3>Use Existing TOF-MRA Images</h3>
+        <p>Load and analyze cerebrovascular TOF-MRA DICOM images stored locally or in PACS.</p>
+      </article>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.02</i><em>3D · 2D</em></div>
+        <h3>View Vessels in 3D</h3>
+        <p>Create a 3D representation of the cerebral blood vessels and review it alongside 2D cross-sectional images. Rotation and zoom are supported.</p>
+      </article>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.03</i><em>ROI · SIG</em></div>
+        <h3>SIG-Based Flow Rate Estimation</h3>
+        <p>Estimate flow rate and upper and lower bounds in a region of interest selected by a clinician. The calculation uses the signal intensity gradient (SIG).</p>
+      </article>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.04</i><em>COLOR MAP</em></div>
+        <h3>Display Values in Color</h3>
+        <p>Calculated values are displayed in color on the regions of interest in the 3D vessel image. Users set the color range. The colors themselves do not classify findings as normal or diseased.</p>
+      </article>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.05</i><em>RATIO</em></div>
+        <h3>Compare Vessel Regions</h3>
+        <p>Review flow rate ratios and radius ratios for selected regions. Vessel radius, length, and angle are also provided.</p>
+      </article>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.06</i><em>PDF · PACS</em></div>
+        <h3>Generate a Results Report</h3>
+        <p>Generate a PDF report of the analysis results and save it locally or send it to PACS.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="fpr" id="process" data-tone="dark">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag tag--light" data-reveal>How It Works</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>Five Steps From Loading Images to the Report</span></span></h2>
+    </header>
+    <div class="fpr__line" aria-hidden="true"><i></i></div>
+    <ol class="fpr__list fpr__list--text">
+      <li class="fpr__i" data-reveal>
+        <span class="fpr__no">STEP 01</span>
+        <b class="fpr__n" aria-hidden="true">01</b>
+        <h3>Load Images</h3><p>Load TOF-MRA DICOM images from local storage or PACS.</p>
+      </li>
+      <li class="fpr__i" data-reveal>
+        <span class="fpr__no">STEP 02</span>
+        <b class="fpr__n" aria-hidden="true">02</b>
+        <h3>Review Vessel Images</h3><p>Review 3D vessel and cross-sectional images to identify the area to analyze.</p>
+      </li>
+      <li class="fpr__i" data-reveal>
+        <span class="fpr__no">STEP 03</span>
+        <b class="fpr__n" aria-hidden="true">03</b>
+        <h3>Select a Region of Interest (ROI)</h3><p>A clinician selects the vessel region to analyze and assigns a vessel name.</p>
+      </li>
+      <li class="fpr__i" data-reveal>
+        <span class="fpr__no">STEP 04</span>
+        <b class="fpr__n" aria-hidden="true">04</b>
+        <h3>Review the Results</h3><p>Review the SIG-based flow rate estimate and color display for the selected region.</p>
+      </li>
+      <li class="fpr__i" data-reveal>
+        <span class="fpr__no">STEP 05</span>
+        <b class="fpr__n" aria-hidden="true">05</b>
+        <h3>Generate the Report</h3><p>Compile the analysis results in a PDF report and save it locally or send it to PACS.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="fgd sec sec--cream" id="guide" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>Clinical Use Guide</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>Clinical Use</span></span></h2>
+    </header>
+
+    <div class="fgd__apply" data-reveal>
+      <h3>Conditions and Patients to Consider</h3>
+      <p class="fgd__target">Cerebrovascular TOF-MRA Image Analysis</p>
+      <ul class="chips"><li>View Vessels in 3D</li><li>Estimate flow rate using SIG</li><li>Generate a results report</li></ul>
+    </div>
+
+    <p class="nff__lb" data-reveal>Benefits by User Group</p>
+    <div class="utabs" role="tablist" aria-label="Benefits by User Group" data-reveal>
+      <button type="button" role="tab" id="ftab-doc" aria-controls="fpan-doc" aria-selected="true">Clinicians and Hospitals</button>
+      <button type="button" role="tab" id="ftab-pat" aria-controls="fpan-pat" aria-selected="false" tabindex="-1">Patients and Screening Participants</button>
+      <span class="utabs__ink" aria-hidden="true"></span>
+    </div>
+    <div class="utab utab--text" role="tabpanel" id="fpan-doc" aria-labelledby="ftab-doc" tabindex="0">
+      <ol class="utab__list utab__list--2">
+        <li class="utab__fx"><i>01</i><h3>Additional Information From Cerebrovascular Analysis</h3><p>Existing TOF-MRA images provide cerebrovascular structure and additional SIG-based flow rate information, making it possible to examine hemodynamic characteristics from multiple perspectives.</p></li>
+        <li class="utab__fx"><i>02</i><h3>Quantitative Data to Support Clinical Care</h3><p>Review vessel-specific flow rate estimates and interregion ratios as numbers and 3D color images. Use the data when reviewing the patient’s condition and discussing care.</p></li>
+      </ol>
+    </div>
+    <div class="utab utab--text" role="tabpanel" id="fpan-pat" aria-labelledby="ftab-pat" tabindex="0" hidden>
+      <ol class="utab__list utab__list--2">
+        <li class="utab__fx"><i>01</i><h3>Understanding Cerebral Blood Flow</h3><p>In addition to the vessel morphology shown on conventional MRA, patients can review SIG-based flow rate information with their clinician to better understand their cerebrovascular status.</p></li>
+        <li class="utab__fx"><i>02</i><h3>More Detailed Discussions About Cerebrovascular Health</h3><p>Discuss your results with a clinician using cerebrovascular structure and quantitative flow-related information to better understand your health status.</p></li>
+      </ol>
+    </div>
+
+    <div class="rsch rsch--one">
+      <p class="nff__lb" data-reveal>Related Research</p>
+      <ol class="rsch__list">
+        <li data-reveal><span class="rsch__j">Scientific Reports · 2025</span><b lang="en">Arterial flow volume measurement using signal intensity gradient versus phase contrast.</b><span class="rsch__t" lang="en">Lee CH et al. Scientific Reports 2025;15:44848. <a href="https://doi.org/10.1038/s41598-025-28379-7" target="_blank" rel="noopener">doi:10.1038/s41598-025-28379-7</a></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="fce sec" id="cert" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>Certification</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>FloCal Certification</span></span></h2>
+    </header>
+    <div class="fce__card" data-reveal>
+      <div class="fce__head">
+        <i class="fce__ck" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="fce__c" pathLength="1" cx="20" cy="20" r="18"/><path class="fce__v" pathLength="1" d="M11.5 20.8 17.6 27 28.8 13.6"/></svg></i>
+        <div class="fce__t">
+          <span class="fce__flag">KOREA · Medical Device Manufacturing Certification</span>
+          <h3>FloCal · No. 제인 24-1076호</h3>
+        </div>
+      </div>
+      <dl class="fce__dl">
+        <div><dt>Issuing Authority</dt><dd>Ministry of Food and Drug Safety (MFDS)</dd></div>
+        <div><dt>Certification Date</dt><dd>2024.11.27</dd></div>
+        <div><dt>Device Category</dt><dd>Brain Image Analysis Software</dd></div>
+        <div><dt>Classification Code and Class</dt><dd>E06020.02 · Class II</dd></div>
+        <div class="fce__wide"><dt>Intended Use</dt><dd>Software that generates 3D vessel images from TOF-MRA DICOM data, calculates flow rate values, and uses those values to display the vessels in color.</dd></div>
+      </dl>
+      <p class="fce__h"><time>November 27, 2024</time><span>FloCal obtained medical device manufacturing certification (No. 제인 24-1076호).</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="nfq sec sec--cream" id="faq" data-tone="light">
+  <div class="wrap nfq__grid">
+    <header class="sec__head">
+      <span class="tag" data-reveal>FAQ</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>Frequently Asked Questions</span></span></h2>
+    </header>
+    <div class="qa" data-reveal>
+      <details class="qa__i" open><summary><i>Q1</i><span>What MRI images are needed?</span></summary><div class="qa__a"><p>Original DICOM images from a cerebrovascular TOF-MRA scan are required. Standard brain MRI or screenshots alone do not support the same analysis.</p></div></details>
+      <details class="qa__i"><summary><i>Q2</i><span>Can the colors alone identify disease?</span></summary><div class="qa__a"><p>Colors represent SIG-based flow rate estimates within the configured range. The colors do not automatically classify findings as normal or at risk. Qualified clinicians interpret the results.</p></div></details>
+      <details class="qa__i"><summary><i>Q3</i><span>Is the product intended for use by patients?</span></summary><div class="qa__a"><p>This image analysis software is used by licensed healthcare professionals. Clinicians consider the images and the patient’s condition when deciding on further examinations or care.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="end end--sub end--flo" id="contact" data-tone="dark">
+  <div class="end__cta">
+    <span class="tag tag--light" data-reveal>Product Inquiry</span>
+    <h2 class="end__h js-lines"><span class="ln"><span>FloCal Product Inquiry</span></span></h2>
+    <p data-reveal>For product or research inquiries, contact <a href="mailto:info@mediimg.com">info@mediimg.com</a> or <a href="tel:024845773">02-484-5773</a> <span class="chk" title="Awaiting client confirmation ④">Recipient email pending confirmation ④</span></p>
+    <div class="end__btns" data-reveal>
+      <a class="btn btn--solid" href="mailto:info@mediimg.com?subject=%5BFloCal%5D%20Product%20Inquiry"><span>Product Inquiry</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+      <a class="btn btn--aqua" href="neuflow.html"><span>Explore NeuFlow</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+    </div>
+  </div>
+  <footer class="ft">
+    <div class="ft__top">
+      <p class="ft__addr">Suite 701, Yangjae DS Tower, 3 Gangnam-daero 16-gil,<br>Seocho-gu, Seoul, Korea<small>R&amp;D Center: Suite 6, 2F, Seoul National University Bundang Hospital Healthcare Innovation Park (HIP), Bundang-gu, Seongnam, Gyeonggi-do, Korea</small></p>
+      <div class="ft__cols">
+        <div><h4>MEDIIMG</h4><a href="index.html#history">Company</a><a href="technology.html">Technology</a><a href="index.html#contact">Contact</a></div>
+        <div><h4>Product</h4><a href="neuflow.html">NeuFlow</a><a href="neuflow.html#steps">How it works</a><a href="flocal.html">FloCal</a></div>
+        <div><h4>Evidence</h4><a href="index.html#evidence">Publications</a><a href="index.html#evidence">Hospitals</a><a href="index.html#history">History</a></div>
+        <div class="ft__cert"><h4>Certified</h4><span>NeuFlow · FDA 510(k) Cleared · K240385</span><span>MFDS Medical Device Certification<br>NeuFlow (No. 제인 23-4077호)<br>FloCal (No. 제인 24-1076호)</span><span>GMP · ISO 13485 · ISO 27000 Series · HIPAA</span></div>
+      </div>
+    </div>
+    <div class="ft__bot">
+      <span>© 2018 MEDIIMG Co., Ltd.</span>
+      <span>MEDIIMG Corp. · TEL 02-484-5773 · info@mediimg.com</span>
+      <button type="button" id="toTop">Back to top ↑</button>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="module" src="../sub.js"></script>
+</body>
+</html>

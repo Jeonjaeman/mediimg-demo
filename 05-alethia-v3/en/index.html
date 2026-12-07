@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en" class="hx-page">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEDIIMG · NeuFlow · FloCal | Review signs of stroke risk with NeuFlow SIG</title>
+<meta name="description" content="NeuFlow is medical device software that analyzes cerebrovascular structure and blood flow–related characteristics in TOF-MRA images. It presents information from existing scans as 3D vessel images and quantitative SIG data to help clinicians assess stroke risk.">
+<meta name="theme-color" content="#02050c">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../assets/brand/favicon.png">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.css">
+<link rel="preload" as="image" href="../../assets/seq/specimen_v3/0001.webp">
+<link rel="alternate" hreflang="ko" href="../index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../sub.css">
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__row">
+    <span>MEDIIMG / NEUFLOW</span>
+    <span>LOADING</span>
+    <span id="loaderNum">000</span>
+  </div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+</div>
+
+<header class="hd" id="hd" data-tone="dark">
+  <a class="hd__logo" href="#hero" aria-label="MEDIIMG Home"><img src="../../assets/client-1110/logo_mediimg.svg" alt="MEDIIMG" width="1431" height="358"></a>
+
+  <nav class="hd__nav" aria-label="Main Navigation">
+    <div class="hd__item"><a class="hd__link" href="#history">Company</a></div>
+    <div class="hd__item has-sub">
+      <a class="hd__link" href="neuflow.html" data-nav="neuflow">NeuFlow <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+      <div class="hd__sub">
+        <a href="neuflow.html#intro"><i>01</i>Overview</a>
+        <a href="neuflow.html#features"><i>02</i>Key Features</a>
+        <a href="neuflow.html#fields"><i>03</i>Clinical Value</a>
+        <a href="neuflow.html#faq"><i>04</i>FAQ</a>
+      </div>
+    </div>
+    <div class="hd__item has-sub">
+      <a class="hd__link" href="flocal.html" data-nav="flocal">FloCal <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+      <div class="hd__sub">
+        <a href="flocal.html#overview"><i>01</i>Overview</a>
+        <a href="flocal.html#features"><i>02</i>Key Features</a>
+        <a href="flocal.html#process"><i>03</i>Workflow</a>
+        <a href="flocal.html#guide"><i>04</i>Clinical Use</a>
+        <a href="flocal.html#cert"><i>05</i>Certification</a>
+        <a href="flocal.html#faq"><i>06</i>FAQ</a>
+      </div>
+    </div>
+    <div class="hd__item"><a class="hd__link" href="#evidence">Evidence</a></div>
+    <div class="hd__item"><a class="hd__link" href="#contact">Contact</a></div>
+  </nav>
+
+  <div class="hd__right">
+    <div class="hd__lang" role="group" aria-label="Language"><a href="../index.html" lang="ko" data-lang>KR</a><span>/</span><a class="is-on" href="index.html" lang="en" aria-current="true">EN</a></div>
+    <a class="hd__cta" href="#contact"><span>Product Inquiry</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+    <button type="button" class="hd__burger" id="burger" aria-label="Open Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <ul>
+    <li><a href="#history"><span>01</span>Company</a></li>
+    <li><a href="#neuflow"><span>02</span>NeuFlow</a></li>
+    <li><a href="#flocal"><span>03</span>FloCal</a></li>
+    <li><a href="#evidence"><span>04</span>Evidence</a></li>
+    <li><a href="#contact"><span>05</span>Contact</a></li>
+  </ul>
+  <p class="mnav__lang"><a href="../index.html" lang="ko" data-lang>KR</a> / <a class="is-on" href="index.html" lang="en" aria-current="true">EN</a></p>
+</div>
+
+<main>
+
+<section class="hero" id="hero" data-tone="dark">
+  <div class="hero__stage">
+    <canvas class="hero__canvas" id="seq" aria-hidden="true"></canvas>
+    <img class="hero__real" id="heroReal" src="../../assets/client-1110/result_roi_1116.webp" alt="NeuFlow results screen showing 3D cerebral vessels and vessel-specific SIG values (ICA(R) 6.912, ICA(L) 7.177, BA 7.945)" width="1544" height="1085" decoding="async">
+    <div class="hero__dim" aria-hidden="true"></div>
+    <div class="hero__scrim hero__scrim--a" aria-hidden="true"></div>
+    <div class="hero__scrim hero__scrim--b" aria-hidden="true"></div>
+
+    <div class="hero__intro">
+      <div class="hero__head">
+        <h1 class="hero__title"><span class="ln"><span>Use NeuFlow’s SIG analysis</span></span>
+          <span class="ln"><span>to help identify <span class="nb">signs of stroke risk.</span></span></span></h1>
+        <div class="hero__sub">
+          <p><strong>A TOF-MRA-based marker of cerebrovascular disease risk.</strong><br>NeuFlow is medical device software that analyzes cerebrovascular structure and blood flow–related characteristics in TOF-MRA images. It presents information from existing scans as 3D vessel images and quantitative SIG data to help clinicians assess stroke risk.</p>
+          <p class="hero__cert">FDA 510(k) Cleared · K240385 — MFDS medical device certification <span class="nb">No. 제인 23-4077호</span></p>
+        </div>
+        <a class="btn hero__btn" href="#contact"><span>Product Inquiry</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+      </div>
+      <div class="hero__foot">
+        <div class="hero__scroll"><i></i>Scroll to discover</div>
+      </div>
+    </div>
+
+    <div class="hero__state">
+      <p class="hero__kicker">SIGNAL INTENSITY GRADIENT<br>Signs of Stroke Risk</p>
+      <div class="hero__copy" id="heroCopy">
+        <h2 class="hero__stmt">
+          <span class="ln"><span>From signal changes at the vessel boundary to vessel-specific quantitative data</span></span>
+          
+        </h2>
+        <p class="hero__desc"><strong>Visualize blood flow characteristics from grayscale MRA in color and numbers.</strong> Analysis of signal changes at the vessel boundary (SIG) provides information related to wall shear stress, the force exerted by flowing blood along the vessel wall. This SIG-based imaging biomarker supports quantitative assessment by clinicians and helps patients and screening participants understand their results.</p>
+      </div>
+      <p class="hero__src" data-src>NeuFlow measurement results</p>
+      <div class="pin pin--left" data-pin="icar"><div class="pin__in"><span class="pin__dot"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="2.2"/><path d="M18 8.5v5M18 22.5v5M8.5 18h5M22.5 18h5"/></svg></span><span class="pin__lb">ICA (R)<i class="pin__k"> · MEAN SIG</i><br><b>6.912</b></span></div></div>
+      <div class="pin" data-pin="ical"><div class="pin__in"><span class="pin__dot"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="2.2"/><path d="M18 8.5v5M18 22.5v5M8.5 18h5M22.5 18h5"/></svg></span><span class="pin__lb">ICA (L)<i class="pin__k"> · MEAN SIG</i><br><b>7.177</b></span></div></div>
+      <div class="pin pin--down" data-pin="ba"><div class="pin__in"><span class="pin__dot"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="2.2"/><path d="M18 8.5v5M18 22.5v5M8.5 18h5M22.5 18h5"/></svg></span><span class="pin__lb">BA<i class="pin__k"><br>MEAN SIG</i><br><b>7.945</b></span></div></div>
+    </div>
+
+    <div class="hud" aria-hidden="true"><span>MOTION STUDY</span><span id="hudFrame">FRAME 001/121</span><span id="hudMode">RENDER</span></div>
+  </div>
+</section>
+
+<section class="hist sec sec--cream" id="history" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head sec__head--split">
+      <div>
+        <span class="tag" data-reveal>COMPANY · HISTORY</span>
+        <h2 class="h2 js-lines"><span class="ln"><span>MEDIIMG develops innovative medical solutions that address previously unmet needs</span></span></h2>
+      </div>
+      <p data-reveal>Since its founding in January 2018, MEDIIMG has obtained medical device manufacturing certification, confirmed eligibility to apply for New Health Technology Assessment, and obtained FDA 510(k) clearance, bringing quantitative cerebrovascular analysis into clinical practice.</p>
+    </header>
+
+    <ul class="cfacts" data-reveal>
+      <li><span>Company Name</span><b>MEDIIMG Corp.</b></li>
+      <li><span>Chief Executive Officer</span><b>Seul-Ki Jeong, MD</b></li>
+      <li><span>Founded</span><b>January 2018</b></li>
+      <li><span>Employees</span><b>11</b></li>
+      <li><span>Headquarters and R&amp;D Center</span><b>Suite 701, Yangjae DS Tower, 3 Gangnam-daero 16-gil, Seocho-gu, Seoul, Korea<small>R&amp;D Center: Suite 6, 2F, Seoul National University Bundang Hospital Healthcare Innovation Park (HIP), Bundang-gu, Seongnam, Gyeonggi-do, Korea</small></b></li>
+    </ul>
+
+    <div class="tl" id="tl">
+      <div class="tl__side">
+        <div class="tl__sticky">
+          <span class="tag">TIMELINE</span>
+          <div class="tl__year" id="tlYear" aria-live="polite"><b id="tlYearNum">2018</b><span id="tlYearLb">Founding</span></div>
+          <div class="tl__prog"><i id="tlProg"></i></div>
+        </div>
+      </div>
+      <ol class="tl__list">
+        <li class="tl__group" data-year="2018" data-lb="Founding and R&amp;D">
+          <h3>2018 — 2021</h3>
+          <ul>
+            <li data-reveal><time>2018.01</time><p>MEDIIMG Corp. founded</p></li>
+            <li data-reveal><time>2021.07</time><p>Dedicated corporate R&amp;D department established</p></li>
+            <li data-reveal><time>2021.11</time><p>Completed the Didimdol Startup Growth Technology Development Program (Ministry of SMEs and Startups).</p></li>
+          </ul>
+        </li>
+        <li class="tl__group" data-year="2022" data-lb="Regulatory Authorizations">
+          <h3>2022</h3>
+          <ul>
+            <li data-reveal><time>2022.10</time><p>Received certification of compliance with Medical Device Good Manufacturing Practice (GMP).</p></li>
+            <li data-reveal><time>2022.12</time><p>Obtained a medical device manufacturing license.</p></li>
+          </ul>
+        </li>
+        <li class="tl__group" data-year="2023" data-lb="Certification and Investment">
+          <h3>2023</h3>
+          <ul>
+            <li data-reveal><time>2023.01</time><p>Obtained medical device manufacturing certification (product authorization).</p></li>
+            <li data-reveal><time>2023.05</time><p>Completed the Overseas Standards Certification Support Program (Ministry of SMEs and Startups).</p></li>
+            <li data-reveal><time>2023.08</time><p>Completed the Bio and Medical Company Capacity-Building Program (Institute of Science and Technology).</p></li>
+            <li data-reveal><time>2023.09</time><p>Health Insurance Review &amp; Assessment Service confirmed that the SIG measurement technology was eligible to apply for New Health Technology Assessment.</p></li>
+            <li data-reveal><time>2023.10</time><p>Obtained venture business certification.</p></li>
+            <li data-reveal><time>2023.12</time><p>Secured seed investment from the accelerator Bluepoint Partners.</p></li>
+          </ul>
+        </li>
+        <li class="tl__group" data-year="2024" data-lb="FDA 510(k) · TIPS">
+          <h3>2024</h3>
+          <ul>
+            <li data-reveal><time>2024.03</time><p>Selected for AI Data Center services (Artificial Intelligence Industry Cluster Agency) and completed the K-BioHealth Regional Center Support Program (Seoul National University Bundang Hospital).</p></li>
+            <li data-reveal><time>2024.05</time><p>Received corporate research institute certification and relocated the research institute to Seoul National University Bundang Hospital’s Healthcare Innovation Park (HIP).</p></li>
+            <li data-reveal><time>2024.06</time><p>Completed the Health Industry Patent Strategy and Regulatory Consulting Support Program and the Digital Innovative Medical Device Development Support Program.</p></li>
+            <li data-reveal><time>2024.07</time><p>Selected for the TIPS program.</p></li>
+            <li data-reveal><time>2024.08</time><p>Completed company support under the K-Medical Industry Global Market Platform Development Program.</p></li>
+            <li data-reveal class="is-key"><time>2024.10</time><p>  FDA 510(k) cleared (K240385). Selected for the Google for Startups Cloud Program and TIPS follow-on programs (overseas marketing and startup commercialization). Completed the Medical Device Commercialization Support Program (Chonnam National University Industry–Academic Cooperation Foundation).</p></li>
+          </ul>
+        </li>
+        <li class="tl__group" data-year="2025" data-lb="DIPS and ISO">
+          <h3>2025</h3>
+          <ul>
+            <li data-reveal><time>2025.04</time><p>Selected for the Ministry of SMEs and Startups’ DIPS 1000 program.</p></li>
+            <li data-reveal><time>2025.08</time><p>Obtained three ISO 27000-series information security certifications, HIPAA-related recognition, and ISO 13485 certification.</p></li>
+            <li data-reveal><time>2025.10</time><p>Met the Ministry of SMEs and Startups’ innovative product criteria.</p></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="prod sub sub--nf" id="neuflow">
+<div class="prod__pin">
+
+<nav class="snav snav--grp" data-tone="dark" aria-label="NeuFlow Section Navigation">
+  <div class="snav__in">
+    <span class="snav__lb">NEUFLOW</span>
+    <ul class="snav__list">
+      <li><a href="#nf-intro" data-grp="ov"><i>01</i>Overview</a></li>
+      <li><a href="#sig" data-grp="fn"><i>02</i>Key Features</a></li>
+      <li><a href="#nf-fields" data-grp="cv"><i>03</i>Clinical Value</a></li>
+      <li><a href="#faq" data-grp="faq"><i>04</i>FAQ</a></li>
+      <li class="snav__bar" aria-hidden="true"></li>
+    </ul>
+    <div class="snav__subs">
+      <ul class="snav__sub" data-grp="ov" aria-label="Overview">
+        <li><a href="#nf-intro" data-sec="nf-intro">Product Overview</a></li>
+        <li><a href="#nf-compare" data-sec="nf-compare">Comparison With Conventional MRA</a></li>
+        <li><a href="#nf-cert" data-sec="nf-cert">Certification and Clearance</a></li>
+      </ul>
+      <ul class="snav__sub" data-grp="fn" aria-label="Key Features">
+        <li><a href="#sig" data-sec="sig nf-features">Key Features</a></li>
+        <li><a href="#nf-steps" data-sec="nf-steps">Workflow</a></li>
+      </ul>
+      <ul class="snav__sub" data-grp="cv" aria-label="Clinical Value">
+        <li><a href="#nf-fields" data-sec="nf-fields">Clinical Applications</a></li>
+        <li><a href="#nf-benefits" data-sec="nf-benefits">Benefits by User Group</a></li>
+      </ul>
+    </div>
+  </div>
+  <i class="snav__prog" aria-hidden="true"></i>
+</nav>
+
+<div class="prod__track">
+
+<section class="sh sh--nf hxs" data-nofit id="nf-top" data-tone="dark">
+  <div class="sh__bg" aria-hidden="true"><img src="../../assets/client-1110/vessel_full_b.webp" alt="" width="1480" height="1063" loading="lazy"></div>
+  <div class="sh__scrim" aria-hidden="true"></div>
+  <div class="sh__in">
+    <div class="sh__tag nfh__id">
+      <h2 class="nfh__name"><img src="../../assets/client-1110/logo_neuflow_white.png" alt="NeuFlow" width="1162" height="220"></h2>
+      <span class="tag tag--light">PRODUCT · 01</span>
+    </div>
+    <p class="sh__tag nfh__def">A TOF-MRA-based marker of cerebrovascular disease risk</p>
+    <p class="sh__title sh__title--3"><span class="ln"><span>A new look at signs of stroke risk through cerebral blood flow</span></span></p>
+    <p class="sh__desc">3D color MRA and quantitative SIG analysis visualize cerebrovascular hemodynamics and provide a new way to understand cerebrovascular health.</p>
+    <p class="sh__cert">FDA 510(k) Cleared · K240385 — MFDS medical device certification <span class="nb">No. 제인 23-4077호</span></p>
+    <button type="button" class="btn btn--solid sh__btn" data-modal="brochure"><span>Request a Brochure</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></button>
+  </div>
+  <p class="nfh__src" aria-hidden="true">3D COLOR MRA · SIG</p>
+  <div class="sh__scroll"><i></i>Scroll to discover</div>
+</section>
+
+<section class="nfi sec sec--cream hxs" id="nf-intro" data-tone="light">
+  <div class="wrap nfi__grid">
+    <div class="nfi__copy">
+      <span class="tag" data-reveal>Product Overview</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>A TOF-MRA-based marker of cerebrovascular disease risk.</span></span></h2>
+      <p class="nfi__lead" data-reveal>NeuFlow is medical device software that analyzes cerebrovascular structure and blood flow–related characteristics in TOF-MRA images. It presents information from existing scans as 3D vessel images and quantitative SIG data to help clinicians assess stroke risk.</p>
+      <ul class="nfi__kv" data-reveal>
+        <li><span>INPUT</span><b>TOF-MRA images</b></li>
+        <li><span>OUTPUT</span><b>3D vessel images and vessel-specific quantitative SIG data</b></li>
+      </ul>
+      <div class="nfi__sig" data-reveal>
+        <h3>What Is SIG?</h3>
+        <p>NeuFlow analyzes signal intensity variations near vessel boundaries on TOF-MRA to derive vessel-specific quantitative data. Wall shear stress is the force per unit area exerted along the vessel wall by flowing blood. SIG has been studied as a surrogate marker for related hemodynamic characteristics.</p>
+      </div>
+    </div>
+
+    <figure class="dg" id="dg">
+      <div class="dg__card">
+        <div class="dg__views">
+          <svg class="dg__side" viewBox="0 0 640 420" role="img" aria-label="Vessel side-view diagram showing the longest flow arrows at the center and shorter arrows near the wall, wall shear stress along the vessel wall, and SIG at the boundary where signal intensity changes">
+            <defs>
+              <linearGradient id="dgGray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f6f6"/><stop offset=".5" stop-color="#8d999e"/><stop offset="1" stop-color="#16232b"/></linearGradient>
+              <linearGradient id="dgStrip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7df5e0" stop-opacity=".5"/><stop offset="1" stop-color="#7df5e0" stop-opacity="0"/></linearGradient>
+              <linearGradient id="dgStripB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7df5e0" stop-opacity=".5"/><stop offset="1" stop-color="#7df5e0" stop-opacity="0"/></linearGradient>
+              <clipPath id="dgClip"><circle cx="540" cy="372" r="40"/></clipPath>
+            </defs>
+            <text class="dg-t dg-t--m" x="30" y="40">Side View</text>
+            <rect class="dg-wall" x="30" y="96" width="580" height="24" rx="12"/>
+            <rect class="dg-wall" x="30" y="300" width="580" height="24" rx="12"/>
+            <rect class="dg-lumen" x="30" y="120" width="580" height="180"/>
+            <g class="dg-s1">
+              <path class="dg-env" pathLength="1" d="M70 120 L113 126 L152 132 L189 138 L223 144 L253 150 L281 156 L306 162 L328 168 L347 174 L363 180 L377 186 L387 192 L394 198 L399 204 L400 210 L399 216 L394 222 L387 228 L377 234 L363 240 L347 246 L328 252 L306 258 L281 264 L253 270 L223 276 L189 282 L152 288 L113 294 L70 300"/>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 138H180"/><path class="dg-head" d="M189 138l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 160H289"/><path class="dg-head" d="M298 160l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 184H363"/><path class="dg-head" d="M372 184l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 210H391"/><path class="dg-head" d="M400 210l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 236H363"/><path class="dg-head" d="M372 236l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 260H289"/><path class="dg-head" d="M298 260l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 282H180"/><path class="dg-head" d="M189 282l-11 -5.5v11z"/></g>
+              <text class="dg-t dg-t--a" x="426" y="206">Blood Flow</text>
+              <text class="dg-t dg-t--e" x="426" y="230">flow</text>
+            </g>
+            <g class="dg-s2">
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M170 108h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M290 108h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M410 108h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M170 312h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M290 312h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M410 312h74"/></g>
+              <path class="dg-lead" d="M300 92V62"/>
+              <text class="dg-t dg-t--w" x="300" y="46" text-anchor="middle">Wall Shear Stress</text>
+              <text class="dg-t dg-t--e" x="300" y="24" text-anchor="middle">wall shear stress</text>
+              <text class="dg-t dg-t--w dg-t--s" x="52" y="351">Vessel Wall</text>
+            </g>
+            <g class="dg-s3">
+              <rect class="dg-strip" x="30" y="120" width="580" height="18" fill="url(#dgStrip)"/>
+              <rect class="dg-strip" x="30" y="282" width="580" height="18" fill="url(#dgStripB)"/>
+              <path class="dg-lead dg-lead--a" d="M470 301C486 326 492 338 505 347"/>
+              <g clip-path="url(#dgClip)"><rect x="498" y="332" width="84" height="80" fill="url(#dgGray)"/></g>
+              <circle class="dg-zoom" cx="540" cy="372" r="42"/>
+              <path class="dg-brk" d="M590 340h6v64h-6"/>
+              <text class="dg-t dg-t--a dg-t--b" x="486" y="372" text-anchor="end">SIG</text>
+              <text class="dg-t dg-t--e" x="486" y="396" text-anchor="end">signal intensity gradient</text>
+            </g>
+          </svg>
+          <svg class="dg__sec" viewBox="0 0 200 200" role="img" aria-label="Vessel cross-section diagram showing blood flow fastest at the center and slowing toward the wall">
+            <defs><radialGradient id="dgRad"><stop offset="0" stop-color="#7df5e0" stop-opacity=".95"/><stop offset=".6" stop-color="#7df5e0" stop-opacity=".35"/><stop offset="1" stop-color="#7df5e0" stop-opacity=".04"/></radialGradient></defs>
+            <text class="dg-t dg-t--m" x="6" y="18">Cross Section</text>
+            <circle class="dg-wallc" cx="100" cy="108" r="76"/>
+            <circle class="dg-sec-l" cx="100" cy="108" r="68" fill="url(#dgRad)"/>
+            <circle class="dg-secring" cx="100" cy="108" r="66"/>
+          </svg>
+        </div>
+        <ol class="dg__legend" id="dgLegend">
+          <li data-st="1"><i>01</i><b>Blood Flow</b></li>
+          <li data-st="2"><i>02</i><b>Wall Shear Stress</b></li>
+          <li data-st="3"><i>03</i><b>SIG</b><span>signal intensity gradient</span></li>
+        </ol>
+      </div>
+      <figcaption class="dg__cap">Diagram · Relationship Between SIG and Wall Shear Stress</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cmp nfc sec hx-multi" id="nf-compare" data-tone="light">
+  <div class="hxs"><div class="wrap">
+    <header class="sec__head sec__head--split">
+      <div>
+        <span class="tag" data-reveal>BEFORE / AFTER · Comparison With Conventional MRA</span>
+        <h2 class="h2 js-lines"><span class="ln"><span>From grayscale TOF-MRA to vessel-specific quantitative data</span></span></h2>
+      </div>
+      <p data-reveal>Before SIG data could be derived from grayscale TOF-MRA, quantitative analysis of cerebrovascular status was difficult. Interpreting signs of stroke risk provides information for assessing the possibility of stroke.</p>
+    </header>
+
+    <div class="cmp__grid">
+      <div class="cmp__media">
+        <div class="ba ba--dark" id="ba" style="--pos:50%" data-reveal>
+          <img class="ba__img" src="../../assets/brand/real_color_vessel.png" alt="Cerebral vessels color-coded by SIG in NeuFlow" width="760" height="648" loading="lazy" draggable="false">
+          <div class="ba__before"><img class="ba__img" src="../../assets/brand/real_original_mra.jpg" alt="Original TOF-MRA image from the same view" width="759" height="648" loading="lazy" draggable="false"></div>
+          <span class="ba__lb ba__lb--l">BEFORE — TOF-MRA</span>
+          <span class="ba__lb ba__lb--r">AFTER — NeuFlow</span>
+          <div class="ba__scale" aria-hidden="true"><span>SIG</span><span>− LOW</span><i></i><span>+ HIGH</span></div>
+          <div class="ba__read" aria-hidden="true">COLOR MAP <b id="baRead">50</b>%</div>
+          <div class="ba__handle" aria-hidden="true"><span class="ba__knob"><svg viewBox="0 0 24 12"><path d="M8 2.5 4.5 6 8 9.5M16 2.5 19.5 6 16 9.5"/></svg></span></div>
+          <span class="ba__hint" id="baHint" aria-hidden="true">← Drag the slider left or right →</span>
+          <input class="ba__range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Before-and-After Slider Position">
+        </div>
+        <p class="ba__src" data-reveal>Paired results from the same view · Images from the current website</p>
+      </div>
+      <div class="cmp__table">
+        <div class="cmp__row cmp__row--head"><span></span><span>Conventional MRA</span><span><img src="../../assets/client-1110/logo_neuflow_blue.png" alt="NeuFlow" width="1145" height="218"></span></div>
+        <div class="cmp__row" data-reveal><span>01 — Imaging</span><span>Grayscale TOF-MRA images</span><span>3D vessel images</span></div>
+        <div class="cmp__row" data-reveal><span>02 — Data</span><span>Difficult to quantify</span><span>Vessel-specific quantitative SIG data</span></div>
+        <div class="cmp__row" data-reveal><span>03 — Interpretation</span><span>—</span><span>Interpretation of signs of stroke risk and explanation by clinicians</span></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="hxs"><div class="wrap">
+    <div class="lim">
+      <div class="lim__col lim__col--old" data-reveal>
+        <h3>What Conventional MRA Provides</h3>
+        <ol>
+          <li><span>01</span>Findings are often interpreted as normal based on 2D images.</li>
+          <li><span>02</span>Cerebrovascular abnormalities can be difficult to detect accurately.</li>
+          <li><span>03</span>Identification of risk factors alone is insufficient.</li>
+          <li><span>04</span>Patients may be dissatisfied with a report that only says “no abnormalities detected.”</li>
+        </ol>
+      </div>
+      <div class="lim__arrow" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40M34 4l8 8-8 8"/></svg></div>
+      <div class="lim__col lim__col--new" data-slide="right">
+        <h3>The NeuFlow Approach</h3>
+        <ol>
+          <li><span>01</span>3D color visualization makes it easier to review cerebrovascular structure and blood flow characteristics related to stroke.</li>
+          <li><span>02</span>Quantitative SIG analysis provides numerical hemodynamic data for reviewing signs of stroke risk.</li>
+          <li><span>03</span>Additional hemodynamic analysis supports assessment of stroke-related cerebrovascular status from multiple perspectives.</li>
+          <li><span>04</span>Patient-specific cerebrovascular analysis provides detailed information for counseling on stroke risk factors.</li>
+        </ol>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="nce hxs" id="nf-cert" data-tone="dark">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>Certification and Clearance</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>NeuFlow Certification and Clearance</span></span></h2>
+    </header>
+    <div class="nce__grid">
+      <article class="nce__card" data-reveal>
+        <div class="nce__top"><span class="nce__flag">USA</span><i class="nce__ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.5 3.6"/></svg></i></div>
+        <h3>FDA 510(k) Cleared</h3>
+        <p class="nce__no">K240385</p>
+        <dl class="nce__dl"><div><dt>Device</dt><dd>VINT</dd></div></dl>
+      </article>
+      <article class="nce__card" data-slide="right">
+        <div class="nce__top"><span class="nce__flag">KR</span><i class="nce__ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.5 3.6"/></svg></i></div>
+        <h3>MFDS Medical Device Certification</h3>
+        <p class="nce__no">NeuFlow (No. 제인 23-4077호)</p>
+      </article>
+    </div>
+    <div class="nce__ifu" lang="en" data-reveal>
+      <h4>FDA 510(k) · Indications for Use</h4>
+      <p>VINT (NeuFlow) is a medical software designed for viewing, post-processing, and quantitative evaluation of cerebrovascular MRI data in DICOM format. It enables visualization and quantitative analysis of cerebral blood flow characteristics, including Signal Intensity Gradient (SIG), through images, graphs, and numerical data. VINT is intended for adults aged 22 years or older who are eligible to undergo MR angiography (MRA).</p>
+    </div>
+  </div>
+</section>
+
+<section class="tech hxs" data-nofit data-hold="tech" id="sig" data-tone="dark">
+  <div class="tech__stage">
+    <div class="tech__visual"><img src="../../assets/client-1110/screen_neuflow_1116.webp" alt="NeuFlow 1.2.0.5 interface showing cross-sectional images, a SIG color scale, 3D vessels, and a table of vessel-specific SIG values" width="2000" height="1414" loading="lazy"></div>
+
+    <svg class="tech__wires" aria-hidden="true"></svg>
+
+    <div class="tech__copy tech__copy--a">
+      <span class="tag" data-reveal>SIG TECHNOLOGY</span>
+      <h2 class="h2 h2--sm js-lines"><span class="ln"><span>Vessel-specific quantitative data from signals at the vessel boundary</span></span></h2>
+      <p class="tech__src" data-reveal>Actual NeuFlow 1.2.0.5 screenshot</p>
+    </div>
+
+    <div class="tech__copy tech__copy--b">
+      <span class="tag">REPORT · FEATURES</span>
+      <h2 class="h2 h2--sm">Quantitative data and clinical interpretation in one report</h2>
+      <p>Before SIG data could be derived from grayscale TOF-MRA, quantitative analysis of cerebrovascular status was difficult. The report contains vascular information and quantitative data, which clinicians interpret alongside clinical information.</p>
+      <ul class="flist">
+        <li><i>F.01</i>Vascular Structure</li>
+        <li><i>F.02</i>Quantitative SIG Data</li>
+        <li><i>F.03</i>SIG-Based Interpretation of Signs of Stroke Risk</li>
+        <li><i>F.04</i>Reviewing Results Alongside Clinical Information</li>
+      </ul>
+    </div>
+
+    <div class="tech__cards">
+      <article class="gc gc--map" data-gc="map" data-anchor="0.143,0.46">
+        <div class="gc__in">
+          <header class="gc__hd"><span>SIG Color Scale</span><em>COLOR MAP</em></header>
+          <div class="cmap"><i></i><div class="cmap__lb"><span>+ HIGH</span><span>− LOW</span></div></div>
+          <p class="gc__p">Color indicates signal changes at the vessel boundary. Absolute (Ab) and relative (Rel) views are available.</p>
+          <i class="gc__node"></i>
+        </div>
+      </article>
+
+      <article class="gc gc--bars" data-gc="bars" data-anchor="0.572,0.5">
+        <div class="gc__in">
+          <header class="gc__hd"><span>Vessel-Specific SIG · MEAN</span><em><i class="live"></i>MEASURED</em></header>
+          <div class="bars">
+            <div class="bar" style="--v:.69"><b>6.912</b><i></i><span>ICA (R)</span></div>
+            <div class="bar" style="--v:.72"><b>7.177</b><i></i><span>ICA (L)</span></div>
+            <div class="bar is-hi" style="--v:.79"><b>7.945</b><i></i><span>BA</span></div>
+          </div>
+          <footer class="gc__kv"><span>ROI <b>3</b></span><span>TYPE <b>Routine</b></span></footer>
+          <i class="gc__node"></i>
+        </div>
+      </article>
+
+      <article class="gc gc--sec" data-gc="sec" data-anchor="0.058,0.262">
+        <div class="gc__in">
+          <header class="gc__hd"><span>Cross-Sectional Image</span><em>CROSS SECTION</em></header>
+          <div class="sec3"><img src="../../assets/client-1110/tof_axial_081.webp" alt="" loading="lazy"><img src="../../assets/client-1110/tof_coronal_344.webp" alt="" loading="lazy"><img src="../../assets/client-1110/tof_sagittal_326.webp" alt="" loading="lazy"></div>
+          <footer class="gc__kv"><span>AXIAL</span><span>CORONAL</span><span>SAGITTAL</span></footer>
+          <i class="gc__node"></i>
+        </div>
+      </article>
+
+      <article class="gc gc--out" data-gc="out" data-anchor="0.45,0.835">
+        <div class="gc__in">
+          <header class="gc__hd"><span>ICA (L) · OUTPUT</span><em>TABLE</em></header>
+          <div class="out__val"><b id="cOut">7.177</b><span>MEAN</span></div>
+          <footer class="gc__kv gc__kv--3"><span>MIN <b>2.779</b></span><span>MAX <b>13.547</b></span><span>STD <b>1.615</b></span></footer>
+          <i class="gc__node"></i>
+        </div>
+      </article>
+
+      <span class="tchip tchip--aqua">BA · 7.945</span>
+      <span class="tchip tchip--white"><i></i>Powered by VINT</span>
+    </div>
+
+    <p class="tech__note"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6"/></svg></i>Qualified healthcare professionals interpret the results in light of imaging conditions and the patient’s condition.</p>
+  </div>
+</section>
+
+<section class="nff sec sec--cream hx-multi" id="nf-features" data-tone="light">
+  <div class="hxs"><div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>Key Features</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>NeuFlow Key Features</span></span></h2>
+    </header>
+
+    <p class="nff__lb" data-reveal>Reporting Features</p>
+    <div class="nff__grid">
+      <article class="fcard" data-reveal>
+        <div class="slot slot--dark" style="--ar: 3 / 2"><div class="ph"><span>Image pending · Vascular structure view</span></div></div>
+        <div class="fcard__b"><i>F.01</i><h3>Vascular Structure</h3><p>3D color images make cerebrovascular structure and morphology easier to review. The 3D information helps users examine vessel locations and characteristics and understand blood flow characteristics.</p></div>
+      </article>
+      <article class="fcard" data-reveal>
+        <figure class="slot slot--dark" style="--ar: 3 / 2"><img src="../../assets/client-1110/screen_neuflow_1116.webp" alt="NeuFlow 1.2.0.5 interface showing cross-sectional images, a SIG color scale, 3D vessels, and a table of vessel-specific SIG values" width="2000" height="1414" loading="lazy"><figcaption>NeuFlow 1.2.0.5 interface</figcaption></figure>
+        <div class="fcard__b"><i>F.02</i><h3>Quantitative SIG Data</h3><p>Quantitative SIG analysis visualizes vessel-specific hemodynamic characteristics with numbers and color. Users can review vascular morphology alongside blood flow–related information.</p></div>
+      </article>
+      <article class="fcard" data-reveal>
+        <div class="slot slot--dark" style="--ar: 3 / 2"><div class="ph"><span>Image pending · View for interpreting risk signals</span></div></div>
+        <div class="fcard__b"><i>F.03</i><h3>SIG-Based Interpretation of Signs of Stroke Risk</h3><p>Quantitative SIG data helps users explore hemodynamic characteristics that may be associated with stroke and provides additional analysis for understanding signs of risk.</p></div>
+      </article>
+      <article class="fcard" data-reveal>
+        <div class="slot slot--dark" style="--ar: 3 / 2"><div class="ph"><span>Image pending · Results review (report)</span></div></div>
+        <div class="fcard__b"><i>F.04</i><h3>Reviewing Results Alongside Clinical Information</h3><p>Supports a comprehensive assessment of cerebrovascular status by allowing users to review analysis results alongside individual factors such as symptoms, medical history, blood pressure, and blood glucose.</p></div>
+      </article>
+    </div>
+  </div></div>
+
+  <div class="hxs"><div class="wrap">
+    <p class="nff__lb nff__lb--2" data-reveal>Product Features</p>
+    <ol class="flist2">
+      <li data-reveal><i>01</i><h3>3D Color Imaging and Quantitative SIG Data</h3><p>3D color imaging and quantitative SIG data support analysis of cerebrovascular structure and hemodynamic characteristics and provide additional information for interpreting signs of cerebrovascular risk.</p></li>
+      <li data-reveal><i>02</i><h3>PACS Integration</h3><p>Integration with the hospital’s existing PACS supports cerebrovascular image analysis and viewing of results, helping clinicians streamline examination and care workflows.</p></li>
+      <li data-reveal><i>03</i><h3>2D and 3D Overlay</h3><p>Review 2D slices alongside 3D color vessel images to locate and characterize vessels of interest and examine cerebrovascular status in greater detail.</p></li>
+      <li data-reveal><i>04</i><h3>Hemodynamic Data</h3><p>Quantitative signal intensity gradient (SIG) analysis provides numerical data on hemodynamic characteristics and additional information for reviewing stroke-related blood flow characteristics.</p></li>
+      <li data-reveal><i>05</i><h3>Cerebrovascular Analysis Report</h3><p>A report presents cerebrovascular structure and quantitative SIG results so clinicians can review cerebrovascular status alongside stroke-related risk factors.</p></li>
+      <li data-reveal><i>06</i><h3>AI Health Guide</h3><p>Helps users understand vascular analysis results and use them to inform cerebrovascular health management.</p></li>
+    </ol>
+  </div></div>
+</section>
+
+<section class="proc nfp hxs" data-nofit data-hold="proc" id="nf-steps" data-tone="dark">
+  <div class="proc__stage">
+    <div class="proc__copy">
+      <span class="tag tag--light" data-reveal>How It Works</span>
+      <h2 class="h2 h2--sm js-lines"><span class="ln"><span>Three Steps From Existing Scans to the Report</span></span></h2>
+      <p class="proc__now">STEP — <span>01</span> / 03</p>
+      <ol class="psteps">
+        <li class="pstep is-open">
+          <button type="button" class="pstep__head" aria-expanded="true"><span class="pstep__no">01.</span><span class="pstep__tt">Prepare Cerebrovascular Images</span><i class="pstep__plus"></i></button>
+          <div class="pstep__body"><div class="pstep__in"><p>Use existing TOF-MRA images to prepare for analysis of cerebrovascular structure and hemodynamic characteristics.</p><span class="pstep__meta">INPUT · TOF-MRA</span></div></div>
+          <i class="pstep__bar"></i>
+        </li>
+        <li class="pstep">
+          <button type="button" class="pstep__head" aria-expanded="false"><span class="pstep__no">02.</span><span class="pstep__tt">3D Color Imaging and Quantitative SIG Analysis</span><i class="pstep__plus"></i></button>
+          <div class="pstep__body"><div class="pstep__in"><p>Visualize cerebral blood vessels in 3D color and quantify hemodynamic characteristics using SIG.</p><span class="pstep__meta">3D COLOR · SIG</span></div></div>
+          <i class="pstep__bar"></i>
+        </li>
+        <li class="pstep">
+          <button type="button" class="pstep__head" aria-expanded="false"><span class="pstep__no">03.</span><span class="pstep__tt">Review Stroke-Related Findings</span><i class="pstep__plus"></i></button>
+          <div class="pstep__body"><div class="pstep__in"><p>Review SIG analysis results in the report. Clinicians consider the results alongside stroke-related risk factors.</p><span class="pstep__meta">REPORT · Clinician Review</span></div></div>
+          <i class="pstep__bar"></i>
+        </li>
+      </ol>
+    </div>
+
+    <div class="proc__media">
+      <figure class="pm pm--1 is-on">
+        <div class="pm__slices">
+          <div class="slice slice--ax"><img src="../../assets/client-1110/tof_axial_081.webp" alt="Original axial TOF-MRA slice" width="640" height="640" loading="lazy"><span>AXIAL</span></div>
+          <div class="pm__side">
+            <div class="slice"><img src="../../assets/client-1110/tof_coronal_344.webp" alt="Coronal slice" width="640" height="162" loading="lazy"><span>CORONAL</span></div>
+            <div class="slice"><img src="../../assets/client-1110/tof_sagittal_326.webp" alt="Sagittal slice" width="640" height="162" loading="lazy"><span>SAGITTAL</span></div>
+          </div>
+        </div>
+        <figcaption><span>TOF-MRA</span><span>Original axial, coronal, and sagittal slices · Select to enlarge</span></figcaption>
+      </figure>
+      <figure class="pm pm--2">
+        <img src="../../assets/client-1110/vessel_full_a.webp" alt="3D cerebral vessels color-coded by SIG" width="1448" height="1086" loading="lazy">
+        <figcaption><span>3D VESSEL</span><span>Actual SIG color map result</span></figcaption>
+      </figure>
+      <figure class="pm pm--3">
+        <div class="pm__report"><img src="../../assets/client-1110/result_roi_1116.webp" alt="Results screen showing vessel-specific SIG values" width="1544" height="1085" loading="lazy"><div class="slot slot--paper pm__paper" style="--ar: 329 / 474"><div class="ph"><span>Image pending · Report view</span></div></div></div>
+        <figcaption><span>RESULT</span><span>Actual screenshot of the report output</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="nfa sec sec--cream hxs" id="nf-fields" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head sec__head--split">
+      <div>
+        <span class="tag" data-reveal>Clinical Applications</span>
+        <h2 class="h2 js-lines"><span class="ln"><span>Clinical Applications of Quantitative SIG Data</span></span></h2>
+      </div>
+      <p data-reveal>Quantitative SIG analysis helps users review stroke-related hemodynamic characteristics. Results provide additional information for understanding cerebrovascular risk signals and support clinician assessment alongside the patient’s condition and other test results.</p>
+    </header>
+
+    <div class="nfa__grid">
+      <div class="nfa__card" data-reveal>
+        <h3>Conditions of Interest</h3>
+        <ul class="chips"><li>Moyamoya disease</li><li>Cerebral infarction</li><li>Intracranial aneurysm</li><li>Cerebral small vessel disease</li></ul>
+      </div>
+      <div class="nfa__card" data-reveal>
+        <h3>Associations With Risk Factors</h3>
+        <ul class="chips"><li>Hypertension</li><li>Diabetes</li><li>Hyperlipidemia</li><li>Obesity/smoking</li></ul>
+      </div>
+    </div>
+
+    <p class="toevi" data-reveal><a href="#evidence"><span>View Related Research in Evidence</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a></p>
+  </div>
+</section>
+
+<section class="nfb sec hx-multi" id="nf-benefits" data-tone="light">
+  <div class="hxs"><div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>Benefits by User Group</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>Clinicians and Patients Can Review the Same Report Together</span></span></h2>
+    </header>
+
+    <div class="utabs" role="tablist" aria-label="Benefits by User Group" data-reveal>
+      <button type="button" role="tab" id="tab-doc" aria-controls="pan-doc" aria-selected="true">Clinicians and Hospitals</button>
+      <button type="button" role="tab" id="tab-pat" aria-controls="pan-pat" aria-selected="false" tabindex="-1">Patients and Screening Participants</button>
+      <span class="utabs__ink" aria-hidden="true"></span>
+    </div>
+
+    <div class="utab" role="tabpanel" id="pan-doc" aria-labelledby="tab-doc" tabindex="0">
+      <figure class="utab__pic utab__fx"><img src="../../assets/img/p1_doctor_patient.webp" alt="Clinician explaining cerebrovascular results to a patient on a tablet (staged image)" width="2336" height="1744" loading="lazy"></figure>
+      <div class="utab__body">
+        <p class="utab__sum utab__fx"><span>For clinicians</span>Analysis that helps clinicians examine additional stroke-related hemodynamic findings and explain them to patients in greater detail.</p>
+        <ol class="utab__list">
+          <li class="utab__fx"><i>01</i><h3>Review the Clinical Meaning of Quantitative Values</h3><p>Review cerebrovascular structure and hemodynamic characteristics with 3D color images and quantitative SIG data. This information may help clinicians review stroke-related risk factors alongside other test results.</p></li>
+          <li class="utab__fx"><i>02</i><h3>Explain Findings to Patients in Greater Detail</h3><p>Use cerebrovascular images and quantitative SIG results to explain vessel location, morphology, and blood flow characteristics and support detailed consultations about cerebrovascular health.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="utab" role="tabpanel" id="pan-pat" aria-labelledby="tab-pat" tabindex="0" hidden>
+      <figure class="utab__pic utab__fx"><img src="../../assets/img/p10_patient_mri.webp" alt="Patient and radiologic technologist preparing for an MRI scan (staged image)" width="2400" height="1357" loading="lazy"></figure>
+      <div class="utab__body">
+        <p class="utab__sum utab__fx"><span>For patients</span>Information that helps patients understand their cerebrovascular structure and blood flow characteristics and discuss their cerebrovascular health with a clinician.</p>
+        <ol class="utab__list">
+          <li class="utab__fx"><i>01</i><h3>Understand What the Values Mean</h3><p>3D color images and SIG results make it easier to review your cerebrovascular structure and blood flow characteristics. Your clinician can explain stroke-related risk factors and your cerebrovascular health.</p></li>
+          <li class="utab__fx"><i>02</i><h3>Prepare for Consultation and Follow-Up</h3><p>Use the cerebrovascular analysis report to understand your results and discuss your cerebrovascular health with your clinician, taking into account individual factors such as symptoms, medical history, and blood pressure.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="hxs"><div class="wrap">
+    <figure class="quote" data-reveal>
+      <blockquote><p>“It feels like looking at the PET equivalent of MRA. I can see what the results show right away, which gives me confidence.”</p></blockquote>
+      <figcaption>Director of a neurology specialty hospital</figcaption>
+    </figure>
+  </div></div>
+</section>
+
+</div>
+</div>
+</div>
+
+<div class="prod sub sub--flo" id="flocal">
+<div class="prod__pin">
+
+<nav class="snav" data-tone="dark" aria-label="FloCal Section Navigation">
+  <div class="snav__in">
+    <span class="snav__lb">FLOCAL</span>
+    <ul class="snav__list">
+      <li><a href="#fc-overview" data-sec="fc-overview"><i>01</i>Overview</a></li>
+      <li><a href="#fc-features" data-sec="fc-features"><i>02</i>Key Features</a></li>
+      <li><a href="#fc-process" data-sec="fc-process"><i>03</i>Workflow</a></li>
+      <li><a href="#fc-guide" data-sec="fc-guide"><i>04</i>Clinical Use</a></li>
+      <li><a href="#fc-cert" data-sec="fc-cert"><i>05</i>Certification</a></li>
+      <li><a href="#faq"><i>06</i>FAQ</a></li>
+      <li class="snav__bar" aria-hidden="true"></li>
+    </ul>
+  </div>
+  <i class="snav__prog" aria-hidden="true"></i>
+</nav>
+
+<div class="prod__track">
+
+<section class="sh sh--flo hxs" data-nofit id="fc-top" data-tone="dark">
+  <canvas class="fh__flow" id="fhFlow" aria-hidden="true"></canvas>
+  <div class="sh__scrim" aria-hidden="true"></div>
+  <div class="sh__in sh__in--c">
+    <h2 class="sh__tag fh__name"><img src="../../assets/client-1110/logo_flocal_white.png" alt="FloCal" width="1010" height="229"></h2>
+    <div class="fh__tags"><span class="tag tag--light">PRODUCT · 02</span><span class="tag">TOF-MRA-Based Cerebrovascular Flow Rate Analysis</span></div>
+    <p class="sh__title sh__title--3"><span class="ln"><span>A more detailed analysis of vessel morphology and flow rate</span></span></p>
+    <p class="sh__desc">Quantitative SIG-based flow rate estimates derived from TOF-MRA help users understand both cerebrovascular structure and blood flow characteristics.</p>
+    <a class="btn btn--solid sh__btn" href="#contact"><span>Product Inquiry</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+  </div>
+  <div class="sh__scroll"><i></i>Scroll to discover</div>
+</section>
+
+<div id="fc-overview" class="hx-multi">
+<section class="fov sec sec--cream hxs" data-tone="light">
+  <div class="wrap fov__grid">
+    <div class="fov__copy">
+      <span class="tag" data-reveal>What Does FloCal Measure?</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>What Does FloCal Measure?</span></span></h2>
+      <p class="fov__lead" data-reveal>FloCal analyzes original cerebrovascular TOF-MRA DICOM images. It provides SIG-based flow rate estimates and upper and lower bounds for vessel regions selected by clinicians, along with interregion ratios and vessel radius, length, and angle. Results are displayed in color on a 3D vessel image.</p>
+    </div>
+    <ol class="fov__io" data-slide="right">
+      <li><span>INPUT</span><b>Original cerebrovascular TOF-MRA DICOM images</b></li>
+      <li><span>OUTPUT</span><b>SIG-based flow rate estimates</b><ul><li>Upper and lower bounds</li><li>Interregion ratios</li><li>Vessel radius, length, and angle</li></ul></li>
+      <li><span>VIEW</span><b>Color display on a 3D vessel image</b></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fdf sec hxs" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head sec__head--split">
+      <div>
+        <span class="tag" data-reveal>PC-MR vs. FloCal</span>
+        <h2 class="h2 js-lines"><span class="ln"><span>Comparison With Conventional Methods</span></span></h2>
+      </div>
+      <p data-reveal>PC-MR calculates flow rate from velocity-encoded images. FloCal derives flow rate estimates from SIG in existing TOF-MRA images. Users can review vessel morphology and quantitative flow-related data together in 3D color images.</p>
+    </header>
+
+    <div class="vs" role="table" aria-label="PC-MR and FloCal Comparison">
+      <div class="vs__row vs__row--head" role="row"><span role="columnheader"></span><span role="columnheader">PC-MR</span><span role="columnheader"><img src="../../assets/client-1110/logo_flocal_white.png" alt="FloCal" width="1010" height="229" loading="lazy"></span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>01</i>Examination and Imaging</span><span role="cell">Dedicated velocity-encoded images</span><span role="cell">Original TOF-MRA images</span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>02</i>Timing and Workflow</span><span role="cell">Flow analysis after a dedicated acquisition</span><span role="cell">Post-processing of acquired TOF images</span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>03</i>Results and Data</span><span role="cell">Flow rate derived from velocity and cross-sectional area</span><span role="cell">SIG-based flow rate estimate</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="ffe sec sec--cream hxs" id="fc-features" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>Key Features</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>FloCal Key Features</span></span></h2>
+    </header>
+    <div class="ffe__grid ffe__grid--text">
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.01</i><em>LOCAL · PACS</em></div>
+        <h3>Use Existing TOF-MRA Images</h3>
+        <p>Load and analyze cerebrovascular TOF-MRA DICOM images stored locally or in PACS.</p>
+      </article>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.02</i><em>3D · 2D</em></div>
+        <h3>View Vessels in 3D</h3>
+        <p>Create a 3D representation of the cerebral blood vessels and review it alongside 2D cross-sectional images. Rotation and zoom are supported.</p>
+      </article>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.03</i><em>ROI · SIG</em></div>
+        <h3>SIG-Based Flow Rate Estimation</h3>
+        <p>Estimate flow rate and upper and lower bounds in a region of interest selected by a clinician. The calculation uses the signal intensity gradient (SIG).</p>
+      </article>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.04</i><em>COLOR MAP</em></div>
+        <h3>Display Values in Color</h3>
+        <p>Calculated values are displayed in color on the regions of interest in the 3D vessel image. Users set the color range. The colors themselves do not classify findings as normal or diseased.</p>
+      </article>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.05</i><em>RATIO</em></div>
+        <h3>Compare Vessel Regions</h3>
+        <p>Review flow rate ratios and radius ratios for selected regions. Vessel radius, length, and angle are also provided.</p>
+      </article>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.06</i><em>PDF · PACS</em></div>
+        <h3>Generate a Results Report</h3>
+        <p>Generate a PDF report of the analysis results and save it locally or send it to PACS.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="fpr hxs" id="fc-process" data-tone="dark">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag tag--light" data-reveal>How It Works</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>Five Steps From Loading Images to the Report</span></span></h2>
+    </header>
+    <div class="fpr__line" aria-hidden="true"><i></i></div>
+    <ol class="fpr__list fpr__list--text">
+      <li class="fpr__i" data-reveal>
+        <span class="fpr__no">STEP 01</span>
+        <b class="fpr__n" aria-hidden="true">01</b>
+        <h3>Load Images</h3><p>Load TOF-MRA DICOM images from local storage or PACS.</p>
+      </li>
+      <li class="fpr__i" data-reveal>
+        <span class="fpr__no">STEP 02</span>
+        <b class="fpr__n" aria-hidden="true">02</b>
+        <h3>Review Vessel Images</h3><p>Review 3D vessel and cross-sectional images to identify the area to analyze.</p>
+      </li>
+      <li class="fpr__i" data-reveal>
+        <span class="fpr__no">STEP 03</span>
+        <b class="fpr__n" aria-hidden="true">03</b>
+        <h3>Select a Region of Interest (ROI)</h3><p>A clinician selects the vessel region to analyze and assigns a vessel name.</p>
+      </li>
+      <li class="fpr__i" data-reveal>
+        <span class="fpr__no">STEP 04</span>
+        <b class="fpr__n" aria-hidden="true">04</b>
+        <h3>Review the Results</h3><p>Review the SIG-based flow rate estimate and color display for the selected region.</p>
+      </li>
+      <li class="fpr__i" data-reveal>
+        <span class="fpr__no">STEP 05</span>
+        <b class="fpr__n" aria-hidden="true">05</b>
+        <h3>Generate the Report</h3><p>Compile the analysis results in a PDF report and save it locally or send it to PACS.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="fgd sec sec--cream hxs" id="fc-guide" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>Clinical Use Guide</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>Clinical Use</span></span></h2>
+    </header>
+
+    <div class="fgd__apply" data-reveal>
+      <h3>Conditions and Patients to Consider</h3>
+      <p class="fgd__target">Cerebrovascular TOF-MRA Image Analysis</p>
+      <ul class="chips"><li>View Vessels in 3D</li><li>Estimate flow rate using SIG</li><li>Generate a results report</li></ul>
+    </div>
+
+    <p class="nff__lb" data-reveal>Benefits by User Group</p>
+    <div class="utabs" role="tablist" aria-label="Benefits by User Group" data-reveal>
+      <button type="button" role="tab" id="ftab-doc" aria-controls="fpan-doc" aria-selected="true">Clinicians and Hospitals</button>
+      <button type="button" role="tab" id="ftab-pat" aria-controls="fpan-pat" aria-selected="false" tabindex="-1">Patients and Screening Participants</button>
+      <span class="utabs__ink" aria-hidden="true"></span>
+    </div>
+    <div class="utab utab--text" role="tabpanel" id="fpan-doc" aria-labelledby="ftab-doc" tabindex="0">
+      <ol class="utab__list utab__list--2">
+        <li class="utab__fx"><i>01</i><h3>Additional Information From Cerebrovascular Analysis</h3><p>Existing TOF-MRA images provide cerebrovascular structure and additional SIG-based flow rate information, making it possible to examine hemodynamic characteristics from multiple perspectives.</p></li>
+        <li class="utab__fx"><i>02</i><h3>Quantitative Data to Support Clinical Care</h3><p>Review vessel-specific flow rate estimates and interregion ratios as numbers and 3D color images. Use the data when reviewing the patient’s condition and discussing care.</p></li>
+      </ol>
+    </div>
+    <div class="utab utab--text" role="tabpanel" id="fpan-pat" aria-labelledby="ftab-pat" tabindex="0" hidden>
+      <ol class="utab__list utab__list--2">
+        <li class="utab__fx"><i>01</i><h3>Understanding Cerebral Blood Flow</h3><p>In addition to the vessel morphology shown on conventional MRA, patients can review SIG-based flow rate information with their clinician to better understand their cerebrovascular status.</p></li>
+        <li class="utab__fx"><i>02</i><h3>More Detailed Discussions About Cerebrovascular Health</h3><p>Discuss your results with a clinician using cerebrovascular structure and quantitative flow-related information to better understand your health status.</p></li>
+      </ol>
+    </div>
+
+    <p class="toevi" data-reveal><a href="#evidence"><span>View Related Research in Evidence</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a></p>
+  </div>
+</section>
+
+<section class="fce sec hxs" id="fc-cert" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>Certification</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>FloCal Certification</span></span></h2>
+    </header>
+    <div class="fce__card" data-reveal>
+      <div class="fce__head">
+        <i class="fce__ck" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="fce__c" pathLength="1" cx="20" cy="20" r="18"/><path class="fce__v" pathLength="1" d="M11.5 20.8 17.6 27 28.8 13.6"/></svg></i>
+        <div class="fce__t">
+          <span class="fce__flag">KOREA · Medical Device Manufacturing Certification</span>
+          <h3>FloCal · No. 제인 24-1076호</h3>
+        </div>
+      </div>
+      <dl class="fce__dl">
+        <div><dt>Issuing Authority</dt><dd>Ministry of Food and Drug Safety (MFDS)</dd></div>
+        <div><dt>Certification Date</dt><dd>2024.11.27</dd></div>
+        <div><dt>Device Category</dt><dd>Brain Image Analysis Software</dd></div>
+        <div><dt>Classification Code and Class</dt><dd>E06020.02 · Class II</dd></div>
+        <div class="fce__wide"><dt>Intended Use</dt><dd>Software that generates 3D vessel images from TOF-MRA DICOM data, calculates flow rate values, and uses those values to display the vessels in color.</dd></div>
+      </dl>
+      <p class="fce__h"><time>November 27, 2024</time><span>FloCal obtained medical device manufacturing certification (No. 제인 24-1076호).</span></p>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+</div>
+
+<section class="flt sec--cream" id="flt" data-tone="light">
+  <div class="flt__stage">
+    <figure class="fc fc--vessel" data-depth="1.05">
+      <img src="../../assets/client-1110/vessel_full_b.webp" alt="Actual NeuFlow results screen showing cerebral vessels color-coded by SIG" loading="lazy">
+      <figcaption><span>NEUFLOW · 3D SIG MAP</span><span>− LOW / + HIGH</span></figcaption>
+    </figure>
+    <div class="fc fc--stat" data-depth="0.4"><span class="fc__kr">Total Analyses</span><b id="importTotal" data-count="26443" data-suffix="&nbsp;+">0</b></div>
+    <figure class="fc fc--macro" data-depth="0.55"><img src="../../assets/client-1110/tof_axial_050.webp" alt="Axial TOF-MRA slice" loading="lazy"><figcaption>TOF-MRA · AXIAL</figcaption></figure>
+    <div class="fc fc--fda" data-depth="1.25"><span><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6"/></svg></i>FDA 510(k) Cleared</span><b>K240385</b><em>MFDS medical device certification · FDA, October 2024</em></div>
+    <figure class="fc fc--report" data-depth="0.8"><img src="../../assets/brand/real_report.png" alt="Sample cerebrovascular health report" loading="lazy"></figure>
+    <div class="fc fc--hosp" data-depth="0.35"><b data-count="30" data-suffix="+">0</b><span>HOSPITALS INSTALLED</span></div>
+    <div class="fc fc--sat" data-depth="0.5"><em class="chk">Pending confirmation ⑥</em><span>USER SATISFACTION</span><b><span data-count="98">0</span><small>%</small></b><i><u></u></i></div>
+    <figure class="fc fc--screen" data-depth="0.95"><img src="../../assets/client-1110/screen_neuflow_1116.webp" alt="NeuFlow interface" loading="lazy"><figcaption>NEUFLOW 1.2.0.5</figcaption></figure>
+
+    <div class="flt__center">
+      <span class="tag">BY THE NUMBERS</span>
+      <h2 class="flt__h" id="fltH">Review What the Numbers Mean With a Clinician</h2>
+      <p class="chk chk--lg" title="Awaiting client confirmation ⑥">User satisfaction figure pending confirmation ⑥</p>
+    </div>
+  </div>
+</section>
+
+<section class="evi sec sec--cream" id="evidence" data-tone="light">
+  <div class="evi__pin" id="eviPin">
+  <div class="wrap">
+    <header class="sec__head sec__head--split">
+      <div>
+        <span class="tag" data-reveal>EVIDENCE</span>
+        <h2 class="h2 js-lines"><span class="ln"><span>The Research Behind the Images and Data</span></span></h2>
+      </div>
+      <div class="evi__ctrl" data-reveal>
+        <span class="evi__count"><b id="eviNow">01</b> / 04</span>
+        <button type="button" class="arrow" id="eviPrev" aria-label="Previous Publication" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+        <button type="button" class="arrow" id="eviNext" aria-label="Next Publication"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+    </header>
+  </div>
+
+  <div class="evi__track" id="eviTrack" data-reveal>
+    <article class="paper">
+      <div class="paper__media"><img src="../../assets/client-1110/vessel_full_a.webp" alt="Cerebral vessels color-coded by SIG" loading="lazy"><span>MOYAMOYA</span></div>
+      <div class="paper__body">
+        <div class="paper__meta"><span class="tag">STROKE</span><span>2020</span></div>
+        <h3>Predicting Moyamoya Disease Progression</h3>
+        <p>This study measured SIG on TOF-MRA in patients with moyamoya disease to examine the relationship between disease progression and a vessel-wall hemodynamic marker.</p>
+        <dl><div><dt>JOURNAL</dt><dd>Stroke</dd></div><div><dt>FIELD</dt><dd>Moyamoya disease</dd></div><div><dt>INDEX</dt><dd>SIG</dd></div></dl>
+      </div>
+    </article>
+    <article class="paper">
+      <div class="paper__media"><img src="../../assets/brand/real_color_vessel.png" alt="Cerebral vessels color-coded by SIG" loading="lazy"><span>ISCHEMIC STROKE</span></div>
+      <div class="paper__body">
+        <div class="paper__meta"><span class="tag">FRONTIERS IN NEUROLOGY</span><span>2023</span></div>
+        <h3>Cerebral Infarction Outcomes and SIG</h3>
+        <p>This study examined the association between SIG and outcomes in patients with cerebral infarction and considered how a quantitative marker might inform follow-up.</p>
+        <dl><div><dt>JOURNAL</dt><dd>Frontiers in Neurology</dd></div><div><dt>FIELD</dt><dd>Cerebral infarction</dd></div><div><dt>INDEX</dt><dd>SIG</dd></div></dl>
+      </div>
+    </article>
+    <article class="paper">
+      <div class="paper__media"><img src="../../assets/client-1110/tof_axial_109.webp" alt="Axial TOF-MRA slice" loading="lazy"><span>ANEURYSM</span></div>
+      <div class="paper__body">
+        <div class="paper__meta"><span class="tag">CEREBROVASCULAR DISEASES</span><span>2024</span></div>
+        <h3>Intracranial Aneurysms and Hemodynamic Markers</h3>
+        <p>This study examined the relationship between intracranial aneurysms and vessel-wall hemodynamic markers and identified quantitative information that may inform image interpretation.</p>
+        <dl><div><dt>JOURNAL</dt><dd>Cerebrovascular Diseases</dd></div><div><dt>FIELD</dt><dd>Intracranial aneurysm</dd></div><div><dt>INDEX</dt><dd>SIG</dd></div></dl>
+      </div>
+    </article>
+    <article class="paper">
+      <div class="paper__media"><img src="../../assets/client-1110/tof_axial_050.webp" alt="Axial TOF-MRA slice" loading="lazy"><span>FLOW VOLUME</span></div>
+      <div class="paper__body">
+        <div class="paper__meta"><span class="tag">SCIENTIFIC REPORTS</span><span>2025</span></div>
+        <h3>SIG-Based Flow Rate Measurement</h3>
+        <p>This study compared arterial flow rate estimates derived from TOF-MRA SIG with measurements obtained using phase-contrast MRI.</p>
+        <dl><div><dt>JOURNAL</dt><dd>Scientific Reports</dd></div><div><dt>PRODUCT</dt><dd>FloCal</dd></div><div><dt>INDEX</dt><dd>SIG</dd></div></dl>
+      </div>
+    </article>
+  </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="facts" data-reveal>
+      <li><b>7</b><span>Granted Patents <em class="chk">Per the current website</em></span></li>
+      <li><b>SCI(E)</b><span>Multiple SCI(E)-Indexed Publications</span></li>
+      <li><b>2018</b><span>Founded</span></li>
+      <li><b>4</b><span>Research Areas — Moyamoya disease, cerebral infarction, intracranial aneurysm, and cerebral small vessel disease</span></li>
+    </ul>
+
+    <div class="hosp" data-reveal>
+      <p class="hosp__lb">TRUSTED BY — Partner Hospitals <em class="chk">Logos from the current website</em></p>
+      <div class="hosp__mq">
+        <div class="hosp__row">
+          <img src="../../assets/brand/hosp_snuh.png" alt="Seoul National University Hospital" loading="lazy"><img src="../../assets/brand/hosp_asan.png" alt="Asan Medical Center" loading="lazy"><img src="../../assets/brand/hosp_samsung.png" alt="Samsung Medical Center" loading="lazy"><img src="../../assets/brand/hosp_boramae.png" alt="SMG-SNU Boramae Medical Center" loading="lazy"><img src="../../assets/brand/hosp_ajou.png" alt="Ajou University Hospital" loading="lazy"><img src="../../assets/brand/hosp_jeonbuk.png" alt="Jeonbuk National University Hospital" loading="lazy"><img src="../../assets/brand/hosp_chungnam.png" alt="Chungnam National University Hospital" loading="lazy"><img src="../../assets/brand/hosp_ulsan.png" alt="Ulsan University Hospital" loading="lazy"><img src="../../assets/brand/hosp_mountsinai.png" alt="Mount Sinai" loading="lazy">
+        </div>
+        <div class="hosp__row" aria-hidden="true">
+          <img src="../../assets/brand/hosp_snuh.png" alt="" loading="lazy"><img src="../../assets/brand/hosp_asan.png" alt="" loading="lazy"><img src="../../assets/brand/hosp_samsung.png" alt="" loading="lazy"><img src="../../assets/brand/hosp_boramae.png" alt="" loading="lazy"><img src="../../assets/brand/hosp_ajou.png" alt="" loading="lazy"><img src="../../assets/brand/hosp_jeonbuk.png" alt="" loading="lazy"><img src="../../assets/brand/hosp_chungnam.png" alt="" loading="lazy"><img src="../../assets/brand/hosp_ulsan.png" alt="" loading="lazy"><img src="../../assets/brand/hosp_mountsinai.png" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq sub sec" id="faq" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>FAQ</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>Frequently Asked Questions</span></span></h2>
+    </header>
+    <div class="faq__cols">
+      <div class="faq__col" data-reveal>
+        <h3 class="faq__name"><img src="../../assets/client-1110/logo_neuflow_blue.png" alt="NeuFlow" width="1145" height="218" loading="lazy"><span>7 QUESTIONS</span></h3>
+        <div class="qa">
+          <details class="qa__i"><summary><i>Q1</i><span>Is an additional scan needed?</span></summary><div class="qa__a"><p>NeuFlow uses existing TOF-MRA images that are suitable for analysis. Whether analysis is possible depends on acquisition parameters, image quality, and the healthcare facility’s workflow.</p></div></details>
+          <details class="qa__i"><summary><i>Q2</i><span>Can I review information about stroke risk?</span></summary><div class="qa__a"><p>NeuFlow combines quantitative SIG data and interpretation of signs of stroke risk in one report. The quantitative results and their clinical significance can be reviewed together as reference information.</p></div></details>
+          <details class="qa__i"><summary><i>Q3</i><span>Can the report alone determine whether someone has had a stroke?</span></summary><div class="qa__a"><p>The report supports review and communication of relevant information. Clinicians assess an individual’s condition based on symptoms, medical history, risk factors, and other test results.</p></div></details>
+          <details class="qa__i"><summary><i>Q4</i><span>How does NeuFlow differ from conventional MRA?</span></summary><div class="qa__a"><p>Conventional MRA is primarily used to review cerebrovascular structure and morphology. NeuFlow adds 3D color visualization and quantitative SIG analysis to support review of hemodynamic characteristics.</p></div></details>
+          <details class="qa__i"><summary><i>Q5</i><span>What is SIG analysis, and what information does it provide?</span></summary><div class="qa__a"><p>Signal intensity gradient (SIG) is an indicator calculated from the rate of change of signal intensity near the vessel wall on TOF-MRA. It indirectly assesses hemodynamic characteristics related to wall shear stress (WSS) and provides quantitative data to help characterize cerebrovascular status.</p></div></details>
+          <details class="qa__i"><summary><i>Q6</i><span>Is NeuFlow analysis needed if my MRA showed no abnormalities?</span></summary><div class="qa__a"><p>Hemodynamic characteristics can be explored even when conventional MRA shows no structural abnormality. A clinician determines whether NeuFlow analysis is needed and what the results mean clinically.</p></div></details>
+          <details class="qa__i"><summary><i>Q7</i><span>How are NeuFlow analysis results used?</span></summary><div class="qa__a"><p>3D color images and quantitative SIG results help users review cerebrovascular structure and blood flow characteristics. Clinicians may use this information during patient consultations and as part of an overall review of cerebrovascular status.</p></div></details>
+        </div>
+      </div>
+      <div class="faq__col" data-reveal>
+        <h3 class="faq__name"><img src="../../assets/client-1110/logo_flocal_blue.png" alt="FloCal" loading="lazy"><span>3 QUESTIONS</span></h3>
+        <div class="qa">
+          <details class="qa__i"><summary><i>Q1</i><span>What MRI images are needed?</span></summary><div class="qa__a"><p>Original DICOM images from a cerebrovascular TOF-MRA scan are required. Standard brain MRI or screenshots alone do not support the same analysis.</p></div></details>
+          <details class="qa__i"><summary><i>Q2</i><span>Can the colors alone identify disease?</span></summary><div class="qa__a"><p>Colors represent SIG-based flow rate estimates within the configured range. The colors do not automatically classify findings as normal or at risk. Qualified clinicians interpret the results.</p></div></details>
+          <details class="qa__i"><summary><i>Q3</i><span>Is the product intended for use by patients?</span></summary><div class="qa__a"><p>This image analysis software is used by licensed healthcare professionals. Clinicians consider the images and the patient’s condition when deciding on further examinations or care.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="contact" data-tone="dark">
+  <div class="end__bg" aria-hidden="true">
+    <img src="../../assets/client-1110/vessel_full_b.webp" alt="" width="1480" height="1063" loading="lazy">
+  </div>
+
+  <div class="end__cta">
+    <span class="tag tag--light" data-reveal>Product Inquiry</span>
+    <h2 class="end__h js-lines"><span class="ln"><span>Cerebrovascular Data for Clinical Review</span></span></h2>
+    <p data-reveal>Use NeuFlow’s SIG analysis to help identify signs of stroke risk.<br>For product or research inquiries, contact <a href="mailto:info@mediimg.com">info@mediimg.com</a> or <a href="tel:024845773">02-484-5773</a> <span class="chk" title="Awaiting client confirmation ④">Recipient email pending confirmation ④</span></p>
+    <div class="end__btns" data-reveal>
+      <a class="btn btn--solid" href="mailto:info@mediimg.com?subject=%5BNeuFlow%5D%20Product%20Inquiry"><span>Product Inquiry</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+      <button type="button" class="btn btn--aqua" data-modal="brochure"><span>Request a Brochure</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></button>
+    </div>
+  </div>
+
+  <div class="wm" id="wm" aria-label="NeuFlow · FloCal"><span class="wm__text" id="wmText" aria-hidden="true"><i>N</i><i>e</i><i>u</i><i>F</i><i>l</i><i>o</i><i>w</i><b class="wm__gap"></b><span class="wm__b"><i>F</i><i>l</i><i>o</i><i>C</i><i>a</i><i>l</i></span></span></div>
+
+  <footer class="ft">
+    <div class="ft__top">
+      <p class="ft__addr">Suite 701, Yangjae DS Tower, 3 Gangnam-daero 16-gil,<br>Seocho-gu, Seoul, Korea<small>R&amp;D Center: Suite 6, 2F, Seoul National University Bundang Hospital Healthcare Innovation Park (HIP), Bundang-gu, Seongnam, Gyeonggi-do, Korea</small></p>
+      <div class="ft__cols">
+        <div><h4>MEDIIMG</h4><a href="#history">Company</a><a href="#sig">Technology</a><a href="#contact">Contact</a></div>
+        <div><h4>Product</h4><a href="#neuflow">NeuFlow</a><a href="#nf-steps">How it works</a><a href="#flocal">FloCal</a></div>
+        <div><h4>Evidence</h4><a href="#evidence">Publications</a><a href="#evidence">Hospitals</a><a href="#history">History</a></div>
+        <div class="ft__cert"><h4>Certified</h4><span>NeuFlow · FDA 510(k) Cleared · K240385</span><span>MFDS Medical Device Certification<br>NeuFlow (No. 제인 23-4077호)<br>FloCal (No. 제인 24-1076호)</span><span>GMP · ISO 13485 · ISO 27000 Series · HIPAA</span></div>
+      </div>
+    </div>
+    <div class="ft__bot">
+      <span>© 2018 MEDIIMG Co., Ltd.</span>
+      <span>MEDIIMG Corp. · TEL 02-484-5773 · info@mediimg.com</span>
+      <button type="button" id="toTop">Back to top ↑</button>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<div class="modal" id="modalBrochure" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal__bg" data-modal-close></div>
+  <form class="modal__box" id="brochureForm" novalidate>
+    <header class="modal__hd">
+      <div><span class="tag">BROCHURE REQUEST</span><h3 id="modalTitle">Request a Brochure</h3></div>
+      <button type="button" class="modal__x" data-modal-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    </header>
+    <p class="modal__p">Enter your organization and contact details to request the NeuFlow brochure. <span class="chk">Recipient email pending confirmation ④ · This demo does not send requests.</span></p>
+    <div class="modal__grid">
+      <label><span>Organization / Affiliation</span><input type="text" name="org" autocomplete="organization" required></label>
+      <label><span>Full Name</span><input type="text" name="name" autocomplete="name" required></label>
+      <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label><span>Phone Number</span><input type="tel" name="tel" autocomplete="tel"></label>
+    </div>
+    <label class="modal__chk"><input type="checkbox" name="agree" required><span>I consent to the collection and use of personal information. <em>(Consent language pending client confirmation)</em></span></label>
+    <footer class="modal__ft">
+      <p class="modal__msg" id="modalMsg" aria-live="polite"></p>
+      <button type="submit" class="btn btn--solid"><span>Send Request</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></button>
+    </footer>
+  </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="module" src="../main.js"></script>
+</body>
+</html>

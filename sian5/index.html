@@ -29,6 +29,13 @@
   h2 { font-size: 22px; letter-spacing: -0.02em; font-weight: 600; margin: 0; }
   .desc { font-size: 15px; line-height: 1.65; color: #c9cfda; margin: 4px 0 0; }
   .go { margin-top: auto; padding-top: 16px; font-size: 14px; color: var(--accent); }
+  .en { margin-top: 28px; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; }
+  .en b { font-size: 12.5px; letter-spacing: .12em; color: var(--accent); font-weight: 500; }
+  .en p { margin: 0; color: #c9cfda; font-size: 15px; line-height: 1.65; flex: 1 1 320px; }
+  .en nav { display: flex; gap: 10px; flex-wrap: wrap; }
+  .en a { color: var(--text); text-decoration: none; font-size: 14.5px; padding: 9px 16px; border: 1px solid #3a4558; border-radius: 999px; transition: border-color .25s, color .25s; }
+  .en a:hover { border-color: var(--accent); color: var(--accent); }
+  .en a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   footer { margin-top: 52px; color: var(--mute); font-size: 14px; line-height: 1.75; border-top: 1px solid var(--line); padding-top: 24px; }
   footer p { margin: 0; }
   @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -75,6 +82,17 @@
         <span class="go">페이지 열기 →</span>
       </div>
     </a>
+  </div>
+
+  <div class="en">
+    <b>ENGLISH</b>
+    <p>영문 페이지입니다. 각 페이지 오른쪽 위의 KR / EN으로도 같은 화면의 국문 · 영문을 오갈 수 있습니다.</p>
+    <nav aria-label="영문 페이지">
+      <a href="../05-alethia-v3/en/index.html" lang="en">Main</a>
+      <a href="../05-alethia-v3/en/neuflow.html" lang="en">NeuFlow</a>
+      <a href="../05-alethia-v3/en/flocal.html" lang="en">FloCal</a>
+      <a href="../05-alethia-v3/en/technology.html" lang="en">Technology</a>
+    </nav>
   </div>
 
   <footer>

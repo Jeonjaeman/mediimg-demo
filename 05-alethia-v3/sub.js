@@ -6,6 +6,10 @@
 import { FrameSequence } from '../shared/frameseq.js';
 
 const { gsap, ScrollTrigger } = window;
+/* the English pages (en/*.html) are built from these pages by _build_en.py; the few strings set from script follow the page language */
+const EN = document.documentElement.lang === 'en';
+const L = (ko, en) => (EN ? en : ko);
+const asset = (p) => new URL(p, import.meta.url).href;   // paths are written from this file's folder, so they also hold under en/
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -90,7 +94,7 @@ function init() {
   function setMenu(open) {
     menuOpen = open;
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    burger.setAttribute('aria-label', open ? L('메뉴 닫기', 'Close Menu') : L('메뉴 열기', 'Open Menu'));
     mnav.classList.toggle('is-open', open);
     mnav.setAttribute('aria-hidden', String(!open));
     if (open) { hd.dataset.prevTone = hd.dataset.tone; hd.dataset.tone = 'dark'; lenis && lenis.stop(); }
@@ -98,7 +102,8 @@ function init() {
   }
   burger.addEventListener('click', () => setMenu(!menuOpen));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOpen) setMenu(false); });
-  $$('.hd__lang button').forEach((b) => b.addEventListener('click', () => $$('.hd__lang button').forEach((o) => o.classList.toggle('is-on', o === b))));
+  $$('a[data-lang]').forEach((a) => ['pointerdown', 'focus', 'click'].forEach((ev) => a.addEventListener(ev, () => { a.href = a.getAttribute('href').split('#')[0] + location.hash; })));   // KR / EN keeps the current anchor
+  $$('.hd__lang a.is-on, .mnav__lang a.is-on').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));   // already on this language
 
   /* in-page links (sub menu · hero button) scroll smoothly under the sticky sub menu */
   document.addEventListener('click', (e) => {
@@ -249,7 +254,7 @@ function init() {
     const count = mobile ? 49 : 97;
     const seq = new RetrySequence({
       canvas, count, fit: 'contain', background: '#ffffff', maxDpr: 1.5,
-      url: (i) => `../assets/seq/colorize/${pad(i * step + 1, 4)}.webp`,
+      url: (i) => asset(`../assets/seq/colorize/${pad(i * step + 1, 4)}.webp`),
     });
     let seqStarted = false;
     const startSeq = () => { if (seqStarted) return; seqStarted = true; seq.load().then(() => { if (reduce) seq.draw(1); }); };
@@ -389,7 +394,7 @@ function init() {
     zoom.setAttribute('role', 'dialog');
     zoom.setAttribute('aria-modal', 'true');
     zoom.setAttribute('aria-hidden', 'true');
-    zoom.innerHTML = '<img alt=""><p></p><button type="button" aria-label="닫기">×</button>';
+    zoom.innerHTML = `<img alt=""><p></p><button type="button" aria-label="${L('닫기', 'Close')}">×</button>`;
     document.body.appendChild(zoom);
     let back = null;
     const open = (slice) => {
@@ -413,10 +418,10 @@ function init() {
       back && back.focus && back.focus();
     };
     $$('.slice').forEach((s) => {
-      const label = ($('span', s) || {}).textContent || '단면 영상';
+      const label = ($('span', s) || {}).textContent || L('단면 영상', 'Cross-Sectional Image');
       s.tabIndex = 0;
       s.setAttribute('role', 'button');
-      s.setAttribute('aria-label', `${label} 크게 보기`);
+      s.setAttribute('aria-label', L(`${label} 크게 보기`, `Enlarge ${label.charAt(0) + label.slice(1).toLowerCase()} Image`));
       s.addEventListener('click', () => open(s));
       s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(s); } });
     });
@@ -503,14 +508,14 @@ function init() {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
-        msg.textContent = '기관명 · 성함 · 이메일과 동의 항목을 확인해 주세요.';
+        msg.textContent = L('기관명 · 성함 · 이메일과 동의 항목을 확인해 주세요.', 'Check the organization, full name, email address, and consent fields.');
         msg.classList.add('is-err');
         form.reportValidity();
         return;
       }
       // design mock-up: nothing is sent. the receiving address is awaiting the client's confirmation (갑 확인 ④)
       msg.classList.remove('is-err');
-      msg.textContent = '시안에서는 발송되지 않습니다. 실제 사이트에서는 확인된 접수 이메일로 전달됩니다.';
+      msg.textContent = L('시안에서는 발송되지 않습니다. 실제 사이트에서는 확인된 접수 이메일로 전달됩니다.', 'This demo does not send requests. The live site will forward requests to the confirmed recipient email address.');
     });
   }
 

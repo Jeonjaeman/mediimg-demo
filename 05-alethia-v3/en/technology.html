@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEDIIMG · Technology | SIG and the VINT Engine</title>
+<meta name="description" content="What if source TOF-MRA images could provide detailed 3D information on vascular status? Learn how MEDIIMG’s SIG technology and VINT engine work.">
+<meta name="theme-color" content="#02050c">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../assets/brand/favicon.png">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.css">
+<link rel="alternate" hreflang="ko" href="../technology.html">
+<link rel="alternate" hreflang="en" href="technology.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../sub.css">
+</head>
+<body class="sub sub--tech" data-page="tech">
+
+<header class="hd" id="hd" data-tone="dark">
+  <a class="hd__logo" href="index.html" aria-label="MEDIIMG Home"><img src="../../assets/client-1110/logo_mediimg.svg" alt="MEDIIMG" width="1431" height="358"></a>
+
+  <nav class="hd__nav" aria-label="Main Navigation">
+    <div class="hd__item"><a class="hd__link" href="index.html#history">Company</a></div>
+    <div class="hd__item has-sub">
+      <a class="hd__link" href="index.html#neuflow">NeuFlow <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+      <div class="hd__sub">
+        <a href="index.html#neuflow"><i>01</i>Product Definition</a>
+        <a href="index.html#sig"><i>02</i>SIG Technology and Reporting</a>
+        <a href="index.html#nf-compare"><i>03</i>Comparison With Conventional MRA</a>
+        <a href="index.html#nf-steps"><i>04</i>How It Works</a>
+        <a href="index.html#evidence"><i>05</i>Evidence and Hospitals</a>
+      </div>
+    </div>
+    <div class="hd__item"><a class="hd__link" href="index.html#evidence">Evidence</a></div>
+    <div class="hd__item"><a class="hd__link" href="index.html#contact">Contact</a></div>
+  </nav>
+
+  <div class="hd__right">
+    <div class="hd__lang" role="group" aria-label="Language"><a href="../technology.html" lang="ko" data-lang>KR</a><span>/</span><a class="is-on" href="technology.html" lang="en" aria-current="true">EN</a></div>
+    <a class="hd__cta" href="index.html#contact"><span>Product Inquiry</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+    <button type="button" class="hd__burger" id="burger" aria-label="Open Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <ul>
+    <li><a href="index.html#history"><span>01</span>Company</a></li>
+    <li><a href="index.html#neuflow"><span>02</span>NeuFlow</a></li>
+    <li><a href="index.html#nf-steps"><span>03</span>How It Works</a></li>
+    <li><a href="index.html#evidence"><span>04</span>Evidence</a></li>
+    <li><a href="index.html#contact"><span>05</span>Contact</a></li>
+  </ul>
+  <p class="mnav__lang"><a href="../technology.html" lang="ko" data-lang>KR</a> / <a class="is-on" href="technology.html" lang="en" aria-current="true">EN</a></p>
+</div>
+
+<main>
+
+<section class="sh sh--tech" id="top" data-tone="dark">
+  <div class="sh__bg" aria-hidden="true"><img src="../../assets/img/s9_vessel_wide_black.webp" alt="" width="2400" height="1357" fetchpriority="high"></div>
+  <div class="sh__scrim" aria-hidden="true"></div>
+  <div class="sh__in">
+    <span class="tag sh__tag">TECHNOLOGY</span>
+    <h1 class="sh__title"><span class="ln"><span>Can We Obtain Quantitative Data From Cerebral Blood Vessels?</span></span></h1>
+    <p class="sh__desc">What if source TOF-MRA images could provide detailed 3D information on vascular status? MEDIIMG’s technology began with this question.</p>
+  </div>
+  <div class="sh__scroll"><i></i>Scroll to discover</div>
+</section>
+
+<nav class="snav" id="snav" data-tone="dark" aria-label="Technology Section Navigation">
+  <div class="snav__in">
+    <span class="snav__lb">TECHNOLOGY</span>
+    <ul class="snav__list" id="snavList">
+      <li><a href="#sig" data-sec="sig"><i>01</i>About SIG</a></li>
+      <li><a href="#vint" data-sec="vint"><i>02</i>VINT Engine</a></li>
+      <li><a href="#how" data-sec="how"><i>03</i>How It Works</a></li>
+      <li class="snav__bar" aria-hidden="true"></li>
+    </ul>
+  </div>
+  <i class="snav__prog" id="snavProg" aria-hidden="true"></i>
+</nav>
+
+<section class="sig sec sec--cream" id="sig" data-tone="light">
+  <div class="wrap sig__grid">
+    <div class="sig__copy">
+      <span class="tag" data-reveal>SIG · SIGNAL INTENSITY GRADIENT</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>What Is SIG?</span></span></h2>
+      <p class="sig__p" data-reveal>NeuFlow analyzes signal intensity variations (signal intensity gradient, or SIG) near vessel boundaries on TOF-MRA to derive vessel-specific quantitative data.</p>
+      <p class="sig__p" data-reveal>Wall shear stress is the force per unit area exerted along the vessel wall by flowing blood. SIG has been studied as a surrogate marker for related hemodynamic characteristics.</p>
+      <p class="sig__q" data-reveal>SIG is an imaging biomarker platform that may inform assessment of causes and prognosis across cerebrovascular diseases, with potential applications beyond identifying a single condition.</p>
+      <a class="sig__link" href="index.html#evidence" data-reveal><span>View Supporting Publications</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+    </div>
+
+    <figure class="dg" id="dg">
+      <div class="dg__card">
+        <div class="dg__views">
+          <svg class="dg__side" viewBox="0 0 640 420" role="img" aria-label="Vessel side-view diagram showing the longest flow arrows at the center and shorter arrows near the wall, wall shear stress acting along the vessel wall, and SIG at the boundary where signal intensity changes">
+            <defs>
+              <linearGradient id="dgGray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f6f6"/><stop offset=".5" stop-color="#8d999e"/><stop offset="1" stop-color="#16232b"/></linearGradient>
+              <linearGradient id="dgStrip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7df5e0" stop-opacity=".5"/><stop offset="1" stop-color="#7df5e0" stop-opacity="0"/></linearGradient>
+              <linearGradient id="dgStripB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7df5e0" stop-opacity=".5"/><stop offset="1" stop-color="#7df5e0" stop-opacity="0"/></linearGradient>
+              <clipPath id="dgClip"><circle cx="540" cy="372" r="40"/></clipPath>
+            </defs>
+            <text class="dg-t dg-t--m" x="30" y="40">Side View</text>
+            <rect class="dg-wall" x="30" y="96" width="580" height="24" rx="12"/>
+            <rect class="dg-wall" x="30" y="300" width="580" height="24" rx="12"/>
+            <rect class="dg-lumen" x="30" y="120" width="580" height="180"/>
+            <g class="dg-s1">
+              <path class="dg-env" pathLength="1" d="M70 120 L113 126 L152 132 L189 138 L223 144 L253 150 L281 156 L306 162 L328 168 L347 174 L363 180 L377 186 L387 192 L394 198 L399 204 L400 210 L399 216 L394 222 L387 228 L377 234 L363 240 L347 246 L328 252 L306 258 L281 264 L253 270 L223 276 L189 282 L152 288 L113 294 L70 300"/>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 138H180"/><path class="dg-head" d="M189 138l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 160H289"/><path class="dg-head" d="M298 160l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 184H363"/><path class="dg-head" d="M372 184l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 210H391"/><path class="dg-head" d="M400 210l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 236H363"/><path class="dg-head" d="M372 236l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 260H289"/><path class="dg-head" d="M298 260l-11 -5.5v11z"/></g>
+              <g class="dg-arrow"><path class="dg-line" pathLength="1" d="M70 282H180"/><path class="dg-head" d="M189 282l-11 -5.5v11z"/></g>
+              <text class="dg-t dg-t--a" x="426" y="206">Blood Flow</text>
+              <text class="dg-t dg-t--e" x="426" y="230">flow</text>
+            </g>
+            <g class="dg-s2">
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M170 108h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M290 108h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M410 108h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M170 312h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M290 312h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M410 312h74"/></g>
+              <path class="dg-lead" d="M300 92V62"/>
+              <text class="dg-t dg-t--w" x="300" y="46" text-anchor="middle">Wall Shear Stress</text>
+              <text class="dg-t dg-t--e" x="300" y="24" text-anchor="middle">wall shear stress</text>
+              <text class="dg-t dg-t--w dg-t--s" x="52" y="351">Vessel Wall</text>
+            </g>
+            <g class="dg-s3">
+              <rect class="dg-strip" x="30" y="120" width="580" height="18" fill="url(#dgStrip)"/>
+              <rect class="dg-strip" x="30" y="282" width="580" height="18" fill="url(#dgStripB)"/>
+              <path class="dg-lead dg-lead--a" d="M470 301C486 326 492 338 505 347"/>
+              <g clip-path="url(#dgClip)"><rect x="498" y="332" width="84" height="80" fill="url(#dgGray)"/></g>
+              <circle class="dg-zoom" cx="540" cy="372" r="42"/>
+              <path class="dg-brk" d="M590 340h6v64h-6"/>
+              <text class="dg-t dg-t--a dg-t--b" x="486" y="372" text-anchor="end">SIG</text>
+              <text class="dg-t dg-t--e" x="486" y="396" text-anchor="end">signal intensity gradient</text>
+            </g>
+          </svg>
+          <svg class="dg__sec" viewBox="0 0 200 200" role="img" aria-label="Vessel cross-section diagram showing blood flow fastest at the center and slowing toward the wall">
+            <defs><radialGradient id="dgRad"><stop offset="0" stop-color="#7df5e0" stop-opacity=".95"/><stop offset=".6" stop-color="#7df5e0" stop-opacity=".35"/><stop offset="1" stop-color="#7df5e0" stop-opacity=".04"/></radialGradient></defs>
+            <text class="dg-t dg-t--m" x="6" y="18">Cross Section</text>
+            <circle class="dg-wallc" cx="100" cy="108" r="76"/>
+            <circle class="dg-sec-l" cx="100" cy="108" r="68" fill="url(#dgRad)"/>
+            <circle class="dg-secring" cx="100" cy="108" r="66"/>
+          </svg>
+        </div>
+        <ol class="dg__legend" id="dgLegend">
+          <li data-st="1"><i>01</i><b>Blood Flow</b></li>
+          <li data-st="2"><i>02</i><b>Wall Shear Stress</b></li>
+          <li data-st="3"><i>03</i><b>SIG</b><span>signal intensity gradient</span></li>
+        </ol>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="vint" id="vint" data-tone="light">
+  <div class="wrap vint__head">
+    <span class="tag" data-reveal>VINT ENGINE</span>
+    <h2 class="h2 js-lines"><span class="ln"><span>VINT uses TOF-MRA to characterize the inside of blood vessels.</span></span></h2>
+  </div>
+
+  <div class="vint__pin" id="vintPin">
+    <div class="vint__stage">
+      <div class="vint__media">
+        <div class="vint__frame" id="vintFrame">
+          <img class="vint__poster" src="../../assets/video/v5_colorize.poster.webp" alt="" width="1600" height="900" loading="lazy">
+          <canvas id="vintSeq" class="vint__canvas" aria-hidden="true"></canvas>
+        </div>
+        <p class="vint__cap">Illustrative animation showing how grayscale vessel images are converted into color and quantitative data</p>
+      </div>
+      <ol class="vint__list" id="vintList">
+        <li class="vi is-on"><i>01</i><div><h3>Measure and Visualize in the Same Workflow</h3><p>Measure and visualize information related to wall shear stress in cerebral vessels at the same time.</p></div></li>
+        <li class="vi"><i>02</i><div><h3>SIG, a New Cerebrovascular Biomarker</h3><p>Provides SIG more quickly and with less effort than conventional methods.</p></div></li>
+        <li class="vi"><i>03</i><div><h3>Communicate With Patients</h3><p>Examination records help clinicians communicate with patients.</p></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="wrap vint__real">
+    <figure class="rs" data-slide="right">
+      <img src="../../assets/client-1110/screen_neuflow_1116.webp" alt="NeuFlow 1.2.0.5 interface" width="2000" height="1414" loading="lazy">
+      <figcaption>NeuFlow interface · Powered by VINT</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="how" id="how" data-tone="dark">
+  <div class="wrap how__head">
+    <span class="tag tag--light" data-reveal>HOW IT WORKS</span>
+    <h2 class="h2 js-lines"><span class="ln"><span>How Does VINT Work?</span></span></h2>
+    <p class="how__lead" data-reveal>A simple workflow measures SIG quickly and easily, with no additional setup.</p>
+    <div class="flow" id="flow" data-reveal role="img" aria-label="Workflow from DICOM through VINT to the report">
+      <span class="flow__n">DICOM</span>
+      <svg class="flow__a" viewBox="0 0 80 12" aria-hidden="true"><path class="flow__ln" pathLength="1" d="M0 6H72"/><path d="M68 1.5 76 6 68 10.5"/></svg>
+      <span class="flow__n flow__n--hi">VINT</span>
+      <svg class="flow__a" viewBox="0 0 80 12" aria-hidden="true"><path class="flow__ln" pathLength="1" d="M0 6H72"/><path d="M68 1.5 76 6 68 10.5"/></svg>
+      <span class="flow__n">Report</span>
+    </div>
+  </div>
+
+  <div class="how__pin" id="howPin">
+    <div class="how__stage">
+      <ol class="hs" id="hs">
+        <li class="hs__i is-on">
+          <i class="hs__no">01</i>
+          <div class="hs__b"><h3>Import DICOM Images</h3><p>Import DICOM images to run automatic segmentation and generate a 3D vessel object.</p></div>
+          <i class="hs__bar"></i>
+          <div class="hs__shot"><div class="hm__duo"><figure class="hm__srcf"><div class="hm__src"><img src="../../assets/client-1110/tof_axial_081.webp" alt="Axial TOF-MRA source image" width="640" height="640" loading="lazy"><img src="../../assets/client-1110/tof_coronal_344.webp" alt="Coronal TOF-MRA source image" width="640" height="162" loading="lazy"></div><figcaption>TOF-MRA Source Image</figcaption></figure><i class="hm__arrow" aria-hidden="true"><svg viewBox="0 0 12 24"><path d="M6 1v20M1.5 16 6 21l4.5-5"/></svg></i><figure class="hm__objf"><img class="hm__obj" src="../../assets/client-1110/vessel_3d_gray_1116.webp" alt="3D vessel object generated by automatic segmentation" width="1484" height="550" loading="lazy"><figcaption>3D Vessel Object</figcaption></figure></div></div>
+        </li>
+        <li class="hs__i">
+          <i class="hs__no">02</i>
+          <div class="hs__b"><h3>Select an ROI and Label the Vessel</h3><p>Select a vascular region of interest (ROI) and display the vessel name.</p></div>
+          <i class="hs__bar"></i>
+          <div class="hs__shot"><img class="hm__wide" src="../../assets/client-1110/result_roi_1116.webp" alt="NeuFlow results screen with a selected ROI, vessel names, and vessel-specific SIG values" width="1544" height="1085" loading="lazy"></div>
+        </li>
+        <li class="hs__i">
+          <i class="hs__no">03</i>
+          <div class="hs__b"><h3>Generate the Report</h3><p>Generate a report to communicate findings to patients.</p></div>
+          <i class="hs__bar"></i>
+          <div class="hs__shot"><div class="hm__rep"><img src="../../assets/brand/real_report.png" alt="Sample cerebrovascular health report" width="329" height="474" loading="lazy"><p>Sample report · Report fields may change during product development</p></div></div>
+        </li>
+      </ol>
+
+      <div class="hm" id="hm">
+        <div class="hm__p is-on"><div class="hm__duo"><figure class="hm__srcf"><div class="hm__src"><img src="../../assets/client-1110/tof_axial_081.webp" alt="Axial TOF-MRA source image" width="640" height="640" loading="lazy"><img src="../../assets/client-1110/tof_coronal_344.webp" alt="Coronal TOF-MRA source image" width="640" height="162" loading="lazy"></div><figcaption>TOF-MRA Source Image</figcaption></figure><i class="hm__arrow" aria-hidden="true"><svg viewBox="0 0 12 24"><path d="M6 1v20M1.5 16 6 21l4.5-5"/></svg></i><figure class="hm__objf"><img class="hm__obj" src="../../assets/client-1110/vessel_3d_gray_1116.webp" alt="3D vessel object generated by automatic segmentation" width="1484" height="550" loading="lazy"><figcaption>3D Vessel Object</figcaption></figure></div></div>
+        <div class="hm__p"><img class="hm__wide" src="../../assets/client-1110/result_roi_1116.webp" alt="NeuFlow results screen with a selected ROI, vessel names, and vessel-specific SIG values" width="1544" height="1085" loading="lazy"></div>
+        <div class="hm__p"><div class="hm__rep"><img src="../../assets/brand/real_report.png" alt="Sample cerebrovascular health report" width="329" height="474" loading="lazy"><p>Sample report · Report fields may change during product development</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="how__note wrap" data-reveal><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6"/></svg></i>Qualified healthcare professionals interpret the results in light of imaging conditions and the patient’s condition.</p>
+</section>
+
+<section class="end end--sub" id="contact" data-tone="dark">
+  <div class="end__bg" aria-hidden="true"><img src="../../assets/client-1110/vessel_full_b.webp" alt="" width="1480" height="1063" loading="lazy"></div>
+  <div class="end__cta">
+    <h2 class="end__h js-lines"><span class="ln"><span>Explore NeuFlow, the Product Powered by This Technology</span></span></h2>
+    <p class="end__cert" data-reveal>FDA 510(k) Cleared · K240385 — MFDS medical device certification <span class="nb">No. 제인 23-4077호</span></p>
+    <div class="end__btns" data-reveal>
+      <a class="btn btn--solid" href="index.html#neuflow"><span>Explore NeuFlow</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+      <a class="btn btn--aqua" href="index.html#contact"><span>Product Inquiry</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></a>
+    </div>
+  </div>
+  <footer class="ft">
+    <div class="ft__top">
+      <p class="ft__addr">Suite 701, Yangjae DS Tower, 3 Gangnam-daero 16-gil,<br>Seocho-gu, Seoul, Korea<small>R&amp;D Center: Suite 6, 2F, Seoul National University Bundang Hospital Healthcare Innovation Park (HIP), Bundang-gu, Seongnam, Gyeonggi-do, Korea</small></p>
+      <div class="ft__cols">
+        <div><h4>MEDIIMG</h4><a href="index.html#history">Company</a><a href="technology.html">Technology</a><a href="index.html#contact">Contact</a></div>
+        <div><h4>Product</h4><a href="index.html#neuflow">NeuFlow</a><a href="index.html#nf-steps">How it works</a><a href="flocal.html">FloCal</a></div>
+        <div><h4>Evidence</h4><a href="index.html#evidence">Publications</a><a href="index.html#evidence">Hospitals</a><a href="index.html#history">History</a></div>
+        <div class="ft__cert"><h4>Certified</h4><span>FDA 510(k) Cleared · K240385</span><span>MFDS Medical Device Certification<br>NeuFlow (No. 제인 23-4077호)<br>FloCal (No. 제인 24-1076호)</span><span>GMP · ISO 13485 · ISO 27000 Series · HIPAA</span></div>
+      </div>
+    </div>
+    <div class="ft__bot">
+      <span>© 2018 MEDIIMG Co., Ltd.</span>
+      <span>MEDIIMG Corp. · TEL 02-484-5773 · info@mediimg.com</span>
+      <button type="button" id="toTop">Back to top ↑</button>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="module" src="../sub.js"></script>
+</body>
+</html>
