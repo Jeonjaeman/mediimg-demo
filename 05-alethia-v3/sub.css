@@ -670,3 +670,169 @@
 .toevi a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
 [data-tone="dark"] .toevi { border-top-color: rgba(255, 255, 255, .16); }
 @media (max-width: 899px) { .toevi { margin-top: 48px; } .toevi a { font-size: 16px; } }
+
+/* ==========================================================================
+   v3.9 (12/07 고객 회의 의견)
+   ① 혈관벽 화살표 머리 삭제  ② FloCal 그림 자리 → 글 위주  ③ FAQ 통합 · 맨 아래 FloCal 추가  ④ 제품 구간 좌우 이동
+   ========================================================================== */
+
+/* ---------- ② FloCal : 글 위주 ---------- */
+/* 개요 : 입력 → 산출 → 표시 */
+.fov__io { position: relative; overflow: hidden; isolation: isolate; align-self: center; padding: 8px 34px 12px; border-radius: 24px; background: var(--navy); color: #fff; }
+.fov__io::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(70% 60% at 92% 0%, rgba(47, 109, 255, .3), transparent 70%); }
+.fov__io > li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px 16px; align-items: baseline; padding: 26px 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.fov__io > li:first-child { border-top: 0; }
+.fov__io > li > span { font: 500 12.5px/1 var(--mono); letter-spacing: .08em; color: var(--aqua); }
+.fov__io b { font-size: clamp(20px, 1.75vw, 28px); line-height: 1.3; letter-spacing: -.035em; font-weight: 500; }
+.fov__io ul { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.fov__io ul li { padding: 9px 14px; border-radius: 100px; border: 1px solid rgba(255, 255, 255, .24); font-size: 16px; letter-spacing: -.02em; color: rgba(255, 255, 255, .9); }
+@media (max-width: 899px) {
+  .fov__io { padding: 4px 20px 8px; border-radius: 20px; }
+  .fov__io > li { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; }
+  .fov__io ul { grid-column: 1; }
+  .fov__io ul li { font-size: 15px; padding: 8px 12px; }
+}
+
+/* 기존 방법과의 차이 : PC-MR | FloCal */
+.vs__row { display: grid; grid-template-columns: minmax(150px, 17%) minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; }
+.vs__row > span { display: flex; align-items: center; padding: clamp(20px, 2vw, 36px) clamp(18px, 1.7vw, 32px); }
+.vs__row > span:first-child { gap: 12px; padding-left: 0; font-size: clamp(16px, 1.2vw, 20px); font-weight: 500; letter-spacing: -.02em; border-top: 1px solid var(--rule); }
+.vs__row > span:first-child i { font: 500 12.5px/1 var(--mono); font-style: normal; letter-spacing: .06em; color: var(--teal); }
+.vs__row > span:nth-child(2) { font-size: clamp(18px, 1.5vw, 25px); font-weight: 500; letter-spacing: -.03em; color: #38434b; background: rgba(10, 22, 34, .06); border-top: 1px solid rgba(10, 22, 34, .09); }
+.vs__row > span:nth-child(3) { font-size: clamp(20px, 1.7vw, 28px); font-weight: 600; letter-spacing: -.035em; color: #fff; background: var(--navy); border-top: 1px solid rgba(255, 255, 255, .14); }
+.vs__row--head > span { padding-top: 18px; padding-bottom: 18px; border-radius: 16px 16px 0 0; }
+.vs__row--head > span:first-child, .vs__row--head > span:nth-child(2), .vs__row--head > span:nth-child(3) { border-top: 0; }
+.vs__row--head > span:nth-child(2) { font: 600 15px/1 var(--mono); letter-spacing: .06em; }
+.vs__row--head img { height: 26px; width: auto; }
+.vs__row:last-child > span:first-child { border-bottom: 1px solid var(--rule); }
+.vs__row:last-child > span:nth-child(2), .vs__row:last-child > span:nth-child(3) { border-radius: 0 0 16px 16px; }
+@media (max-width: 699px) {
+  .vs__row { grid-template-columns: 1fr 1fr; gap: 0 8px; }
+  .vs__row > span { padding: 16px 14px; }
+  .vs__row > span:first-child { grid-column: 1 / -1; padding: 22px 0 10px; border-top: 0; }
+  .vs__row--head > span:first-child { display: none; }
+  .vs__row:not(.vs__row--head) > span:nth-child(2), .vs__row:not(.vs__row--head) > span:nth-child(3) { border-radius: 0; }
+  .vs__row:last-child > span:first-child { border-bottom: 0; }
+  .vs__row:last-child > span:nth-child(2), .vs__row:last-child > span:nth-child(3) { border-radius: 0 0 12px 12px; }
+  .vs__row--head img { height: 20px; }
+}
+
+/* 주요 기능 : 번호 · 제목 · 설명 */
+.ffe__grid--text { gap: 16px; }
+.fcard--text { justify-content: flex-start; gap: 14px; padding: 26px 28px 30px; }
+.fcard__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; margin-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.fcard__top i { font: 300 clamp(34px, 3vw, 50px)/1 var(--sans); font-style: normal; letter-spacing: -.05em; color: #1f5a86; }
+.fcard__top em { font: 500 12px/1 var(--mono); font-style: normal; letter-spacing: .07em; padding: 7px 9px; border-radius: 3px; color: #1f5a86; border: 1px solid rgba(31, 90, 134, .4); }
+.fcard--text h3 { font-size: clamp(21px, 1.7vw, 27px); line-height: 1.25; letter-spacing: -.035em; }
+.fcard--text p { font-size: 16.5px; line-height: 1.7; letter-spacing: -.01em; color: var(--muted2); }
+@media (max-width: 899px) { .fcard--text { padding: 20px 20px 24px; } }
+
+/* 사용 과정 : 큰 번호 · 제목 · 설명 */
+.fpr__list--text { gap: 28px; }
+.fpr__list--text .fpr__i { gap: 12px; }
+.fpr__n { display: block; margin: 10px 0 12px; font: 300 clamp(64px, 6.4vw, 108px)/.9 var(--sans); letter-spacing: -.06em; color: rgba(125, 245, 224, .92); }
+@supports (-webkit-text-stroke: 1px #000) { .fpr__n { color: transparent; -webkit-text-stroke: 1.2px rgba(125, 245, 224, .85); } }
+.fpr__list--text h3 { margin-top: 0; font-size: clamp(20px, 1.6vw, 26px); }
+.fpr__list--text p { font-size: 16.5px; line-height: 1.65; }
+@media (max-width: 1099px) { .fpr__list--text { gap: 40px 24px; } .fpr__n { font-size: 68px; margin: 6px 0 8px; } }
+
+/* ---------- ③ FAQ : NeuFlow · FloCal 나란히 ---------- */
+.faq { background: #fff; padding: 130px 0 140px; }
+.faq .sec__head { margin-bottom: 48px; }
+.faq__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(32px, 4vw, 72px); align-items: start; }
+.faq__name { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; border-bottom: 1.5px solid var(--text); }
+.faq__name img { height: 26px; width: auto; }
+.faq__name img[alt="FloCal"] { height: 32px; width: 149px; object-fit: cover; margin-left: -12px; }
+.faq__name span { font: 500 12px/1 var(--mono); letter-spacing: .08em; color: var(--muted2); }
+.faq .qa__i:first-child { border-top: 0; }
+.faq .qa__i summary { padding: 20px 0; font-size: clamp(17px, 1.3vw, 20px); }
+.faq .qa__a p { font-size: 16.5px; padding-bottom: 22px; }
+@media (max-width: 899px) {
+  .faq { padding: 96px 0 100px; }
+  .faq .sec__head { margin-bottom: 36px; }
+  .faq__cols { grid-template-columns: 1fr; gap: 52px; }
+}
+
+/* 맨 아래 큰 글자 : NeuFlow + FloCal */
+.wm__gap { display: inline-block; width: .3em; }
+.wm__b { color: #7cc0ff; }
+
+/* ---------- ④ 제품 구간 (.prod) ---------- */
+/* 세로 배치(휴대폰 · 태블릿 · 동작 줄이기): 묶음 상자는 없는 것처럼, 제품 첫 화면이 서브 메뉴보다 먼저 */
+.prod { display: flex; flex-direction: column; }
+.prod__pin, .prod__track { display: contents; }
+.prod .sh { order: -1; }
+
+/* 좌우 이동(1100px~): 제품 구간이 화면에 붙고, 스크롤을 내리면 화면(.hxs)이 왼쪽으로 넘어간다 */
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .hx-page { --hx-top: calc(var(--hd-h) + var(--snav-h) + 26px); --hx-bot: 40px; }
+  .hx-page .prod { display: block; height: calc(100vh + var(--hx-len, 0px)); }
+  .hx-page .prod__pin { display: block; position: sticky; top: 0; height: 100vh; overflow: hidden; overflow: clip; }
+  .hx-page .prod__track { display: flex; width: max-content; height: 100%; will-change: transform; }
+  .hx-page .prod .snav { position: absolute; left: 0; right: 0; top: 0; transform: translateY(var(--hd-h)); transition: transform .5s var(--ease), background .3s ease, color .3s ease, border-color .3s ease; }
+  .hx-page.hd-off .prod .snav { transform: none; }
+  .hx-page .hx-multi { display: flex; flex: none; height: 100%; padding: 0; }
+  .hx-page .hxs { flex: none; width: var(--hx-w, 100vw); height: 100%; position: relative; overflow: hidden; }
+  .hx-page .hxs:not([data-nofit]) { display: flex; flex-direction: column; justify-content: center; padding: var(--hx-top) 0 var(--hx-bot); }
+  .hx-page .hxs > .wrap { width: 100%; }
+
+  /* 한 화면에 들어오도록 간격 · 글자 크기를 줄인다 (그래도 넘치면 스크립트가 화면 높이에 맞춰 축소) */
+  .hx-page .prod .sec__head { margin-bottom: 36px; gap: 20px; }
+  .hx-page .prod .sec__head--split > div:first-child { gap: 20px; }
+  .hx-page .prod .h2 { font-size: clamp(30px, 3.2vw, 52px); }
+  .hx-page .sh.hxs { height: 100%; min-height: 0; }
+  .hx-page .tech.hxs, .hx-page .proc.hxs { height: 100%; }
+  .hx-page .tech.hxs .tech__stage, .hx-page .proc.hxs .proc__stage { position: relative; top: auto; height: 100%; }
+  .hx-page .nfi__grid, .hx-page .fov__grid { align-items: center; gap: 56px; }
+  .hx-page .nfi__copy, .hx-page .fov__copy { gap: 22px; }
+  .hx-page .dg { position: static; }
+  .hx-page .nfi__sig { padding: 22px 24px 24px; }
+  .hx-page .nfi__sig p { font-size: 16px; line-height: 1.7; }
+  .hx-page .cmp__grid .ba--dark { width: min(100%, calc((100vh - var(--hx-top) - var(--hx-bot) - 264px) * 760 / 648)); margin: 0 auto; }
+  .hx-page .lim { margin-top: 0; }
+  .hx-page .lim__col { padding: 36px 36px 30px; }
+  .hx-page .lim__col li { padding: 20px 0; font-size: clamp(17px, 1.3vw, 20px); }
+  .hx-page .nff__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .hx-page .nff__grid .fcard__b { padding: 16px 8px 8px; gap: 8px; }
+  .hx-page .nff__grid .fcard__b h3 { font-size: clamp(18px, 1.4vw, 22px); }
+  .hx-page .nff__grid .fcard__b p { font-size: 15px; line-height: 1.6; }
+  .hx-page .nff__lb--2 { margin-top: 0; }
+  .hx-page .flist2 li { padding: 26px 0 30px; }
+  .hx-page .utabs { margin-bottom: 26px; }
+  .hx-page .utab__pic { aspect-ratio: 16 / 10; max-height: calc(100vh - var(--hx-top) - var(--hx-bot) - 334px); width: 100%; }
+  .hx-page .utab__list li { padding: 16px 0; }
+  .hx-page .utab__sum { margin-bottom: 18px; }
+  .hx-page .quote { margin-top: 0; padding: clamp(48px, 6vw, 110px); }
+  .hx-page .quote blockquote p { font-size: clamp(28px, 3.2vw, 54px); max-width: 20em; }
+  .hx-page .toevi { margin-top: 36px; padding-top: 22px; }
+  .hx-page .fpr.hxs { padding-bottom: 40px; }
+  .hx-page .fgd .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 56px; align-items: start; }
+  .hx-page .fgd .sec__head, .hx-page .fgd .toevi { grid-column: 1 / -1; }
+  .hx-page .fgd__apply { grid-row: 2 / span 3; margin-bottom: 0; height: 100%; align-content: start; }
+  .hx-page .fgd .nff__lb, .hx-page .fgd .utabs, .hx-page .fgd .utab { grid-column: 2; }
+  .hx-page .fgd .utabs { justify-self: start; }
+  .hx-page .fgd .utab__list--2 li { background: #fff; }
+  .hx-page .fce__card { padding: 28px 34px 26px; }
+  .hx-page .fce__head { margin-bottom: 22px; }
+}
+
+/* 낮은 화면(노트북 등): 상단 메뉴 자리를 따로 비우지 않고(위로 올릴 때 서브 메뉴 위에 겹쳐 나온다) 내용에 높이를 더 준다 */
+@media (min-width: 1100px) and (max-height: 800px) and (prefers-reduced-motion: no-preference) {
+  .hx-page { --hx-top: calc(var(--snav-h) + 20px); --hx-bot: 26px; }
+  .hx-page .prod .snav { transform: none; }
+  .hx-page .prod .sec__head { margin-bottom: 24px; }
+  .hx-page .proc.hxs .proc__stage { padding-top: calc(var(--snav-h) + 16px); padding-bottom: 16px; }
+  .hx-page .proc.hxs .proc__media { height: min(72vh, calc(100vh - var(--snav-h) - 70px)); }
+  .hx-page .proc.hxs .proc__copy .tag { margin-bottom: 14px; }
+  .hx-page .proc.hxs .proc__copy h2 { margin-bottom: 12px; }
+}
+/* 낮은 화면 + 비교표가 세로로 쌓이는 폭: 표의 줄 간격을 줄여 사진이 작아지지 않게 */
+@media (min-width: 1100px) and (max-width: 1679px) and (max-height: 800px) and (prefers-reduced-motion: no-preference) {
+  .hx-page .cmp__grid .ba--dark { width: min(100%, calc((100vh - var(--hx-top) - var(--hx-bot) - 190px) * 760 / 648)); }
+  .hx-page .cmp__grid .cmp__row--head { padding-bottom: 8px; }
+  .hx-page .cmp__grid .cmp__row:not(.cmp__row--head) { padding: 9px 0; gap: 6px 16px; }
+  .hx-page .cmp__grid .cmp__row:not(.cmp__row--head) > span:nth-child(2),
+  .hx-page .cmp__grid .cmp__row:not(.cmp__row--head) > span:nth-child(3) { padding: 8px 14px 9px; font-size: 16.5px; }
+  .hx-page .cmp__grid .cmp__row:not(.cmp__row--head) > span:nth-child(2)::before,
+  .hx-page .cmp__grid .cmp__row:not(.cmp__row--head) > span:nth-child(3)::before { margin-bottom: 4px; }
+}

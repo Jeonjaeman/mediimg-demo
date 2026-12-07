@@ -98,17 +98,16 @@
       <span class="tag" data-reveal>OVERVIEW · 무엇을 측정하나요</span>
       <h2 class="h2 js-lines"><span class="ln"><span>무엇을 측정하나요?</span></span></h2>
       <p class="fov__lead" data-reveal>뇌혈관 TOF-MRA의 DICOM 원본 영상을 분석합니다. 의료진이 선택한 혈관 영역의 SIG 기반 혈류량 값과 상한·하한, 영역 간 비율, 혈관 반지름·길이·각도 정보를 제공합니다. 결과는 3차원 혈관 영상 위에 색상으로 표시됩니다.</p>
-      <ul class="fov__kv" data-reveal>
-        <li><span>INPUT</span><b>뇌혈관 TOF-MRA DICOM 원본 영상</b></li>
-        <li><span>OUTPUT</span><b>SIG 기반 혈류량 값 · 상한·하한 · 영역 간 비율 · 혈관 반지름·길이·각도</b></li>
-        <li><span>VIEW</span><b>3차원 혈관 영상 위 색상 표시</b></li>
-      </ul>
     </div>
-    <div class="slot slot--navy fov__vis" style="--ar: 4 / 3" data-slide="right"><div class="ph"><span>이미지 예정 · FloCal 대표 화면</span></div></div>
+    <ol class="fov__io" data-slide="right">
+      <li><span>INPUT</span><b>뇌혈관 TOF-MRA DICOM 원본 영상</b></li>
+      <li><span>OUTPUT</span><b>SIG 기반 혈류량 값</b><ul><li>상한 · 하한</li><li>영역 간 비율</li><li>혈관 반지름 · 길이 · 각도</li></ul></li>
+      <li><span>VIEW</span><b>3차원 혈관 영상 위 색상 표시</b></li>
+    </ol>
   </div>
 </section>
 
-<section class="cmp cmp--fc fdf sec" data-tone="light">
+<section class="fdf sec" data-tone="light">
   <div class="wrap">
     <header class="sec__head sec__head--split">
       <div>
@@ -118,16 +117,11 @@
       <p data-reveal>PC-MR은 속도 부호화 영상을 통해 혈류량을 계산하는 반면, FloCal은 기존 TOF-MRA 영상의 SIG를 활용해 혈류량 값을 산출합니다. 혈관의 형태와 혈류량 관련 정량정보를 3D 컬러 영상으로 함께 살펴볼 수 있습니다.</p>
     </header>
 
-    <div class="cmp__grid">
-      <div class="cmp__media">
-        <div class="slot slot--navy" style="--ar: 760 / 648" data-reveal><div class="ph"><span>이미지 예정 · PC-MR · FloCal 비교</span></div></div>
-      </div>
-      <div class="cmp__table">
-        <div class="cmp__row cmp__row--head"><span></span><span>PC-MR</span><span><b class="cmp__name">FloCal</b></span></div>
-        <div class="cmp__row" data-reveal><span>01 — 검사 · 영상</span><span>속도 부호화 전용 영상</span><span>TOF-MRA 원본 영상</span></div>
-        <div class="cmp__row" data-reveal><span>02 — 시간 · 과정</span><span>전용 촬영 후 유량 분석</span><span>촬영된 TOF 영상 후처리</span></div>
-        <div class="cmp__row" data-reveal><span>03 — 결과 · 정보</span><span>속도와 단면 기반 유량</span><span>SIG 기반 혈류량 값</span></div>
-      </div>
+    <div class="vs" role="table" aria-label="PC-MR과 FloCal 비교">
+      <div class="vs__row vs__row--head" role="row"><span role="columnheader"></span><span role="columnheader">PC-MR</span><span role="columnheader"><img src="../assets/client-1110/logo_flocal_white.png" alt="FloCal" width="1010" height="229" loading="lazy"></span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>01</i>검사 · 영상</span><span role="cell">속도 부호화 전용 영상</span><span role="cell">TOF-MRA 원본 영상</span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>02</i>시간 · 과정</span><span role="cell">전용 촬영 후 유량 분석</span><span role="cell">촬영된 TOF 영상 후처리</span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>03</i>결과 · 정보</span><span role="cell">속도와 단면 기반 유량</span><span role="cell">SIG 기반 혈류량 값</span></div>
     </div>
   </div>
 </section>
@@ -140,30 +134,36 @@
       <span class="tag" data-reveal>FEATURES · 주요 기능</span>
       <h2 class="h2 js-lines"><span class="ln"><span>FloCal의 주요 기능</span></span></h2>
     </header>
-    <div class="ffe__grid">
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 영상 불러오기 화면</span></div></div>
-        <div class="fcard__b"><i>F.01</i><h3>TOF-MRA 영상 활용</h3><p>로컬 또는 PACS에 저장된 뇌혈관 TOF-MRA DICOM 영상을 불러와 분석합니다.</p></div>
+    <div class="ffe__grid ffe__grid--text">
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.01</i><em>LOCAL · PACS</em></div>
+        <h3>TOF-MRA 영상 활용</h3>
+        <p>로컬 또는 PACS에 저장된 뇌혈관 TOF-MRA DICOM 영상을 불러와 분석합니다.</p>
       </article>
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 3차원 혈관 화면</span></div></div>
-        <div class="fcard__b"><i>F.02</i><h3>3차원 혈관 확인</h3><p>뇌혈관을 3차원으로 구현하고, 2차원 단면 영상과 함께 확인합니다. 회전과 확대·축소를 지원합니다.</p></div>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.02</i><em>3D · 2D</em></div>
+        <h3>3차원 혈관 확인</h3>
+        <p>뇌혈관을 3차원으로 구현하고, 2차원 단면 영상과 함께 확인합니다. 회전과 확대·축소를 지원합니다.</p>
       </article>
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 혈류량 산출 화면</span></div></div>
-        <div class="fcard__b"><i>F.03</i><h3>SIG 기반 혈류량 산출</h3><p>의료진이 선택한 관심 영역의 혈류량 값과 상한·하한을 산출합니다. 신호강도구배(SIG)를 바탕으로 계산합니다.</p></div>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.03</i><em>ROI · SIG</em></div>
+        <h3>SIG 기반 혈류량 산출</h3>
+        <p>의료진이 선택한 관심 영역의 혈류량 값과 상한·하한을 산출합니다. 신호강도구배(SIG)를 바탕으로 계산합니다.</p>
       </article>
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 색상 표시 화면</span></div></div>
-        <div class="fcard__b"><i>F.04</i><h3>수치를 색상으로 표시</h3><p>산출값을 3차원 혈관의 관심 영역에 색상으로 표시합니다. 색상 범위는 사용자가 설정하며, 색 자체가 정상·질환 판정은 아닙니다.</p></div>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.04</i><em>COLOR MAP</em></div>
+        <h3>수치를 색상으로 표시</h3>
+        <p>산출값을 3차원 혈관의 관심 영역에 색상으로 표시합니다. 색상 범위는 사용자가 설정하며, 색 자체가 정상·질환 판정은 아닙니다.</p>
       </article>
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 영역 간 비교 화면</span></div></div>
-        <div class="fcard__b"><i>F.05</i><h3>혈관 영역 간 비교</h3><p>선택한 영역의 혈류량 비율과 반지름 비율을 확인합니다. 혈관 반지름·길이·각도 정보도 함께 제공합니다.</p></div>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.05</i><em>RATIO</em></div>
+        <h3>혈관 영역 간 비교</h3>
+        <p>선택한 영역의 혈류량 비율과 반지름 비율을 확인합니다. 혈관 반지름·길이·각도 정보도 함께 제공합니다.</p>
       </article>
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 보고서 화면</span></div></div>
-        <div class="fcard__b"><i>F.06</i><h3>결과를 보고서로 정리</h3><p>분석 결과를 PDF 보고서로 생성하고, 로컬에 저장하거나 PACS로 전송할 수 있습니다.</p></div>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.06</i><em>PDF · PACS</em></div>
+        <h3>결과를 보고서로 정리</h3>
+        <p>분석 결과를 PDF 보고서로 생성하고, 로컬에 저장하거나 PACS로 전송할 수 있습니다.</p>
       </article>
     </div>
   </div>
@@ -177,30 +177,30 @@
       <h2 class="h2 js-lines"><span class="ln"><span>영상 불러오기에서</span></span><span class="ln"><span>보고서까지, 5단계.</span></span></h2>
     </header>
     <div class="fpr__line" aria-hidden="true"><i></i></div>
-    <ol class="fpr__list">
+    <ol class="fpr__list fpr__list--text">
       <li class="fpr__i" data-reveal>
         <span class="fpr__no">STEP 01</span>
-        <div class="slot slot--dark" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 영상 불러오기</span></div></div>
+        <b class="fpr__n" aria-hidden="true">01</b>
         <h3>영상 불러오기</h3><p>로컬 또는 PACS의 TOF-MRA DICOM 영상을 불러옵니다.</p>
       </li>
       <li class="fpr__i" data-reveal>
         <span class="fpr__no">STEP 02</span>
-        <div class="slot slot--dark" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 혈관 영상 확인</span></div></div>
+        <b class="fpr__n" aria-hidden="true">02</b>
         <h3>혈관 영상 확인</h3><p>3차원 혈관과 단면 영상을 확인하고 분석할 부위를 살펴봅니다.</p>
       </li>
       <li class="fpr__i" data-reveal>
         <span class="fpr__no">STEP 03</span>
-        <div class="slot slot--dark" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 관심 영역 선택</span></div></div>
+        <b class="fpr__n" aria-hidden="true">03</b>
         <h3>관심 영역(ROI) 선택</h3><p>의료진이 분석할 혈관 영역을 선택하고 혈관명을 지정합니다.</p>
       </li>
       <li class="fpr__i" data-reveal>
         <span class="fpr__no">STEP 04</span>
-        <div class="slot slot--dark" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 산출 결과</span></div></div>
+        <b class="fpr__n" aria-hidden="true">04</b>
         <h3>산출 결과 확인</h3><p>선택 영역의 SIG 기반 혈류량 값과 색상 표시를 확인합니다.</p>
       </li>
       <li class="fpr__i" data-reveal>
         <span class="fpr__no">STEP 05</span>
-        <div class="slot slot--dark" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 보고서 생성</span></div></div>
+        <b class="fpr__n" aria-hidden="true">05</b>
         <h3>보고서 생성</h3><p>분석 결과를 PDF 보고서로 정리해 저장하거나 PACS로 전송합니다.</p>
       </li>
     </ol>

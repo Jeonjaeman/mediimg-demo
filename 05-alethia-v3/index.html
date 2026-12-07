@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="hx-page">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -39,23 +39,23 @@
   <nav class="hd__nav" aria-label="주 메뉴">
     <div class="hd__item"><a class="hd__link" href="#history">Company</a></div>
     <div class="hd__item has-sub">
-      <a class="hd__link" href="#neuflow">NeuFlow <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+      <a class="hd__link" href="neuflow.html" data-nav="neuflow">NeuFlow <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
       <div class="hd__sub">
-        <a href="#nf-intro"><i>01</i>개요</a>
-        <a href="#sig"><i>02</i>주요 기능</a>
-        <a href="#nf-fields"><i>03</i>임상적 가치</a>
-        <a href="#nf-faq"><i>04</i>FAQ</a>
+        <a href="neuflow.html#intro"><i>01</i>개요</a>
+        <a href="neuflow.html#features"><i>02</i>주요 기능</a>
+        <a href="neuflow.html#fields"><i>03</i>임상적 가치</a>
+        <a href="neuflow.html#faq"><i>04</i>FAQ</a>
       </div>
     </div>
     <div class="hd__item has-sub">
-      <a class="hd__link" href="#flocal">FloCal <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+      <a class="hd__link" href="flocal.html" data-nav="flocal">FloCal <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
       <div class="hd__sub">
-        <a href="#fc-overview"><i>01</i>개요</a>
-        <a href="#fc-features"><i>02</i>주요 기능</a>
-        <a href="#fc-process"><i>03</i>사용 과정</a>
-        <a href="#fc-guide"><i>04</i>활용 안내</a>
-        <a href="#fc-cert"><i>05</i>인증</a>
-        <a href="#fc-faq"><i>06</i>FAQ</a>
+        <a href="flocal.html#overview"><i>01</i>개요</a>
+        <a href="flocal.html#features"><i>02</i>주요 기능</a>
+        <a href="flocal.html#process"><i>03</i>사용 과정</a>
+        <a href="flocal.html#guide"><i>04</i>활용 안내</a>
+        <a href="flocal.html#cert"><i>05</i>인증</a>
+        <a href="flocal.html#faq"><i>06</i>FAQ</a>
       </div>
     </div>
     <div class="hd__item"><a class="hd__link" href="#evidence">Evidence</a></div>
@@ -209,25 +209,7 @@
 
 <!-- ═════════ PRODUCT 01 · NeuFlow (상세페이지를 메인에 합류 · 12/01 고객 요청) ═════════ -->
 <div class="prod sub sub--nf" id="neuflow">
-
-<!-- ───────── hero ───────── -->
-<section class="sh sh--nf" id="nf-top" data-tone="dark">
-  <div class="sh__bg" aria-hidden="true"><img src="../assets/client-1110/vessel_full_b.webp" alt="" width="1480" height="1063" loading="lazy"></div>
-  <div class="sh__scrim" aria-hidden="true"></div>
-  <div class="sh__in">
-    <div class="sh__tag nfh__id">
-      <h2 class="nfh__name"><img src="../assets/client-1110/logo_neuflow_white.png" alt="NeuFlow" width="1162" height="220"></h2>
-      <span class="tag tag--light">PRODUCT · 01</span>
-    </div>
-    <p class="sh__tag nfh__def">TOF-MRA 기반 뇌혈관질환 위험 마커</p>
-    <p class="sh__title sh__title--3"><span class="ln"><span>뇌졸중 위험신호,</span></span><span class="ln"><span>뇌혈관의 흐름에서</span></span><span class="ln"><span>새로운 단서를 찾다.</span></span></p>
-    <p class="sh__desc">3D 컬러 MRA와 SIG 정량 분석으로 뇌혈관의 혈류역학적 특성을 시각화하고, 뇌혈관 건강을 새롭게 이해하는 정보를 제공합니다.</p>
-    <p class="sh__cert">FDA 510(k) Cleared · K240385 &nbsp;—&nbsp; 식약처 의료기기 인증 제인 23-4077호</p>
-    <button type="button" class="btn btn--solid sh__btn" data-modal="brochure"><span>소개서 요청</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></button>
-  </div>
-  <p class="nfh__src" aria-hidden="true">3D COLOR MRA · SIG</p>
-  <div class="sh__scroll"><i></i>Scroll to discover</div>
-</section>
+<div class="prod__pin">
 
 <!-- ───────── NeuFlow sticky sub menu : 3 groups + FAQ (제품 구역 안에서만 붙는다) ───────── -->
 <nav class="snav snav--grp" data-tone="dark" aria-label="NEUFLOW 섹션 메뉴">
@@ -237,7 +219,7 @@
       <li><a href="#nf-intro" data-grp="ov"><i>01</i>개요</a></li>
       <li><a href="#sig" data-grp="fn"><i>02</i>주요 기능</a></li>
       <li><a href="#nf-fields" data-grp="cv"><i>03</i>임상적 가치</a></li>
-      <li><a href="#nf-faq" data-grp="faq" data-sec="nf-faq"><i>04</i>FAQ</a></li>
+      <li><a href="#faq" data-grp="faq"><i>04</i>FAQ</a></li>
       <li class="snav__bar" aria-hidden="true"></li>
     </ul>
     <div class="snav__subs">
@@ -259,8 +241,29 @@
   <i class="snav__prog" aria-hidden="true"></i>
 </nav>
 
+<div class="prod__track">
+
+<!-- ───────── hero ───────── -->
+<section class="sh sh--nf hxs" data-nofit id="nf-top" data-tone="dark">
+  <div class="sh__bg" aria-hidden="true"><img src="../assets/client-1110/vessel_full_b.webp" alt="" width="1480" height="1063" loading="lazy"></div>
+  <div class="sh__scrim" aria-hidden="true"></div>
+  <div class="sh__in">
+    <div class="sh__tag nfh__id">
+      <h2 class="nfh__name"><img src="../assets/client-1110/logo_neuflow_white.png" alt="NeuFlow" width="1162" height="220"></h2>
+      <span class="tag tag--light">PRODUCT · 01</span>
+    </div>
+    <p class="sh__tag nfh__def">TOF-MRA 기반 뇌혈관질환 위험 마커</p>
+    <p class="sh__title sh__title--3"><span class="ln"><span>뇌졸중 위험신호,</span></span><span class="ln"><span>뇌혈관의 흐름에서</span></span><span class="ln"><span>새로운 단서를 찾다.</span></span></p>
+    <p class="sh__desc">3D 컬러 MRA와 SIG 정량 분석으로 뇌혈관의 혈류역학적 특성을 시각화하고, 뇌혈관 건강을 새롭게 이해하는 정보를 제공합니다.</p>
+    <p class="sh__cert">FDA 510(k) Cleared · K240385 &nbsp;—&nbsp; 식약처 의료기기 인증 제인 23-4077호</p>
+    <button type="button" class="btn btn--solid sh__btn" data-modal="brochure"><span>소개서 요청</span><i class="ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></i></button>
+  </div>
+  <p class="nfh__src" aria-hidden="true">3D COLOR MRA · SIG</p>
+  <div class="sh__scroll"><i></i>Scroll to discover</div>
+</section>
+
 <!-- ───────── 개요 · 제품 소개 ───────── -->
-<section class="nfi sec sec--cream" id="nf-intro" data-tone="light">
+<section class="nfi sec sec--cream hxs" id="nf-intro" data-tone="light">
   <div class="wrap nfi__grid">
     <div class="nfi__copy">
       <span class="tag" data-reveal>OVERVIEW · 제품 소개</span>
@@ -279,7 +282,7 @@
     <figure class="dg" id="dg">
       <div class="dg__card">
         <div class="dg__views">
-          <svg class="dg__side" viewBox="0 0 640 420" role="img" aria-label="혈관 측면 개념도: 혈관 중심에서 가장 길고 벽 쪽에서 짧은 혈류 화살표, 혈관벽을 따라 작용하는 혈관벽전단응력, 혈관벽 경계에서 신호가 변하는 구간 SIG">
+          <svg class="dg__side" viewBox="0 0 640 420" role="img" aria-label="혈관 측면 개념도: 혈관 중심에서 가장 길고 벽 쪽에서 짧은 혈류 화살표, 혈관벽을 따라 표시한 혈관벽전단응력, 혈관벽 경계에서 신호가 변하는 구간 SIG">
             <defs>
               <linearGradient id="dgGray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f6f6"/><stop offset=".5" stop-color="#8d999e"/><stop offset="1" stop-color="#16232b"/></linearGradient>
               <linearGradient id="dgStrip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7df5e0" stop-opacity=".5"/><stop offset="1" stop-color="#7df5e0" stop-opacity="0"/></linearGradient>
@@ -303,12 +306,12 @@
               <text class="dg-t dg-t--e" x="426" y="230">flow</text>
             </g>
             <g class="dg-s2">
-              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M170 108h62"/><path class="dg-head" d="M244 108l-12 -6v12z"/></g>
-              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M290 108h62"/><path class="dg-head" d="M364 108l-12 -6v12z"/></g>
-              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M410 108h62"/><path class="dg-head" d="M484 108l-12 -6v12z"/></g>
-              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M170 312h62"/><path class="dg-head" d="M244 312l-12 -6v12z"/></g>
-              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M290 312h62"/><path class="dg-head" d="M364 312l-12 -6v12z"/></g>
-              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M410 312h62"/><path class="dg-head" d="M484 312l-12 -6v12z"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M170 108h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M290 108h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M410 108h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M170 312h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M290 312h74"/></g>
+              <g class="dg-wss"><path class="dg-line" pathLength="1" d="M410 312h74"/></g>
               <path class="dg-lead" d="M300 92V62"/>
               <text class="dg-t dg-t--w" x="300" y="46" text-anchor="middle">혈관벽전단응력</text>
               <text class="dg-t dg-t--e" x="300" y="24" text-anchor="middle">wall shear stress</text>
@@ -345,8 +348,8 @@
 </section>
 
 <!-- ───────── 개요 · 기존 MRA와의 차이 ───────── -->
-<section class="cmp nfc sec" id="nf-compare" data-tone="light">
-  <div class="wrap">
+<section class="cmp nfc sec hx-multi" id="nf-compare" data-tone="light">
+  <div class="hxs"><div class="wrap">
     <header class="sec__head sec__head--split">
       <div>
         <span class="tag" data-reveal>BEFORE / AFTER · 기존 MRA와의 차이</span>
@@ -377,7 +380,9 @@
         <div class="cmp__row" data-reveal><span>03 — 해석</span><span>—</span><span>뇌졸중 위험신호 해석 · 의료진 설명</span></div>
       </div>
     </div>
+  </div></div>
 
+  <div class="hxs"><div class="wrap">
     <div class="lim">
       <div class="lim__col lim__col--old" data-reveal>
         <h3><i>MRA</i>기존 MRA의 기능</h3>
@@ -399,11 +404,11 @@
         </ol>
       </div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- ───────── 개요 · 인증 정보 ───────── -->
-<section class="nce" id="nf-cert" data-tone="dark">
+<section class="nce hxs" id="nf-cert" data-tone="dark">
   <div class="wrap">
     <header class="sec__head">
       <span class="tag" data-reveal>CERTIFIED · 인증 정보</span>
@@ -430,7 +435,7 @@
 </section>
 
 <!-- ───────── 주요 기능 · SIG 기술과 보고서 (메인의 화면 연출) ───────── -->
-<section class="tech" id="sig" data-tone="dark">
+<section class="tech hxs" data-nofit data-hold="tech" id="sig" data-tone="dark">
   <div class="tech__stage">
     <div class="tech__visual"><img src="../assets/client-1110/screen_neuflow_1116.webp" alt="NeuFlow 1.2.0.5 실행 화면: 단면 영상, SIG 컬러 스케일, 3차원 혈관과 혈관별 SIG 출력 표" width="2000" height="1414" loading="lazy"></div>
 
@@ -508,8 +513,8 @@
 </section>
 
 <!-- ───────── 주요 기능 ───────── -->
-<section class="nff sec sec--cream" id="nf-features" data-tone="light">
-  <div class="wrap">
+<section class="nff sec sec--cream hx-multi" id="nf-features" data-tone="light">
+  <div class="hxs"><div class="wrap">
     <header class="sec__head">
       <span class="tag" data-reveal>FEATURES · 주요 기능</span>
       <h2 class="h2 js-lines"><span class="ln"><span>NeuFlow의 주요 기능</span></span></h2>
@@ -534,7 +539,9 @@
         <div class="fcard__b"><i>F.04</i><h3>임상 정보와 함께하는 결과 검토</h3><p>뇌혈관 분석 결과를 증상, 병력, 혈압, 혈당 등 개인별 맞춤 위험요인을 함께 검토하여 뇌혈관 상태를 종합적으로 이해하도록 지원합니다.</p></div>
       </article>
     </div>
+  </div></div>
 
+  <div class="hxs"><div class="wrap">
     <p class="nff__lb nff__lb--2" data-reveal><i>PRODUCT</i>제품 기능</p>
     <ol class="flist2">
       <li data-reveal><i>01</i><h3>3D 컬러 및 SIG 정량적 데이터</h3><p>3D 컬러 영상과 SIG 정량 데이터를 통해 뇌혈관 구조와 혈류역학적 특성을 분석하고, 뇌혈관 위험신호를 이해하기 위한 추가 정보를 제공합니다.</p></li>
@@ -544,11 +551,11 @@
       <li data-reveal><i>05</i><h3>뇌혈관 분석 결과 보고서</h3><p>뇌혈관 구조와 SIG 정량 분석 결과를 리포트로 제공하여, 의료진이 뇌졸중 관련 위험요인과 함께 뇌혈관 상태를 종합적으로 검토할 수 있도록 지원합니다.</p></li>
       <li data-reveal><i>06</i><h3>AI 건강 가이드</h3><p>혈관 분석 결과에 대한 이해를 높이고 뇌혈관 건강 관리에 활용할 수 있도록 지원합니다.</p></li>
     </ol>
-  </div>
+  </div></div>
 </section>
 
 <!-- ───────── 주요 기능 · 구동 단계 : pinned 3-step walkthrough ───────── -->
-<section class="proc nfp" id="nf-steps" data-tone="dark">
+<section class="proc nfp hxs" data-nofit data-hold="proc" id="nf-steps" data-tone="dark">
   <div class="proc__stage">
     <div class="proc__copy">
       <span class="tag tag--light" data-reveal>HOW IT WORKS · 구동 단계</span>
@@ -597,7 +604,7 @@
 </section>
 
 <!-- ───────── 임상적 가치 · 활용 분야 ───────── -->
-<section class="nfa sec sec--cream" id="nf-fields" data-tone="light">
+<section class="nfa sec sec--cream hxs" id="nf-fields" data-tone="light">
   <div class="wrap">
     <header class="sec__head sec__head--split">
       <div>
@@ -623,8 +630,8 @@
 </section>
 
 <!-- ───────── 임상적 가치 · 사용자별 혜택 ───────── -->
-<section class="nfb sec" id="nf-benefits" data-tone="light">
-  <div class="wrap">
+<section class="nfb sec hx-multi" id="nf-benefits" data-tone="light">
+  <div class="hxs"><div class="wrap">
     <header class="sec__head">
       <span class="tag" data-reveal>FOR USERS · 사용자별 혜택</span>
       <h2 class="h2 js-lines"><span class="ln"><span>같은 보고서를,</span></span><span class="ln"><span>의료진과 환자가 함께 확인합니다.</span></span></h2>
@@ -656,40 +663,45 @@
         </ol>
       </div>
     </div>
+  </div></div>
 
+  <div class="hxs"><div class="wrap">
     <figure class="quote" data-reveal>
       <blockquote><p>“이건 MRA의 PET을 보는 것 같습니다. 결과로 보는 즉시 확인이 가능하고 확신이 됩니다.”</p></blockquote>
       <figcaption>신경과 전문병원 병원장</figcaption>
     </figure>
-  </div>
+  </div></div>
 </section>
 
-<!-- ───────── FAQ ───────── -->
-<section class="nfq sec sec--cream" id="nf-faq" data-tone="light">
-  <div class="wrap nfq__grid">
-    <header class="sec__head">
-      <span class="tag" data-reveal>FAQ</span>
-      <h2 class="h2 js-lines"><span class="ln"><span>자주 묻는 질문</span></span></h2>
-    </header>
-    <div class="qa" data-reveal>
-      <details class="qa__i" open><summary><i>Q1</i><span>추가 촬영이 필요한가요?</span></summary><div class="qa__a"><p>NeuFlow는 분석에 적합한 기존 TOF-MRA 영상을 활용하는 방식입니다. 실제 분석 가능 여부는 촬영 조건과 영상 품질, 의료기관의 운영 방식에 따라 확인이 필요합니다.</p></div></details>
-      <details class="qa__i"><summary><i>Q2</i><span>뇌졸중 위험 정보를 확인할 수 있나요?</span></summary><div class="qa__a"><p>NeuFlow는 SIG 기반 정량정보와 뇌졸중 위험신호의 해석을 하나의 보고서로 담아 제공합니다. 분석 수치와 그 임상적 의미를 함께 살펴보고, 참고할 수 있습니다.</p></div></details>
-      <details class="qa__i"><summary><i>Q3</i><span>보고서만으로 뇌졸중 여부를 판단할 수 있나요?</span></summary><div class="qa__a"><p>보고서는 관련 정보를 검토하고 설명하는 데 활용하는 자료입니다. 개인의 상태는 의료진이 증상, 병력, 위험요인과 다른 검사 결과를 함께 고려해 판단합니다.</p></div></details>
-      <details class="qa__i"><summary><i>Q4</i><span>기존 MRA 검사와 NeuFlow는 무엇이 다른가요?</span></summary><div class="qa__a"><p>기존 MRA가 주로 뇌혈관의 구조와 형태를 확인하는 데 활용된다면, NeuFlow는 3D 컬러 시각화와 SIG 정량 분석을 통해 혈류역학적 특성을 추가로 살펴볼 수 있도록 지원합니다.</p></div></details>
-      <details class="qa__i"><summary><i>Q5</i><span>SIG 분석은 무엇이며, 어떤 정보를 제공하나요?</span></summary><div class="qa__a"><p>SIG(Signal Intensity Gradient)는 TOF-MRA 영상에서 혈관벽 주변의 신호강도 변화율을 계산한 지표입니다. 혈관벽 전단응력(WSS)과 관련된 혈류역학적 특성을 간접적으로 평가하여, 뇌혈관의 상태를 이해하기 위한 정량정보를 제공합니다.</p></div></details>
-      <details class="qa__i"><summary><i>Q6</i><span>MRA 검사에서 이상이 없다고 나왔는데도 NeuFlow 분석이 필요한가요?</span></summary><div class="qa__a"><p>기존 MRA에서 구조적 이상이 확인되지 않았더라도 혈류역학적 특성을 추가로 살펴볼 수 있습니다. 다만 NeuFlow 분석의 필요성과 결과의 임상적 의미는 의료진이 판단합니다.</p></div></details>
-      <details class="qa__i"><summary><i>Q7</i><span>NeuFlow 분석 결과는 어떻게 활용하나요?</span></summary><div class="qa__a"><p>3D 컬러 영상과 SIG 정량 분석 결과를 통해 뇌혈관의 구조와 혈류 특성을 확인합니다. 의료진은 이를 환자 상담과 뇌혈관 상태의 종합적인 검토에 참고할 수 있습니다.</p></div></details>
-    </div>
-  </div>
-</section>
-
+</div>
+</div>
 </div>
 
 <!-- ═════════ PRODUCT 02 · FloCal ═════════ -->
 <div class="prod sub sub--flo" id="flocal">
+<div class="prod__pin">
+
+<!-- ───────── FloCal sticky sub menu ───────── -->
+<nav class="snav" data-tone="dark" aria-label="FLOCAL 섹션 메뉴">
+  <div class="snav__in">
+    <span class="snav__lb">FLOCAL</span>
+    <ul class="snav__list">
+      <li><a href="#fc-overview" data-sec="fc-overview"><i>01</i>개요</a></li>
+      <li><a href="#fc-features" data-sec="fc-features"><i>02</i>주요 기능</a></li>
+      <li><a href="#fc-process" data-sec="fc-process"><i>03</i>사용 과정</a></li>
+      <li><a href="#fc-guide" data-sec="fc-guide"><i>04</i>활용 안내</a></li>
+      <li><a href="#fc-cert" data-sec="fc-cert"><i>05</i>인증</a></li>
+      <li><a href="#faq"><i>06</i>FAQ</a></li>
+      <li class="snav__bar" aria-hidden="true"></li>
+    </ul>
+  </div>
+  <i class="snav__prog" aria-hidden="true"></i>
+</nav>
+
+<div class="prod__track">
 
 <!-- ───────── hero : blood flow streaming to the right ───────── -->
-<section class="sh sh--flo" id="fc-top" data-tone="dark">
+<section class="sh sh--flo hxs" data-nofit id="fc-top" data-tone="dark">
   <canvas class="fh__flow" id="fhFlow" aria-hidden="true"></canvas>
   <div class="sh__scrim" aria-hidden="true"></div>
   <div class="sh__in sh__in--c">
@@ -702,42 +714,24 @@
   <div class="sh__scroll"><i></i>Scroll to discover</div>
 </section>
 
-<!-- ───────── FloCal sticky sub menu ───────── -->
-<nav class="snav" data-tone="dark" aria-label="FLOCAL 섹션 메뉴">
-  <div class="snav__in">
-    <span class="snav__lb">FLOCAL</span>
-    <ul class="snav__list">
-      <li><a href="#fc-overview" data-sec="fc-overview"><i>01</i>개요</a></li>
-      <li><a href="#fc-features" data-sec="fc-features"><i>02</i>주요 기능</a></li>
-      <li><a href="#fc-process" data-sec="fc-process"><i>03</i>사용 과정</a></li>
-      <li><a href="#fc-guide" data-sec="fc-guide"><i>04</i>활용 안내</a></li>
-      <li><a href="#fc-cert" data-sec="fc-cert"><i>05</i>인증</a></li>
-      <li><a href="#fc-faq" data-sec="fc-faq"><i>06</i>FAQ</a></li>
-      <li class="snav__bar" aria-hidden="true"></li>
-    </ul>
-  </div>
-  <i class="snav__prog" aria-hidden="true"></i>
-</nav>
-
 <!-- ───────── 01 개요 : 무엇을 측정하나요 · 기존 방법과의 차이 ───────── -->
-<div id="fc-overview">
-<section class="fov sec sec--cream" data-tone="light">
+<div id="fc-overview" class="hx-multi">
+<section class="fov sec sec--cream hxs" data-tone="light">
   <div class="wrap fov__grid">
     <div class="fov__copy">
       <span class="tag" data-reveal>OVERVIEW · 무엇을 측정하나요</span>
       <h2 class="h2 js-lines"><span class="ln"><span>무엇을 측정하나요?</span></span></h2>
       <p class="fov__lead" data-reveal>뇌혈관 TOF-MRA의 DICOM 원본 영상을 분석합니다. 의료진이 선택한 혈관 영역의 SIG 기반 혈류량 값과 상한·하한, 영역 간 비율, 혈관 반지름·길이·각도 정보를 제공합니다. 결과는 3차원 혈관 영상 위에 색상으로 표시됩니다.</p>
-      <ul class="fov__kv" data-reveal>
-        <li><span>INPUT</span><b>뇌혈관 TOF-MRA DICOM 원본 영상</b></li>
-        <li><span>OUTPUT</span><b>SIG 기반 혈류량 값 · 상한·하한 · 영역 간 비율 · 혈관 반지름·길이·각도</b></li>
-        <li><span>VIEW</span><b>3차원 혈관 영상 위 색상 표시</b></li>
-      </ul>
     </div>
-    <div class="slot slot--navy fov__vis" style="--ar: 4 / 3" data-slide="right"><div class="ph"><span>이미지 예정 · FloCal 대표 화면</span></div></div>
+    <ol class="fov__io" data-slide="right">
+      <li><span>INPUT</span><b>뇌혈관 TOF-MRA DICOM 원본 영상</b></li>
+      <li><span>OUTPUT</span><b>SIG 기반 혈류량 값</b><ul><li>상한 · 하한</li><li>영역 간 비율</li><li>혈관 반지름 · 길이 · 각도</li></ul></li>
+      <li><span>VIEW</span><b>3차원 혈관 영상 위 색상 표시</b></li>
+    </ol>
   </div>
 </section>
 
-<section class="cmp cmp--fc fdf sec" data-tone="light">
+<section class="fdf sec hxs" data-tone="light">
   <div class="wrap">
     <header class="sec__head sec__head--split">
       <div>
@@ -747,89 +741,90 @@
       <p data-reveal>PC-MR은 속도 부호화 영상을 통해 혈류량을 계산하는 반면, FloCal은 기존 TOF-MRA 영상의 SIG를 활용해 혈류량 값을 산출합니다. 혈관의 형태와 혈류량 관련 정량정보를 3D 컬러 영상으로 함께 살펴볼 수 있습니다.</p>
     </header>
 
-    <div class="cmp__grid">
-      <div class="cmp__media">
-        <div class="slot slot--navy" style="--ar: 760 / 648" data-reveal><div class="ph"><span>이미지 예정 · PC-MR · FloCal 비교</span></div></div>
-      </div>
-      <div class="cmp__table">
-        <div class="cmp__row cmp__row--head"><span></span><span>PC-MR</span><span><b class="cmp__name">FloCal</b></span></div>
-        <div class="cmp__row" data-reveal><span>01 — 검사 · 영상</span><span>속도 부호화 전용 영상</span><span>TOF-MRA 원본 영상</span></div>
-        <div class="cmp__row" data-reveal><span>02 — 시간 · 과정</span><span>전용 촬영 후 유량 분석</span><span>촬영된 TOF 영상 후처리</span></div>
-        <div class="cmp__row" data-reveal><span>03 — 결과 · 정보</span><span>속도와 단면 기반 유량</span><span>SIG 기반 혈류량 값</span></div>
-      </div>
+    <div class="vs" role="table" aria-label="PC-MR과 FloCal 비교">
+      <div class="vs__row vs__row--head" role="row"><span role="columnheader"></span><span role="columnheader">PC-MR</span><span role="columnheader"><img src="../assets/client-1110/logo_flocal_white.png" alt="FloCal" width="1010" height="229" loading="lazy"></span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>01</i>검사 · 영상</span><span role="cell">속도 부호화 전용 영상</span><span role="cell">TOF-MRA 원본 영상</span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>02</i>시간 · 과정</span><span role="cell">전용 촬영 후 유량 분석</span><span role="cell">촬영된 TOF 영상 후처리</span></div>
+      <div class="vs__row" role="row" data-reveal><span role="rowheader"><i>03</i>결과 · 정보</span><span role="cell">속도와 단면 기반 유량</span><span role="cell">SIG 기반 혈류량 값</span></div>
     </div>
   </div>
 </section>
 </div>
 
 <!-- ───────── 02 주요 기능 ───────── -->
-<section class="ffe sec sec--cream" id="fc-features" data-tone="light">
+<section class="ffe sec sec--cream hxs" id="fc-features" data-tone="light">
   <div class="wrap">
     <header class="sec__head">
       <span class="tag" data-reveal>FEATURES · 주요 기능</span>
       <h2 class="h2 js-lines"><span class="ln"><span>FloCal의 주요 기능</span></span></h2>
     </header>
-    <div class="ffe__grid">
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 영상 불러오기 화면</span></div></div>
-        <div class="fcard__b"><i>F.01</i><h3>TOF-MRA 영상 활용</h3><p>로컬 또는 PACS에 저장된 뇌혈관 TOF-MRA DICOM 영상을 불러와 분석합니다.</p></div>
+    <div class="ffe__grid ffe__grid--text">
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.01</i><em>LOCAL · PACS</em></div>
+        <h3>TOF-MRA 영상 활용</h3>
+        <p>로컬 또는 PACS에 저장된 뇌혈관 TOF-MRA DICOM 영상을 불러와 분석합니다.</p>
       </article>
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 3차원 혈관 화면</span></div></div>
-        <div class="fcard__b"><i>F.02</i><h3>3차원 혈관 확인</h3><p>뇌혈관을 3차원으로 구현하고, 2차원 단면 영상과 함께 확인합니다. 회전과 확대·축소를 지원합니다.</p></div>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.02</i><em>3D · 2D</em></div>
+        <h3>3차원 혈관 확인</h3>
+        <p>뇌혈관을 3차원으로 구현하고, 2차원 단면 영상과 함께 확인합니다. 회전과 확대·축소를 지원합니다.</p>
       </article>
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 혈류량 산출 화면</span></div></div>
-        <div class="fcard__b"><i>F.03</i><h3>SIG 기반 혈류량 산출</h3><p>의료진이 선택한 관심 영역의 혈류량 값과 상한·하한을 산출합니다. 신호강도구배(SIG)를 바탕으로 계산합니다.</p></div>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.03</i><em>ROI · SIG</em></div>
+        <h3>SIG 기반 혈류량 산출</h3>
+        <p>의료진이 선택한 관심 영역의 혈류량 값과 상한·하한을 산출합니다. 신호강도구배(SIG)를 바탕으로 계산합니다.</p>
       </article>
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 색상 표시 화면</span></div></div>
-        <div class="fcard__b"><i>F.04</i><h3>수치를 색상으로 표시</h3><p>산출값을 3차원 혈관의 관심 영역에 색상으로 표시합니다. 색상 범위는 사용자가 설정하며, 색 자체가 정상·질환 판정은 아닙니다.</p></div>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.04</i><em>COLOR MAP</em></div>
+        <h3>수치를 색상으로 표시</h3>
+        <p>산출값을 3차원 혈관의 관심 영역에 색상으로 표시합니다. 색상 범위는 사용자가 설정하며, 색 자체가 정상·질환 판정은 아닙니다.</p>
       </article>
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 영역 간 비교 화면</span></div></div>
-        <div class="fcard__b"><i>F.05</i><h3>혈관 영역 간 비교</h3><p>선택한 영역의 혈류량 비율과 반지름 비율을 확인합니다. 혈관 반지름·길이·각도 정보도 함께 제공합니다.</p></div>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.05</i><em>RATIO</em></div>
+        <h3>혈관 영역 간 비교</h3>
+        <p>선택한 영역의 혈류량 비율과 반지름 비율을 확인합니다. 혈관 반지름·길이·각도 정보도 함께 제공합니다.</p>
       </article>
-      <article class="fcard" data-reveal>
-        <div class="slot slot--navy" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 보고서 화면</span></div></div>
-        <div class="fcard__b"><i>F.06</i><h3>결과를 보고서로 정리</h3><p>분석 결과를 PDF 보고서로 생성하고, 로컬에 저장하거나 PACS로 전송할 수 있습니다.</p></div>
+      <article class="fcard fcard--text" data-reveal>
+        <div class="fcard__top"><i>F.06</i><em>PDF · PACS</em></div>
+        <h3>결과를 보고서로 정리</h3>
+        <p>분석 결과를 PDF 보고서로 생성하고, 로컬에 저장하거나 PACS로 전송할 수 있습니다.</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ───────── 03 사용 과정 ───────── -->
-<section class="fpr" id="fc-process" data-tone="dark">
+<section class="fpr hxs" id="fc-process" data-tone="dark">
   <div class="wrap">
     <header class="sec__head">
       <span class="tag tag--light" data-reveal>HOW IT WORKS · 사용 과정</span>
       <h2 class="h2 js-lines"><span class="ln"><span>영상 불러오기에서</span></span><span class="ln"><span>보고서까지, 5단계.</span></span></h2>
     </header>
     <div class="fpr__line" aria-hidden="true"><i></i></div>
-    <ol class="fpr__list">
+    <ol class="fpr__list fpr__list--text">
       <li class="fpr__i" data-reveal>
         <span class="fpr__no">STEP 01</span>
-        <div class="slot slot--dark" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 영상 불러오기</span></div></div>
+        <b class="fpr__n" aria-hidden="true">01</b>
         <h3>영상 불러오기</h3><p>로컬 또는 PACS의 TOF-MRA DICOM 영상을 불러옵니다.</p>
       </li>
       <li class="fpr__i" data-reveal>
         <span class="fpr__no">STEP 02</span>
-        <div class="slot slot--dark" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 혈관 영상 확인</span></div></div>
+        <b class="fpr__n" aria-hidden="true">02</b>
         <h3>혈관 영상 확인</h3><p>3차원 혈관과 단면 영상을 확인하고 분석할 부위를 살펴봅니다.</p>
       </li>
       <li class="fpr__i" data-reveal>
         <span class="fpr__no">STEP 03</span>
-        <div class="slot slot--dark" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 관심 영역 선택</span></div></div>
+        <b class="fpr__n" aria-hidden="true">03</b>
         <h3>관심 영역(ROI) 선택</h3><p>의료진이 분석할 혈관 영역을 선택하고 혈관명을 지정합니다.</p>
       </li>
       <li class="fpr__i" data-reveal>
         <span class="fpr__no">STEP 04</span>
-        <div class="slot slot--dark" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 산출 결과</span></div></div>
+        <b class="fpr__n" aria-hidden="true">04</b>
         <h3>산출 결과 확인</h3><p>선택 영역의 SIG 기반 혈류량 값과 색상 표시를 확인합니다.</p>
       </li>
       <li class="fpr__i" data-reveal>
         <span class="fpr__no">STEP 05</span>
-        <div class="slot slot--dark" style="--ar: 4 / 3"><div class="ph"><span>이미지 예정 · 보고서 생성</span></div></div>
+        <b class="fpr__n" aria-hidden="true">05</b>
         <h3>보고서 생성</h3><p>분석 결과를 PDF 보고서로 정리해 저장하거나 PACS로 전송합니다.</p>
       </li>
     </ol>
@@ -837,7 +832,7 @@
 </section>
 
 <!-- ───────── 04 활용 안내 ───────── -->
-<section class="fgd sec sec--cream" id="fc-guide" data-tone="light">
+<section class="fgd sec sec--cream hxs" id="fc-guide" data-tone="light">
   <div class="wrap">
     <header class="sec__head">
       <span class="tag" data-reveal>GUIDE · 활용 안내</span>
@@ -874,7 +869,7 @@
 </section>
 
 <!-- ───────── 05 인증 ───────── -->
-<section class="fce sec" id="fc-cert" data-tone="light">
+<section class="fce sec hxs" id="fc-cert" data-tone="light">
   <div class="wrap">
     <header class="sec__head">
       <span class="tag" data-reveal>CERTIFIED · 인증</span>
@@ -900,21 +895,8 @@
   </div>
 </section>
 
-<!-- ───────── 06 FAQ ───────── -->
-<section class="nfq sec sec--cream" id="fc-faq" data-tone="light">
-  <div class="wrap nfq__grid">
-    <header class="sec__head">
-      <span class="tag" data-reveal>FAQ</span>
-      <h2 class="h2 js-lines"><span class="ln"><span>자주 묻는 질문</span></span></h2>
-    </header>
-    <div class="qa" data-reveal>
-      <details class="qa__i" open><summary><i>Q1</i><span>어떤 MRI 영상이 필요한가요?</span></summary><div class="qa__a"><p>뇌혈관 TOF-MRA의 DICOM 원본 영상이 필요합니다. 일반 뇌 MRI나 캡처 이미지만으로 같은 분석을 하는 제품은 아닙니다.</p></div></details>
-      <details class="qa__i"><summary><i>Q2</i><span>색상만으로 질환을 판단하나요?</span></summary><div class="qa__a"><p>색상은 설정 범위 내 SIG 기반 혈류량 값을 나타냅니다. 정상·위험을 자동 판정하는 색이 아니며, 결과는 전문 의료진이 해석합니다.</p></div></details>
-      <details class="qa__i"><summary><i>Q3</i><span>환자가 직접 사용하는 제품인가요?</span></summary><div class="qa__a"><p>인가받은 전문 의료인이 사용하는 영상 분석 소프트웨어입니다. 추가 검사나 진료 계획은 의료진이 영상과 환자 상태를 함께 고려해 결정합니다.</p></div></details>
-    </div>
-  </div>
-</section>
-
+</div>
+</div>
 </div>
 
 <!-- ───────── 08 numbers : parallax floating cards ───────── -->
@@ -1019,6 +1001,38 @@
   </div>
 </section>
 
+<!-- ───────── 10 FAQ : NeuFlow · FloCal 한 화면에 나란히 (12/07 고객 요청) ───────── -->
+<section class="faq sub sec" id="faq" data-tone="light">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="tag" data-reveal>FAQ</span>
+      <h2 class="h2 js-lines"><span class="ln"><span>자주 묻는 질문</span></span></h2>
+    </header>
+    <div class="faq__cols">
+      <div class="faq__col" data-reveal>
+        <h3 class="faq__name"><img src="../assets/client-1110/logo_neuflow_blue.png" alt="NeuFlow" width="1145" height="218" loading="lazy"><span>7 QUESTIONS</span></h3>
+        <div class="qa">
+          <details class="qa__i"><summary><i>Q1</i><span>추가 촬영이 필요한가요?</span></summary><div class="qa__a"><p>NeuFlow는 분석에 적합한 기존 TOF-MRA 영상을 활용하는 방식입니다. 실제 분석 가능 여부는 촬영 조건과 영상 품질, 의료기관의 운영 방식에 따라 확인이 필요합니다.</p></div></details>
+          <details class="qa__i"><summary><i>Q2</i><span>뇌졸중 위험 정보를 확인할 수 있나요?</span></summary><div class="qa__a"><p>NeuFlow는 SIG 기반 정량정보와 뇌졸중 위험신호의 해석을 하나의 보고서로 담아 제공합니다. 분석 수치와 그 임상적 의미를 함께 살펴보고, 참고할 수 있습니다.</p></div></details>
+          <details class="qa__i"><summary><i>Q3</i><span>보고서만으로 뇌졸중 여부를 판단할 수 있나요?</span></summary><div class="qa__a"><p>보고서는 관련 정보를 검토하고 설명하는 데 활용하는 자료입니다. 개인의 상태는 의료진이 증상, 병력, 위험요인과 다른 검사 결과를 함께 고려해 판단합니다.</p></div></details>
+          <details class="qa__i"><summary><i>Q4</i><span>기존 MRA 검사와 NeuFlow는 무엇이 다른가요?</span></summary><div class="qa__a"><p>기존 MRA가 주로 뇌혈관의 구조와 형태를 확인하는 데 활용된다면, NeuFlow는 3D 컬러 시각화와 SIG 정량 분석을 통해 혈류역학적 특성을 추가로 살펴볼 수 있도록 지원합니다.</p></div></details>
+          <details class="qa__i"><summary><i>Q5</i><span>SIG 분석은 무엇이며, 어떤 정보를 제공하나요?</span></summary><div class="qa__a"><p>SIG(Signal Intensity Gradient)는 TOF-MRA 영상에서 혈관벽 주변의 신호강도 변화율을 계산한 지표입니다. 혈관벽 전단응력(WSS)과 관련된 혈류역학적 특성을 간접적으로 평가하여, 뇌혈관의 상태를 이해하기 위한 정량정보를 제공합니다.</p></div></details>
+          <details class="qa__i"><summary><i>Q6</i><span>MRA 검사에서 이상이 없다고 나왔는데도 NeuFlow 분석이 필요한가요?</span></summary><div class="qa__a"><p>기존 MRA에서 구조적 이상이 확인되지 않았더라도 혈류역학적 특성을 추가로 살펴볼 수 있습니다. 다만 NeuFlow 분석의 필요성과 결과의 임상적 의미는 의료진이 판단합니다.</p></div></details>
+          <details class="qa__i"><summary><i>Q7</i><span>NeuFlow 분석 결과는 어떻게 활용하나요?</span></summary><div class="qa__a"><p>3D 컬러 영상과 SIG 정량 분석 결과를 통해 뇌혈관의 구조와 혈류 특성을 확인합니다. 의료진은 이를 환자 상담과 뇌혈관 상태의 종합적인 검토에 참고할 수 있습니다.</p></div></details>
+        </div>
+      </div>
+      <div class="faq__col" data-reveal>
+        <h3 class="faq__name"><img src="../assets/client-1110/logo_flocal_blue.png" alt="FloCal" loading="lazy"><span>3 QUESTIONS</span></h3>
+        <div class="qa">
+          <details class="qa__i"><summary><i>Q1</i><span>어떤 MRI 영상이 필요한가요?</span></summary><div class="qa__a"><p>뇌혈관 TOF-MRA의 DICOM 원본 영상이 필요합니다. 일반 뇌 MRI나 캡처 이미지만으로 같은 분석을 하는 제품은 아닙니다.</p></div></details>
+          <details class="qa__i"><summary><i>Q2</i><span>색상만으로 질환을 판단하나요?</span></summary><div class="qa__a"><p>색상은 설정 범위 내 SIG 기반 혈류량 값을 나타냅니다. 정상·위험을 자동 판정하는 색이 아니며, 결과는 전문 의료진이 해석합니다.</p></div></details>
+          <details class="qa__i"><summary><i>Q3</i><span>환자가 직접 사용하는 제품인가요?</span></summary><div class="qa__a"><p>인가받은 전문 의료인이 사용하는 영상 분석 소프트웨어입니다. 추가 검사나 진료 계획은 의료진이 영상과 환자 상태를 함께 고려해 결정합니다.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ───────── 11 contact : CTA + giant wordmark + footer ───────── -->
 <section class="end" id="contact" data-tone="dark">
   <div class="end__bg" aria-hidden="true">
@@ -1035,7 +1049,7 @@
     </div>
   </div>
 
-  <div class="wm" id="wm" aria-label="NeuFlow"><span class="wm__text" id="wmText" aria-hidden="true"><i>N</i><i>e</i><i>u</i><i>F</i><i>l</i><i>o</i><i>w</i></span></div>
+  <div class="wm" id="wm" aria-label="NeuFlow · FloCal"><span class="wm__text" id="wmText" aria-hidden="true"><i>N</i><i>e</i><i>u</i><i>F</i><i>l</i><i>o</i><i>w</i><b class="wm__gap"></b><span class="wm__b"><i>F</i><i>l</i><i>o</i><i>C</i><i>a</i><i>l</i></span></span></div>
 
   <footer class="ft">
     <div class="ft__top">

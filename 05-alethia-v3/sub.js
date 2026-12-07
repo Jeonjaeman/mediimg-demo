@@ -232,7 +232,6 @@ function init() {
         .fromTo('.dg-s1 .dg-head', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04, stagger: 0.02 }, 0.12)
         .fromTo('.dg-env, .dg-s1 text', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, 0.28)
         .fromTo('.dg-wss .dg-line', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.1, stagger: 0.015 }, 0.37)
-        .fromTo('.dg-wss .dg-head', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04, stagger: 0.015 }, 0.43)
         .fromTo('.dg-s2 .dg-lead, .dg-s2 text', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, 0.5)
         .fromTo('.dg-strip', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, 0.67)
         .fromTo('.dg-s3 > :not(.dg-strip)', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.07, stagger: 0.03 }, 0.74)

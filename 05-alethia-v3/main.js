@@ -1,4 +1,4 @@
-/* MEDIIMG demo 05 v3 — one-page main: sequence hero → history → NeuFlow block → FloCal block → numbers → evidence → contact.
+/* MEDIIMG demo 05 v3 — one-page main: sequence hero → history → NeuFlow block → FloCal block → numbers → evidence → FAQ → contact.
    The product blocks (.prod) are the former product pages merged in (12/01 고객 요청); their modules are ported from sub.js. */
 import { FrameSequence } from '../shared/frameseq.js';
 
@@ -14,6 +14,25 @@ const pad = (n, l = 2) => String(n).padStart(l, '0');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mqDesk = matchMedia('(min-width: 900px)');
 const root = document.documentElement;
+
+/* Horizontal product blocks (12/07 고객 요청): on desktop each product block (.prod) sticks to the viewport and its screens (.hxs)
+   slide left as the page scrolls. Everything that used to be tied to a vertical position inside a block (reveals, the sub menu,
+   the pinned SIG / 3-step stages) is driven by the block's own progress instead — see "product blocks" below.
+   Phones, tablets and reduced motion keep the plain vertical page. Crossing the breakpoint reloads, so one mode runs at a time. */
+const mqHx = matchMedia('(min-width: 1100px) and (prefers-reduced-motion: no-preference)');
+const HX = root.classList.contains('hx-page') && mqHx.matches && !reduce;
+mqHx.addEventListener('change', () => location.reload());
+const inHx = (el) => HX && !!el.closest('.prod__track');
+const hxHold = {};                       // name -> (progress 0..1) => void   : stages scrubbed while their screen is held
+const hxHooks = new Map();               // screen -> { enter: [fn], show: [fn(on)] }
+const onHx = (el, type, fn) => {
+  const scr = el.closest('.hxs');
+  if (!hxHooks.has(scr)) hxHooks.set(scr, { enter: [], show: [] });
+  hxHooks.get(scr)[type].push(fn);
+};
+let hxY = () => 0;                       // (screen, holdProgress) => page scroll position; set by the product block engine
+const hxBlocks = [];
+const HX_HOLD = { tech: 1.7, proc: 1.5 };   // held stretch, in units of one screen's scroll
 
 /* ---------------------------------------------------------------- smooth scroll */
 let lenis = null;
@@ -182,6 +201,7 @@ Promise.all([seq.load(), new Promise((r) => setTimeout(r, 650))]).then(finishLoa
 const hd = $('#hd'), burger = $('#burger'), mnav = $('#mnav');
 let menuOpen = false, lastY = window.scrollY;
 $$('section[data-tone]').forEach((sec) => {
+  if (inHx(sec)) return;
   ScrollTrigger.create({
     trigger: sec, start: 'top 34px', end: 'bottom 34px',
     onToggle: (self) => { if (self.isActive) hd.dataset.tone = sec.dataset.tone; },
@@ -217,7 +237,9 @@ function scrollToHash(hash) {
   let y = target ? target.getBoundingClientRect().top + window.scrollY - HD_OFFSET : 0;
   /* inside a product block the sticky sub menu covers the top of the section; scrolling up also brings the header back */
   const prod = target && target.closest('.prod');
-  if (prod && target !== prod && !target.matches('.sh')) {
+  const scr = target && inHx(target) ? (target.matches('.hxs') ? target : target.closest('.hxs') || $('.hxs', target)) : null;
+  if (scr) y = hxY(scr, 0);
+  else if (prod && target !== prod && !target.matches('.sh')) {
     const sn = $('.snav', prod).offsetHeight;
     y -= sn + (y - sn < window.scrollY ? hd.offsetHeight : 0);
   }
@@ -244,7 +266,7 @@ Object.keys(NAV_OF).forEach((id) => {
   if (!sec) return;
   ScrollTrigger.create({
     trigger: sec, start: 'top 50%', end: 'bottom 50%',
-    onToggle: (self) => { if (self.isActive) navLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + NAV_OF[id])); },
+    onToggle: (self) => { if (self.isActive) navLinks.forEach((l) => l.classList.toggle('is-active', (l.dataset.nav || l.getAttribute('href').slice(1)) === NAV_OF[id])); },
   });
 });
 ScrollTrigger.create({ trigger: hero, start: 'top 50%', end: 'bottom 50%', onToggle: (self) => { if (self.isActive) navLinks.forEach((l) => l.classList.remove('is-active')); } });
@@ -254,6 +276,7 @@ if (!reduce) {
   $$('.js-lines').forEach((h) => {
     const spans = $$('.ln > span', h);
     gsap.set(spans, { yPercent: 112 });
+    if (inHx(h)) return;
     ScrollTrigger.create({
       trigger: h, start: 'top 88%', once: true,
       onEnter: () => gsap.to(spans, { yPercent: 0, duration: 1.15, ease: 'expo.out', stagger: 0.09 }),
@@ -261,13 +284,14 @@ if (!reduce) {
   });
   const reveals = $$('[data-reveal]');
   gsap.set(reveals, { autoAlpha: 0, y: 28 });
-  ScrollTrigger.batch(reveals, {
+  ScrollTrigger.batch(reveals.filter((el) => !inHx(el)), {
     start: 'top 92%', once: true,
     onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.95, ease: 'power3.out', stagger: 0.08, overwrite: true }),
   });
 
   /* "from the right" entrances */
   $$('[data-slide="right"]').forEach((el) => {
+    if (inHx(el)) { gsap.set(el, { x: 90, autoAlpha: 0 }); return; }
     gsap.fromTo(el, { x: 90, autoAlpha: 0 }, {
       x: 0, autoAlpha: 1, duration: 1.2, ease: 'expo.out',
       scrollTrigger: { trigger: el, start: 'top 90%', once: true },
@@ -280,14 +304,13 @@ if (!reduce) {
     const pick = (sel) => rest.filter((el) => el.matches(sel));
     gsap.set(lines, { yPercent: 112 });
     gsap.set(rest, { autoAlpha: 0, y: 18 });
-    ScrollTrigger.create({
-      trigger: sh, start: 'top 60%', once: true,
-      onEnter: () => {
-        gsap.to(pick('.fh__logo, .fh__tags, .sh__tag'), { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 });
-        gsap.to(lines, { yPercent: 0, duration: 1.25, ease: 'expo.out', stagger: 0.1, delay: 0.15 });
-        gsap.to(pick('.sh__desc, .sh__cert, .sh__btn, .sh__scroll'), { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, delay: 0.6 });
-      },
-    });
+    const enter = () => {
+      gsap.to(pick('.fh__logo, .fh__tags, .sh__tag'), { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 });
+      gsap.to(lines, { yPercent: 0, duration: 1.25, ease: 'expo.out', stagger: 0.1, delay: 0.15 });
+      gsap.to(pick('.sh__desc, .sh__cert, .sh__btn, .sh__scroll'), { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, delay: 0.6 });
+    };
+    if (inHx(sh)) { onHx(sh, 'enter', enter); return; }
+    ScrollTrigger.create({ trigger: sh, start: 'top 60%', once: true, onEnter: enter });
     const bg = $('.sh__bg', sh);
     if (bg) gsap.to(bg, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: sh, start: 'top top', end: 'bottom top', scrub: true } });
   });
@@ -358,12 +381,17 @@ mm.add('(min-width: 1100px) and (prefers-reduced-motion: no-preference)', () => 
 
   const tl2 = gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: {
+    paused: HX,
+    scrollTrigger: HX ? undefined : {
       trigger: '#sig', start: 'top top', end: 'bottom bottom', scrub: true,
       onToggle: (self) => { active = self.isActive; },
       onRefresh: (self) => { active = true; layout(); active = self.isActive; },
     },
   });
+  if (HX) {
+    hxHold.tech = (p) => tl2.progress(p);
+    onHx(tStage, 'show', (on) => { active = on; });
+  }
   tl2.fromTo(img, { scale: 1.08 }, { scale: 1, duration: 0.3 }, 0)
     .fromTo('.tech__visual', { filter: 'brightness(1)' }, { filter: 'brightness(0.62)', duration: 0.14 }, 0.15)
     .to('.tech__copy--a', { autoAlpha: 0, y: -28, duration: 0.07 }, 0.16)
@@ -440,14 +468,13 @@ else {
       .to(st, { v: 36, duration: 1.6 })
       .to(st, { v: 46, duration: 1.0 });
   };
-  ScrollTrigger.create({
-    trigger: ba, start: 'top 70%', once: true,
-    onEnter: () => { baTween = gsap.to(st, { v: 46, duration: 2.1, ease: 'power3.inOut', onUpdate: () => setBa(st.v), onComplete: startIdle }); },
-  });
-  ScrollTrigger.create({
-    trigger: ba, start: 'top 90%', end: 'bottom 10%',
-    onToggle: (self) => { if (baIdle) baIdle[self.isActive ? 'play' : 'pause'](); },
-  });
+  const baIntro = () => { baTween = gsap.to(st, { v: 46, duration: 2.1, ease: 'power3.inOut', onUpdate: () => setBa(st.v), onComplete: startIdle }); };
+  const baShow = (on) => { if (baIdle) baIdle[on ? 'play' : 'pause'](); };
+  if (inHx(ba)) { onHx(ba, 'enter', baIntro); onHx(ba, 'show', baShow); }
+  else {
+    ScrollTrigger.create({ trigger: ba, start: 'top 70%', once: true, onEnter: baIntro });
+    ScrollTrigger.create({ trigger: ba, start: 'top 90%', end: 'bottom 10%', onToggle: (self) => baShow(self.isActive) });
+  }
 }
 
 /* ---------------------------------------------------------------- process : pinned 3-step walkthrough */
@@ -463,21 +490,21 @@ function setProcStep(i) {
   procNow.textContent = pad(i + 1);
 }
 let procST = null;
-mm.add('(min-width: 1100px) and (prefers-reduced-motion: no-preference)', () => {
-  procST = ScrollTrigger.create({
-    trigger: proc, start: 'top top', end: 'bottom bottom', scrub: true,
-    onUpdate: (self) => {
-      const sp = clamp(self.progress, 0, 0.9999) * pstepEls.length;
-      const idx = Math.floor(sp);
-      if (idx !== curStep) setProcStep(idx);
-      pstepEls[idx].style.setProperty('--prog', (sp - idx).toFixed(3));
-    },
-  });
+const procScrub = (p) => {
+  const sp = clamp(p, 0, 0.9999) * pstepEls.length;
+  const idx = Math.floor(sp);
+  if (idx !== curStep) setProcStep(idx);
+  pstepEls[idx].style.setProperty('--prog', (sp - idx).toFixed(3));
+};
+if (HX && inHx(proc)) hxHold.proc = procScrub;
+else mm.add('(min-width: 1100px) and (prefers-reduced-motion: no-preference)', () => {
+  procST = ScrollTrigger.create({ trigger: proc, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (self) => procScrub(self.progress) });
   return () => { procST && procST.kill(); procST = null; pstepEls.forEach((el) => el.style.removeProperty('--prog')); };
 });
 pstepEls.forEach((el, i) => {
   $('.pstep__head', el).addEventListener('click', () => {
-    if (procST) scrollToY(procST.start + (procST.end - procST.start) * ((i + 0.5) / pstepEls.length));
+    if (hxHold.proc) scrollToY(hxY(proc, (i + 0.5) / pstepEls.length));
+    else if (procST) scrollToY(procST.start + (procST.end - procST.start) * ((i + 0.5) / pstepEls.length));
     else setProcStep(i);
   });
 });
@@ -700,6 +727,13 @@ $$('.slice').forEach((s) => {
 zoom.addEventListener('click', closeZoom);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeZoom(); });
 
+/* ---------------------------------------------------------------- product modules (same behaviour as the product pages)
+   They run before the blocks are built so their screen hooks are in place when a block first updates. */
+if ($('#dg')) initDiagram();
+$$('[role="tablist"]').forEach(initTabs);
+$$('.qa').forEach(initQa);
+initFlocal();
+
 /* ---------------------------------------------------------------- product blocks (.prod) : sticky sub menu
    Each product block carries its own sub menu, sticky inside the block only (12/01: 상세페이지를 메인에 합류).
    Flat menus: every top item is a section link (a[data-sec]). Grouped menus (NeuFlow): top items are groups (a[data-grp]);
@@ -734,26 +768,185 @@ const prodNavs = $$('.prod').map((prod) => {
     }
     placeBar(true);
   };
-  $$('section[data-tone]', prod).forEach((sec) => {
-    ScrollTrigger.create({ trigger: sec, start: 'top 100px', end: 'bottom 100px', onToggle: (self) => { if (self.isActive) snav.dataset.tone = sec.dataset.tone; } });
-  });
-  ScrollTrigger.create({ trigger: prod, start: 'top top', end: 'bottom bottom', onUpdate: (self) => snav.style.setProperty('--p', self.progress.toFixed(4)) });
-  links.forEach((l) => l.dataset.sec.split(' ').forEach((id) => {
-    const sec = document.getElementById(id);
-    if (sec) ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: (self) => { if (self.isActive) setCurrent(l); } });
-  }));
-  ScrollTrigger.create({ trigger: $('.sh', prod), start: 'top 50%', end: 'bottom 50%', onToggle: (self) => { if (self.isActive) setCurrent(null); } });
   if (subs.length) setCurrent(null);
+  if (HX) hxBlock(prod, snav, links, setCurrent);
+  else {
+    $$('section[data-tone]', prod).forEach((sec) => {
+      ScrollTrigger.create({ trigger: sec, start: 'top 100px', end: 'bottom 100px', onToggle: (self) => { if (self.isActive) snav.dataset.tone = sec.dataset.tone; } });
+    });
+    ScrollTrigger.create({ trigger: prod, start: 'top top', end: 'bottom bottom', onUpdate: (self) => snav.style.setProperty('--p', self.progress.toFixed(4)) });
+    links.forEach((l) => l.dataset.sec.split(' ').forEach((id) => {
+      const sec = document.getElementById(id);
+      if (sec) ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: (self) => { if (self.isActive) setCurrent(l); } });
+    }));
+    ScrollTrigger.create({ trigger: $('.sh', prod), start: 'top 50%', end: 'bottom 50%', onToggle: (self) => { if (self.isActive) setCurrent(null); } });
+  }
   return () => placeBar(false);
 });
 const placeProdNavs = () => prodNavs.forEach((f) => f());
 window.addEventListener('resize', placeProdNavs);
 
-/* ---------------------------------------------------------------- product modules (same behaviour as the product pages) */
-if ($('#dg')) initDiagram();
-$$('[role="tablist"]').forEach(initTabs);
-$$('.qa').forEach(initQa);
-initFlocal();
+/* ---------------------------------------------------------------- product blocks : horizontal engine (HX)
+   The block is 100vh + len tall and its .prod__pin is CSS-sticky, so the page scrolls on normally while the pin stays put.
+   y = scroll position inside the block (0..len). Screen i rests at stops[i]; a screen with data-hold stays for holds[i] more
+   (its stage is scrubbed over that stretch); between two screens the track moves one screen width.
+   After the wheel stops between two screens the page settles on the nearer one in the direction of travel. */
+function hxBlock(prod, snav, links, setCurrent) {
+  const pin = $('.prod__pin', prod), trackEl = $('.prod__track', prod);
+  const screens = $$('.hxs', trackEl);
+  const toneOf = (s) => (s.closest('[data-tone]') || s).dataset.tone || 'light';
+  const linkOf = (s) => links.find((l) => l.dataset.sec.split(' ').some((id) => {
+    const el = document.getElementById(id);
+    return el && (el === s || el.contains(s));
+  })) || null;
+  const B = { prod, screens, stops: [], holds: [], len: 0, top: 0, W: 0, cur: -1, hdOn: false };
+  const held = screens.map((s) => hxHold[s.dataset.hold] || null);
+  const heldP = screens.map(() => -1);
+  const shown = screens.map(() => null);
+
+  /* content taller than the screen is scaled down to fit (short laptop screens) */
+  const fit = () => screens.forEach((s) => {
+    if (s.hasAttribute('data-nofit')) return;
+    const inner = s.firstElementChild;
+    inner.style.zoom = inner.style.width = inner.style.marginInline = '';
+    const cs = getComputedStyle(s);
+    const avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const hgt = inner.getBoundingClientRect().height;
+    if (hgt <= avail + 1) return;
+    /* the layout keeps its own width (so nothing reflows) and the whole screen shrinks as one picture */
+    const z = Math.max(0.6, avail / hgt);
+    inner.style.zoom = z.toFixed(3);
+    inner.style.width = `${(z * 100).toFixed(2)}%`;
+    inner.style.marginInline = 'auto';
+  });
+  B.fit = fit;
+
+  B.measure = () => {
+    const U = Math.round(clamp(window.innerHeight * 0.62, 440, 640));
+    B.W = root.clientWidth;
+    let pos = Math.round(U * 0.3);        // the product's first screen rests a little before the slides start
+    screens.forEach((s, i) => {
+      B.stops[i] = pos;
+      B.holds[i] = held[i] ? Math.round(U * (HX_HOLD[s.dataset.hold] || 1)) : 0;
+      pos += B.holds[i] + (i < screens.length - 1 ? U : 0);
+    });
+    B.len = pos + Math.round(U * 0.4);    // and the last one rests before the page moves on
+    prod.style.setProperty('--hx-len', `${B.len}px`);
+    fit();
+  };
+
+  /* where y sits: screen index i, fraction f of the move toward i + 1 */
+  B.locate = (y) => {
+    const n = screens.length;
+    for (let i = 0; i < n; i++) {
+      const rest = B.stops[i] + B.holds[i];
+      if (y <= rest || i === n - 1) return { i, f: 0 };
+      if (y < B.stops[i + 1]) return { i, f: (y - rest) / (B.stops[i + 1] - rest) };
+    }
+    return { i: n - 1, f: 0 };
+  };
+
+  B.update = () => {
+    const sy = window.scrollY, vh = window.innerHeight;
+    if (sy < B.top - vh || sy > B.top + B.len + vh) return;
+    const y = clamp(sy - B.top, 0, B.len);
+    const { i, f } = B.locate(y);
+    const x = (i + f) * B.W;
+    trackEl.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`;
+    snav.style.setProperty('--p', (y / B.len).toFixed(4));
+    const near = sy > B.top - vh * 0.4;                    // the block has come far enough into view for its first screen
+    screens.forEach((s, k) => {
+      const left = k * B.W - x;
+      if (!s._hxOn && near && left < B.W * 0.8) {
+        s._hxOn = true;
+        $$('.js-lines', s).forEach((h) => gsap.to($$('.ln > span', h), { yPercent: 0, duration: 1.15, ease: 'expo.out', stagger: 0.09 }));
+        const rv = $$('[data-reveal]', s), sl = $$('[data-slide="right"]', s);
+        if (rv.length) gsap.to(rv, { autoAlpha: 1, y: 0, duration: 0.95, ease: 'power3.out', stagger: 0.08, overwrite: true });
+        if (sl.length) gsap.to(sl, { x: 0, autoAlpha: 1, duration: 1.2, ease: 'expo.out', delay: 0.15 });
+        (hxHooks.get(s) || { enter: [] }).enter.forEach((fn) => fn());
+      }
+      const on = left > -B.W && left < B.W;
+      if (on !== shown[k]) { shown[k] = on; (hxHooks.get(s) || { show: [] }).show.forEach((fn) => fn(on)); }
+      if (held[k]) {
+        const p = clamp((y - B.stops[k]) / B.holds[k], 0, 1);
+        if (p !== heldP[k]) { heldP[k] = p; held[k](p); }
+      }
+    });
+    const cur = Math.round(i + f);
+    if (cur !== B.cur) {
+      B.cur = cur;
+      snav.dataset.tone = toneOf(screens[cur]);
+      setCurrent(linkOf(screens[cur]));
+      if (B.hdOn) hd.dataset.tone = toneOf(screens[cur]);
+    }
+  };
+
+  ScrollTrigger.create({
+    trigger: prod, start: 'top 34px', end: 'bottom 34px',
+    onToggle: (self) => { B.hdOn = self.isActive; if (self.isActive && B.cur >= 0) hd.dataset.tone = toneOf(screens[B.cur]); },
+  });
+  ScrollTrigger.create({
+    trigger: prod, start: 'top bottom', end: 'bottom top',
+    onUpdate: B.update,
+    onRefresh: () => { B.top = Math.round(prod.getBoundingClientRect().top + window.scrollY); B.update(); },
+  });
+  /* keyboard: focus moving into another screen brings that screen in */
+  trackEl.addEventListener('focusin', (e) => {
+    const s = e.target.closest('.hxs'), k = screens.indexOf(s);
+    if (k < 0 || k === B.cur || !e.target.matches(':focus-visible')) return;
+    pin.scrollLeft = 0;
+    scrollToY(B.top + B.stops[k]);
+  });
+  B.measure();
+  hxBlocks.push(B);
+}
+if (HX) {
+  hxY = (el, holdP) => {
+    for (const B of hxBlocks) {
+      const k = B.screens.indexOf(el.matches('.hxs') ? el : el.closest('.hxs'));
+      if (k >= 0) return B.top + B.stops[k] + B.holds[k] * (holdP || 0);
+    }
+    return 0;
+  };
+  const setW = () => root.style.setProperty('--hx-w', `${root.clientWidth}px`);
+  setW();
+  ScrollTrigger.addEventListener('refreshInit', () => { setW(); hxBlocks.forEach((B) => B.measure()); });
+
+  /* settle on a whole screen once the scrolling stops between two */
+  let snapT = 0, dir = 1, lastSy = window.scrollY;
+  const snap = () => {
+    const sy = lenis ? lenis.targetScroll : window.scrollY;
+    for (const B of hxBlocks) {
+      const y = sy - B.top;
+      if (y <= 0 || y >= B.len) continue;
+      const { i, f } = B.locate(y);
+      if (f < 0.004 || f > 0.996) return;
+      const from = B.top + B.stops[i] + B.holds[i], to = B.top + B.stops[i + 1];
+      const goal = dir > 0 ? (f > 0.1 ? to : from) : (f < 0.9 ? from : to);
+      if (lenis) lenis.scrollTo(goal, { duration: 0.75, easing: (t) => 1 - Math.pow(1 - t, 3) });
+      else window.scrollTo({ top: goal, behavior: 'smooth' });
+      return;
+    }
+  };
+  const arm = (ms) => { clearTimeout(snapT); snapT = setTimeout(snap, ms); };
+  window.addEventListener('wheel', (e) => { if (e.deltaY) dir = e.deltaY > 0 ? 1 : -1; arm(170); }, { passive: true });
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    if (!lenis && sy !== lastSy) dir = sy > lastSy ? 1 : -1;
+    lastSy = sy;
+    if (lenis && Math.abs(lenis.targetScroll - sy) > 1) return;   // still gliding to where the wheel left it: the wheel timer decides
+    arm(260);
+  }, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) dir = 1;
+    if (['ArrowUp', 'PageUp'].includes(e.key)) dir = -1;
+  });
+  /* a link from another page to a screen inside a block (index.html#nf-steps) */
+  window.addEventListener('load', () => {
+    const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (t && inHx(t)) requestAnimationFrame(() => { const s = t.matches('.hxs') ? t : t.closest('.hxs') || $('.hxs', t); window.scrollTo(0, hxY(s, 0)); });
+  });
+}
 
 function initDiagram() {
   /* --- flow arrows -> wall shear stress -> SIG, drawn as the diagram scrolls through --- */
@@ -761,18 +954,18 @@ function initDiagram() {
   const setStage = (st) => legend.forEach((li) => li.classList.toggle('is-on', +li.dataset.st <= st));
   if (reduce) setStage(3);
   else {
+    const dg = $('#dg'), hx = inHx(dg);
+    const stageAt = (p) => setStage(p > 0.66 ? 3 : p > 0.35 ? 2 : p > 0.02 ? 1 : 0);
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: '#dg', start: 'top 82%', end: 'top 26%', scrub: 0.6,
-        onUpdate: (self) => setStage(self.progress > 0.66 ? 3 : self.progress > 0.35 ? 2 : self.progress > 0.02 ? 1 : 0),
-      },
+      paused: hx,
+      scrollTrigger: hx ? undefined : { trigger: '#dg', start: 'top 82%', end: 'top 26%', scrub: 0.6, onUpdate: (self) => stageAt(self.progress) },
     });
+    if (hx) onHx(dg, 'enter', () => gsap.to(tl, { progress: 1, duration: 3.2, ease: 'power1.inOut', delay: 0.3, onUpdate: () => stageAt(tl.progress()) }));
     tl.fromTo('.dg-s1 .dg-line', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.16, stagger: 0.02 }, 0)
       .fromTo('.dg-s1 .dg-head', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04, stagger: 0.02 }, 0.12)
       .fromTo('.dg-env, .dg-s1 text', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, 0.28)
       .fromTo('.dg-wss .dg-line', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.1, stagger: 0.015 }, 0.37)
-      .fromTo('.dg-wss .dg-head', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04, stagger: 0.015 }, 0.43)
       .fromTo('.dg-s2 .dg-lead, .dg-s2 text', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, 0.5)
       .fromTo('.dg-strip', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, 0.67)
       .fromTo('.dg-s3 > :not(.dg-strip)', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.07, stagger: 0.03 }, 0.74)
@@ -802,7 +995,7 @@ function initTabs(list) {
     placeInk();
     if (focus) tabs[i].focus();
     if (!reduce) gsap.fromTo($$('.utab__fx', panels[i]), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, overwrite: true });
-    ScrollTrigger.refresh();
+    if (inHx(list)) hxBlocks.forEach((B) => B.fit()); else ScrollTrigger.refresh();
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(i));
@@ -925,11 +1118,19 @@ function initFlocal() {
   /* --- 사용 과정 : the line through the five steps draws in --- */
   if (!reduce) {
     const line = $('.fpr__line i');
-    if (line) gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.fpr__list', start: 'top 80%', end: 'bottom 60%', scrub: 0.6 } });
+    if (line && inHx(line)) { gsap.set(line, { scaleX: 0 }); onHx(line, 'enter', () => gsap.to(line, { scaleX: 1, duration: 1.8, ease: 'power2.inOut', delay: 0.3 })); }
+    else if (line) gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.fpr__list', start: 'top 80%', end: 'bottom 60%', scrub: 0.6 } });
   }
 
   /* --- certification : the check draws itself --- */
-  if (!reduce && $('.fce__card')) {
+  const fce = $('.fce__card');
+  if (!reduce && fce && inHx(fce)) {
+    gsap.set('.fce__c, .fce__v', { strokeDashoffset: 1 });
+    onHx(fce, 'enter', () => {
+      gsap.to('.fce__c', { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', delay: 0.3 });
+      gsap.to('.fce__v', { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out', delay: 0.85 });
+    });
+  } else if (!reduce && fce) {
     gsap.fromTo('.fce__c', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', scrollTrigger: { trigger: '.fce__card', start: 'top 85%', once: true } });
     gsap.fromTo('.fce__v', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out', delay: 0.55, scrollTrigger: { trigger: '.fce__card', start: 'top 85%', once: true } });
   }
