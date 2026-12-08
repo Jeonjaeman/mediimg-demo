@@ -702,17 +702,20 @@ zoom.setAttribute('aria-hidden', 'true');
 zoom.innerHTML = `<img alt=""><p></p><button type="button" aria-label="${L('닫기', 'Close')}">×</button>`;
 document.body.appendChild(zoom);
 let zoomReturn = null;
-function openZoom(slice) {
-  const img = $('img', slice), label = ($('span', slice) || {}).textContent || '';
-  $('img', zoom).src = img.currentSrc || img.src;
-  $('img', zoom).alt = img.alt;
+function showZoom(src, alt, label, from) {
+  $('img', zoom).src = src;
+  $('img', zoom).alt = alt;
   $('p', zoom).textContent = label;
-  zoomReturn = slice;
+  zoomReturn = from;
   zoom.classList.add('is-open');
   zoom.setAttribute('aria-hidden', 'false');
   lenis && lenis.stop();
   document.body.classList.add('is-locked');
-  $('button', zoom).focus();
+  requestAnimationFrame(() => $('button', zoom).focus());   // after the dialog has become visible, or the focus call is ignored
+}
+function openZoom(slice) {
+  const img = $('img', slice);
+  showZoom(img.currentSrc || img.src, img.alt, ($('span', slice) || {}).textContent || '', slice);
 }
 function closeZoom() {
   if (!zoom.classList.contains('is-open')) return;
@@ -731,6 +734,33 @@ $$('.slice').forEach((s) => {
   s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoom(s); } });
 });
 zoom.addEventListener('click', closeZoom);
+
+/* result screen pins (고객 12/08): on a phone the measured segments are only a few pixels wide, so pressing a (+) opens
+   that part of the result screen enlarged — the coloured segment with its printed value. The crop is cut from the same image. */
+const PIN_CROP = { w: 460, h: 400, up: 70 };   // source pixels around the pin; the segment sits above the dot
+function pinCrop(key) {
+  const [x, y] = PINS[key];
+  const sx = clamp(x - PIN_CROP.w / 2, 0, REAL_W - PIN_CROP.w), sy = clamp(y - PIN_CROP.up - PIN_CROP.h / 2, 0, REAL_H - PIN_CROP.h);
+  const c = document.createElement('canvas');
+  c.width = PIN_CROP.w * 2; c.height = PIN_CROP.h * 2;
+  const g = c.getContext('2d');
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(realImg, sx, sy, PIN_CROP.w, PIN_CROP.h, 0, 0, c.width, c.height);
+  return c.toDataURL('image/png');
+}
+pinEls.forEach(({ el, key }) => {
+  const hit = $('.pin__in', el), lb = $('.pin__lb', el);
+  const name = lb.firstChild.textContent.trim(), value = ($('b:last-child', lb) || {}).textContent || '';
+  const open = () => {
+    if (!realImg.complete || !realImg.naturalWidth) return;
+    showZoom(pinCrop(key), L(`${name} 측정 구간 확대`, `${name} measured segment, enlarged`), `${name} · MEAN SIG ${value}`, hit);
+  };
+  hit.tabIndex = 0;
+  hit.setAttribute('role', 'button');
+  hit.setAttribute('aria-label', L(`${name} 크게 보기`, `Enlarge ${name}`));
+  hit.addEventListener('click', open);
+  hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeZoom(); });
 
 /* ---------------------------------------------------------------- product modules (same behaviour as the product pages)

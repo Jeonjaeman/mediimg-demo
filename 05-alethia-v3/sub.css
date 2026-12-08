@@ -905,3 +905,27 @@ html[lang="en"] .ba__hint { top: 54px; bottom: auto; }
   html[lang="en"].hx-page .cmp__grid .cmp__row:not(.cmp__row--head) > span:nth-child(2)::before,
   html[lang="en"].hx-page .cmp__grid .cmp__row:not(.cmp__row--head) > span:nth-child(3)::before { margin-bottom: 4px; }
 }
+
+/* ── 12/08 고객 의견 : 영문 모바일 — 글자 한 단계 작게 · 첫 화면 본문 가독성 · 숫자 화면 겹침 ── */
+@media (max-width: 899px) {
+  html[lang="en"] { --t-display: clamp(26px, 7.2vw, 34px); --t-section: clamp(23px, 6.2vw, 30px); --t-sub: clamp(21px, 5.4vw, 26px); }
+  html[lang="en"] .hero__title { line-height: 1.15; letter-spacing: -.04em; }
+  html[lang="en"] .hero__sub { font-size: 14.5px; line-height: 1.55; letter-spacing: -.012em; color: rgba(255, 255, 255, .9); }
+  html[lang="en"] .hero__sub strong { display: block; margin-bottom: 8px; font-size: 15.5px; line-height: 1.4; }
+  html[lang="en"] .hero__sub strong + br { display: none; }
+  /* the copy runs lower than the Korean one, so the dark veil behind it reaches further down */
+  html[lang="en"] .hero__scrim--a { background: linear-gradient(180deg, rgba(2, 5, 12, .9) 0%, rgba(2, 5, 12, .78) 42%, rgba(2, 5, 12, 0) 68%), linear-gradient(0deg, rgba(2, 5, 12, .94) 0%, rgba(2, 5, 12, .7) 18%, rgba(2, 5, 12, 0) 36%); }
+  html[lang="en"] .hero__desc { font-size: 13px; line-height: 1.58; letter-spacing: -.005em; }
+  /* numbers stage: the English heading, note and FDA line are longer, so the cards step away from the centre copy */
+  html[lang="en"] .flt__center { gap: 14px; }
+  html[lang="en"] .flt__center .chk--lg { font-size: 11px; line-height: 1.35; padding: 6px 10px; }
+  html[lang="en"] .fc--vessel { top: 9.5%; width: 37%; }
+  html[lang="en"] .fc--vessel figcaption { padding: 9px 8px 10px; }
+  html[lang="en"] .fc--vessel figcaption span { font-size: 9.5px; letter-spacing: .02em; }
+  html[lang="en"] .fc--stat { top: 13%; height: 96px; }
+  html[lang="en"] .fc--fda { bottom: 19.5%; width: 56%; padding: 11px 12px; gap: 7px; }
+  html[lang="en"] .fc--fda b { font-size: 23px; }
+  html[lang="en"] .fc--fda em { font-size: 10px; line-height: 1.35; padding-top: 7px; }
+  html[lang="en"] .fc--report { bottom: 4%; width: 27%; }
+  html[lang="en"] .fc--hosp { bottom: 3.5%; height: 84px; }
+}

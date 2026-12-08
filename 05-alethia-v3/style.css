@@ -1429,3 +1429,9 @@ html, body { background-color: var(--abyss); }
   /* 안내 문구가 BEFORE · AFTER 라벨을 가리지 않게 라벨 아래로 */
   .ba__hint { top: 46px; }
 }
+
+/* ── 12/08 고객 의견 : 결과 화면의 (+)를 누르면 그 구간이 크게 (색 구간 확인) ── */
+.pin__in { pointer-events: auto; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.pin__dot::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
+.pin__in:focus-visible { outline: 2px solid var(--aqua); outline-offset: 6px; border-radius: 8px; }
+.zoom img[src^="data:"] { width: min(94vw, 760px); }
