@@ -678,7 +678,7 @@ modalForm.addEventListener('submit', (e) => {
     modalForm.reportValidity();
     return;
   }
-  // design mock-up: nothing is sent. the receiving address is awaiting the client's confirmation (갑 확인 ④)
+  // design mock-up: nothing is sent. the live site sends to info@mediimg.com (고객 확정 12/30)
   modalMsg.classList.remove('is-err');
   modalMsg.textContent = L('시안에서는 발송되지 않습니다. 실제 사이트에서는 확인된 접수 이메일로 전달됩니다.', 'This demo does not send requests. The live site will forward requests to the confirmed recipient email address.');
 });
